@@ -284,7 +284,10 @@
                 </div>
               </div>
               <div>
-                <label class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">Setara Rupiah (IDR)</label>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Setara Rupiah (IDR)</label>
+                  <span id="quick-idr-formatted" class="font-num text-[11px] font-bold text-amber-600 dark:text-amber-400">Rp 1.625.000</span>
+                </div>
                 <div class="relative">
                   <span class="absolute left-3 top-1/2 -translate-y-1/2 font-num font-bold text-xs text-slate-400">Rp</span>
                   <input id="quick-idr-input" type="number" step="any" oninput="convertQuickIdrToUsd()" class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-amber-500" />
@@ -302,7 +305,7 @@
           <div class="flex items-center justify-between">
             <div>
               <h3 class="font-bold text-base">Kantong Keuangan (Bank Jago & Dompet)</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Klik kantong untuk melihat detail atau catat mutasi</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Klik tombol Edit/Kurangi di kantong untuk potong pengeluaran atau ubah saldo</p>
             </div>
             <button onclick="openPocketModal()" class="text-xs font-bold text-amber-500 hover:text-amber-400 flex items-center gap-1">
               <i data-lucide="plus-circle" class="w-4 h-4"></i>
@@ -340,7 +343,6 @@
               </div>
             </div>
 
-            <!-- EDIT KURS LANGSUNG DI HALAMAN BAGI HASIL -->
             <div class="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/25 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -509,7 +511,7 @@
         <div class="flex items-center justify-between">
           <div>
             <h3 class="font-bold text-lg">Kelola Kantong Bank Jago & Dompet</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Tambah, edit saldo awal, atau hapus kantong</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Edit saldo, kurangi pengeluaran yang harus diambil, atau tambah kantong</p>
           </div>
           <button onclick="openPocketModal()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5">
             <i data-lucide="plus" class="w-4 h-4"></i>
@@ -556,8 +558,11 @@
       </div>
 
       <div>
-        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nilai 1 USD (dalam Rupiah)</label>
-        <input id="modal-rate-input" type="number" step="any" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500" />
+        <div class="flex items-center justify-between mb-1">
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Nilai 1 USD (dalam Rupiah)</label>
+          <span id="modal-rate-formatted" class="font-num text-xs font-bold text-amber-500">Rp 16.250</span>
+        </div>
+        <input id="modal-rate-input" type="number" step="any" oninput="updateModalRatePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500" />
       </div>
 
       <div class="flex flex-wrap gap-2">
@@ -601,12 +606,15 @@
 
       <div class="grid grid-cols-3 gap-2">
         <div class="col-span-2">
-          <label class="block text-xs font-semibold mb-1">Nominal</label>
-          <input id="tx-amount-input" type="number" step="any" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm" />
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-semibold">Nominal</label>
+            <span id="tx-amount-formatted" class="font-num text-[11px] font-bold text-amber-500"></span>
+          </div>
+          <input id="tx-amount-input" type="number" step="any" placeholder="0" oninput="updateTxAmountPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm" />
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1">Mata Uang</label>
-          <select id="tx-currency-select" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-xs">
+          <select id="tx-currency-select" onchange="updateTxAmountPreview()" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-xs">
             <option value="IDR">IDR (Rp)</option>
             <option value="USD">USD ($)</option>
           </select>
@@ -625,7 +633,7 @@
     </div>
   </div>
 
-  <!-- MODAL: POCKET -->
+  <!-- MODAL: POCKET (EDIT SALDO, PENGURANGAN PENGELUARAN & TOTAL AKHIR) -->
   <div id="pocket-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -641,14 +649,40 @@
         <input id="pocket-name-input" type="text" placeholder="Contoh: Jago Utama / Kantong USD" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold" />
       </div>
 
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label class="block text-xs font-semibold mb-1">Saldo Awal (IDR)</label>
-          <input id="pocket-balance-input" type="number" step="any" value="0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm" />
+          <div class="flex items-center justify-between mb-1">
+            <label id="pocket-balance-label" class="block text-xs font-semibold">Saldo (IDR)</label>
+            <span id="pocket-balance-formatted" class="font-num text-[11px] font-bold text-slate-400">Rp 0</span>
+          </div>
+          <input id="pocket-balance-input" type="number" step="any" value="0" oninput="recalcPocketModalTotal()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm" />
+        </div>
+
+        <div id="pocket-deduct-wrapper">
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-semibold text-rose-500">Pengurangan Diambil (IDR)</label>
+            <span id="pocket-deduct-formatted" class="font-num text-[11px] font-bold text-rose-500">-Rp 0</span>
+          </div>
+          <input id="pocket-deduct-input" type="number" step="any" min="0" value="0" placeholder="0" oninput="recalcPocketModalTotal()" class="w-full px-3.5 py-2.5 rounded-xl bg-rose-500/5 dark:bg-rose-950/20 border border-rose-500/40 font-num font-bold text-sm text-rose-600 dark:text-rose-400 focus:outline-none focus:border-rose-500" />
+        </div>
+      </div>
+
+      <div id="pocket-final-box" class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-emerald-700 dark:text-emerald-300">Total Akhir Setelah Dikurangi & Edit:</span>
+          <span id="pocket-final-formula" class="font-num text-[11px] text-slate-500 dark:text-slate-400">Rp 10.000 - Rp 0</span>
+        </div>
+        <div id="pocket-final-idr" class="font-num text-xl font-extrabold text-emerald-600 dark:text-emerald-400">Rp 10.000</div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Keterangan Pengurangan (Opsional)</label>
+          <input id="pocket-deduct-note" type="text" placeholder="Contoh: Ambil bayar tagihan / tarik tunai" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs" />
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1">Warna Tema</label>
-          <select id="pocket-color-input" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+          <select id="pocket-color-input" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
             <option value="amber">Amber Gold</option>
             <option value="purple">Jago Purple</option>
             <option value="emerald">Emerald Green</option>
@@ -659,7 +693,7 @@
 
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="closePocketModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Batal</button>
-        <button onclick="savePocket()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Simpan Kantong</button>
+        <button onclick="savePocket()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Simpan Total Akhir</button>
       </div>
     </div>
   </div>
@@ -755,9 +789,13 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
+    // Format Rupiah asli memakai titik pemisah ribuan (contoh: Rp 1.000.000, Rp 10.000)
     function formatIDR(num) {
       const n = Number(num) || 0;
-      return 'Rp ' + Math.round(n).toLocaleString('id-ID');
+      const sign = n < 0 ? '-' : '';
+      const absVal = Math.round(Math.abs(n));
+      const dotted = absVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return `${sign}Rp ${dotted}`;
     }
 
     function formatUSD(num) {
@@ -847,7 +885,7 @@
         dashboard: ['Beranda & Ringkasan Kantong', 'Pantau saldo IDR/USD, kurs harian asli, dan pembagian hasil'],
         split: ['Kalkulator Bagi Hasil & Kurs USD', 'Edit kurs langsung di halaman bagi hasil, hitung kotor/bersih & hitung balik'],
         transactions: ['Riwayat Transaksi', 'Catatan seluruh mutasi masuk dan keluar di setiap kantong'],
-        pockets: ['Kelola Kantong Bank Jago', 'Atur saldo dan warna kantong keuangan Anda']
+        pockets: ['Kelola Kantong Bank Jago', 'Edit saldo, kurangi pengeluaran yang harus diambil, dan cek total akhir']
       };
       const [t, s] = titles[tabName] || titles.dashboard;
       document.getElementById('desktop-page-title').textContent = t;
@@ -967,7 +1005,6 @@
       renderIcons();
     }
 
-    // Split page inline rate editing
     function syncSplitRateInputFromState() {
       const rateInput = document.getElementById('split-rate-input');
       if (rateInput) {
@@ -1031,9 +1068,14 @@
       showToast(`Kurs aktif disimpan: 1 USD = ${formatIDR(val)}`, 'success');
     }
 
-    // Rate Modal
+    function updateModalRatePreview() {
+      const val = Number(document.getElementById('modal-rate-input').value) || 0;
+      document.getElementById('modal-rate-formatted').textContent = formatIDR(val);
+    }
+
     function openRateModal() {
       document.getElementById('modal-rate-input').value = state.rate.current;
+      updateModalRatePreview();
       document.getElementById('rate-modal-market-info').textContent = `Kurs pasar asli: ${formatIDR(state.rate.market)} (${state.rate.source})`;
       const histEl = document.getElementById('rate-history-list');
       const items = state.rate.history || [];
@@ -1055,6 +1097,7 @@
     function adjustModalRate(delta) {
       const input = document.getElementById('modal-rate-input');
       input.value = Math.max(100, (Number(input.value) || state.rate.current) + delta);
+      updateModalRatePreview();
     }
 
     function resetRateToMarket() {
@@ -1094,16 +1137,18 @@
       showToast(`Kurs disimpan: 1 USD = ${formatIDR(val)}`, 'success');
     }
 
-    // Quick Converter
     function convertQuickUsdToIdr() {
       const rate = Number(state.rate.current) || 16250;
       const usd = Number(document.getElementById('quick-usd-input').value) || 0;
-      document.getElementById('quick-idr-input').value = Math.round(usd * rate);
+      const idrRounded = Math.round(usd * rate);
+      document.getElementById('quick-idr-input').value = idrRounded;
+      document.getElementById('quick-idr-formatted').textContent = formatIDR(idrRounded);
     }
 
     function convertQuickIdrToUsd() {
       const rate = Number(state.rate.current) || 16250;
       const idr = Number(document.getElementById('quick-idr-input').value) || 0;
+      document.getElementById('quick-idr-formatted').textContent = formatIDR(idr);
       document.getElementById('quick-usd-input').value = rate > 0 ? (idr / rate).toFixed(2) : '0.00';
     }
 
@@ -1116,7 +1161,6 @@
       switchTab('split');
     }
 
-    // Split Calculator
     function setSplitCurrency(curr) {
       state.split.currency = curr;
       const isUsd = curr === 'USD';
@@ -1258,7 +1302,6 @@
       showToast(`+${formatIDR(addIdr)} masuk ke ${pocket.name}`, 'success');
     }
 
-    // Pockets & Transactions
     function getColorClasses(color) {
       const map = {
         amber: 'border-amber-500/40 bg-amber-500/5 text-amber-500',
@@ -1299,14 +1342,23 @@
         const pUsd = rate > 0 ? (Number(p.balanceIdr) || 0) / rate : 0;
         const badgeStyle = getColorClasses(p.color);
         return `
-          <div onclick="openTxModal('${p.id}')" class="cursor-pointer rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 p-4 shadow-sm transition-all space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-sm truncate">${p.name}</span>
-              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${badgeStyle}">${p.color}</span>
+          <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 p-4 shadow-sm transition-all space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span onclick="openTxModal('${p.id}')" class="cursor-pointer font-bold text-sm truncate hover:text-amber-500">${p.name}</span>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border shrink-0 ${badgeStyle}">${p.color}</span>
             </div>
-            <div>
+            <div onclick="openTxModal('${p.id}')" class="cursor-pointer">
               <div class="font-num text-xl font-extrabold text-slate-900 dark:text-white">${formatIDR(p.balanceIdr)}</div>
               <div class="font-num text-xs text-slate-500 dark:text-slate-400">≈ ${formatUSD(pUsd)}</div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+              <button type="button" onclick="openPocketModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold flex items-center gap-1 transition-colors">
+                <i data-lucide="pencil" class="w-3 h-3"></i>
+                <span>Edit / Kurangi</span>
+              </button>
+              <button type="button" onclick="openTxModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">
+                + Catat
+              </button>
             </div>
           </div>
         `;
@@ -1398,10 +1450,11 @@
             <div class="flex items-center justify-between">
               <h4 class="font-bold text-base">${p.name}</h4>
               <div class="flex items-center gap-1">
-                <button onclick="openPocketModal('${p.id}')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
-                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                <button onclick="openPocketModal('${p.id}')" title="Edit atau Kurangi Saldo" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 text-amber-600 dark:text-amber-400 text-xs font-bold flex items-center gap-1 transition-colors">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  <span>Edit / Kurangi</span>
                 </button>
-                ${state.pockets.length > 1 ? `<button onclick="deletePocket('${p.id}')" class="p-1.5 rounded-lg hover:bg-rose-500/10 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+                ${state.pockets.length > 1 ? `<button onclick="deletePocket('${p.id}')" title="Hapus Kantong" class="p-1.5 rounded-lg hover:bg-rose-500/10 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
               </div>
             </div>
             <div>
@@ -1414,23 +1467,49 @@
       renderIcons();
     }
 
+    function recalcPocketModalTotal() {
+      const baseBal = Number(document.getElementById('pocket-balance-input').value) || 0;
+      const deduct = Math.max(0, Number(document.getElementById('pocket-deduct-input').value) || 0);
+      const finalBal = baseBal - deduct;
+
+      document.getElementById('pocket-balance-formatted').textContent = formatIDR(baseBal);
+      document.getElementById('pocket-deduct-formatted').textContent = `-${formatIDR(deduct)}`;
+      document.getElementById('pocket-final-formula').textContent = `${formatIDR(baseBal)} - ${formatIDR(deduct)}`;
+      document.getElementById('pocket-final-idr').textContent = formatIDR(finalBal);
+    }
+
     function openPocketModal(editId = null) {
       const modal = document.getElementById('pocket-modal');
+      const deductWrapper = document.getElementById('pocket-deduct-wrapper');
+      const finalBox = document.getElementById('pocket-final-box');
+
       if (editId) {
         const p = state.pockets.find(item => item.id === editId);
         if (!p) return;
-        document.getElementById('pocket-modal-title').textContent = 'Edit Kantong';
+        document.getElementById('pocket-modal-title').textContent = 'Edit Saldo & Kurangi Pengeluaran';
         document.getElementById('pocket-edit-id').value = p.id;
         document.getElementById('pocket-name-input').value = p.name;
-        document.getElementById('pocket-balance-input').value = p.balanceIdr;
+        document.getElementById('pocket-balance-label').textContent = 'Saldo Sekarang (IDR)';
+        document.getElementById('pocket-balance-input').value = Number(p.balanceIdr) || 0;
+        document.getElementById('pocket-deduct-input').value = 0;
+        document.getElementById('pocket-deduct-note').value = '';
         document.getElementById('pocket-color-input').value = p.color || 'amber';
+        deductWrapper.classList.remove('hidden');
+        finalBox.classList.remove('hidden');
+        recalcPocketModalTotal();
       } else {
         document.getElementById('pocket-modal-title').textContent = 'Tambah Kantong Baru';
         document.getElementById('pocket-edit-id').value = '';
         document.getElementById('pocket-name-input').value = '';
-        document.getElementById('pocket-balance-input').value = '0';
+        document.getElementById('pocket-balance-label').textContent = 'Saldo Awal (IDR)';
+        document.getElementById('pocket-balance-input').value = 0;
+        document.getElementById('pocket-deduct-input').value = 0;
+        document.getElementById('pocket-deduct-note').value = '';
         document.getElementById('pocket-color-input').value = 'amber';
+        deductWrapper.classList.add('hidden');
+        finalBox.classList.add('hidden');
       }
+
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -1444,26 +1523,44 @@
     function savePocket() {
       const editId = document.getElementById('pocket-edit-id').value;
       const name = document.getElementById('pocket-name-input').value.trim();
-      const balanceIdr = Number(document.getElementById('pocket-balance-input').value) || 0;
+      const baseBalanceIdr = Number(document.getElementById('pocket-balance-input').value) || 0;
+      const deductIdr = Math.max(0, Number(document.getElementById('pocket-deduct-input').value) || 0);
+      const deductNote = document.getElementById('pocket-deduct-note').value.trim();
       const color = document.getElementById('pocket-color-input').value;
+      const rate = Number(state.rate.current) || 16250;
 
       if (!name) {
         showToast('Nama kantong wajib diisi', 'error');
         return;
       }
 
+      const finalBalanceIdr = editId ? (baseBalanceIdr - deductIdr) : baseBalanceIdr;
+
       if (editId) {
         const p = state.pockets.find(item => item.id === editId);
         if (p) {
           p.name = name;
-          p.balanceIdr = balanceIdr;
+          p.balanceIdr = finalBalanceIdr;
           p.color = color;
+        }
+        if (deductIdr > 0) {
+          state.transactions.unshift({
+            id: 'tx-' + Date.now(),
+            type: 'expense',
+            pocketId: editId,
+            pocketName: name,
+            amountIdr: Math.round(deductIdr),
+            amountUsd: rate > 0 ? deductIdr / rate : 0,
+            rateUsed: rate,
+            note: deductNote || `Pengurangan saldo kantong (${name})`,
+            date: formatNowLabel()
+          });
         }
       } else {
         state.pockets.push({
           id: 'p-' + Date.now(),
           name,
-          balanceIdr,
+          balanceIdr: finalBalanceIdr,
           color
         });
       }
@@ -1471,8 +1568,11 @@
       saveState();
       renderDashboard();
       renderPocketsPage();
+      if (!document.getElementById('tab-transactions').classList.contains('hidden')) {
+        renderTransactionsPage();
+      }
       closePocketModal();
-      showToast('Kantong disimpan', 'success');
+      showToast(`Total akhir kantong: ${formatIDR(finalBalanceIdr)}`, 'success');
     }
 
     function deletePocket(id) {
@@ -1484,6 +1584,21 @@
       showToast('Kantong dihapus', 'info');
     }
 
+    function updateTxAmountPreview() {
+      const amt = Number(document.getElementById('tx-amount-input').value) || 0;
+      const curr = document.getElementById('tx-currency-select').value;
+      const rate = Number(state.rate.current) || 16250;
+      if (amt <= 0) {
+        document.getElementById('tx-amount-formatted').textContent = '';
+        return;
+      }
+      if (curr === 'IDR') {
+        document.getElementById('tx-amount-formatted').textContent = formatIDR(amt);
+      } else {
+        document.getElementById('tx-amount-formatted').textContent = `≈ ${formatIDR(amt * rate)}`;
+      }
+    }
+
     function openTxModal(preselectedPocketId = null) {
       renderPocketSelects();
       if (preselectedPocketId) {
@@ -1491,6 +1606,7 @@
       }
       setTxType('income');
       document.getElementById('tx-amount-input').value = '';
+      document.getElementById('tx-amount-formatted').textContent = '';
       document.getElementById('tx-note-input').value = '';
       const modal = document.getElementById('tx-modal');
       modal.classList.remove('hidden');
@@ -1556,7 +1672,6 @@
       showToast('Transaksi tersimpan', 'success');
     }
 
-    // Backup & CSV
     function openBackupModal() {
       const modal = document.getElementById('backup-modal');
       modal.classList.remove('hidden');
@@ -1636,7 +1751,6 @@
       showToast('CSV transaksi diunduh', 'success');
     }
 
-    // Init
     (function initApp() {
       applyTheme();
       document.getElementById('split-my-pct').value = state.split.myPct;
