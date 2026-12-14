@@ -10,13 +10,13 @@
   "theme_color": "#090D16",
   "icons": [
     {
-      "src": "https://aldeandean245-alt.github.io/MoneyTracker/icon_apk.png",
+      "src": "/MoneyTracker/icon_apk.jpeg",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://aldeandean245-alt.github.io/MoneyTracker/logo_apk.png",
+      "src": "/MoneyTracker/logo_apk.jpeg",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
