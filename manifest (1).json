@@ -1,0 +1,25 @@
+{
+  "name": "SakuJago",
+  "short_name": "SakuJago",
+  "description": "Aplikasi pengatur keuangan Kantong Bank Jago, kurs USD, dan kalkulator bagi hasil.",
+  "start_url": "/MoneyTracker/",
+  "scope": "/MoneyTracker/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/MoneyTracker/icon_apk.png",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/MoneyTracker/logo_apk.png",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
