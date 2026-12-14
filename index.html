@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#090D16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -11,8 +11,8 @@
   <title>SakuJago — Money Tracker, Kurs USD & Bagi Hasil</title>
 
   <link rel="manifest" href="/MoneyTracker/manifest.json" />
-  <link rel="icon" type="image/jpeg" href="/MoneyTracker/logo_apk.jpeg" />
-  <link rel="apple-touch-icon" href="/MoneyTracker/logo_apk.jpeg" />
+  <link rel="icon" type="image/png" href="/MoneyTracker/logo_apk.png" />
+  <link rel="apple-touch-icon" href="/MoneyTracker/logo_apk.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,6 +48,7 @@
     body {
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
     .font-num {
       font-family: 'JetBrains Mono', monospace;
@@ -73,8 +74,27 @@
       margin: 0;
     }
     .glass-card {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .panel-smooth {
+      animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .smooth-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .smooth-card:hover {
+      transform: translateY(-2px);
     }
   </style>
 </head>
@@ -83,7 +103,7 @@
   <!-- DESKTOP SIDEBAR -->
   <aside class="hidden md:flex md:w-64 lg:w-72 md:flex-col md:fixed md:inset-y-0 border-r border-slate-200 dark:border-slate-800/80 bg-white/90 dark:bg-[#0D1320]/95 glass-card z-30">
     <div class="p-6 flex items-center gap-3 border-b border-slate-200 dark:border-slate-800/80">
-      <img src="/MoneyTracker/logo_apk.jpeg" alt="SakuJago" class="w-10 h-10 rounded-xl object-cover shadow-lg shadow-amber-500/20 border border-amber-500/30" />
+      <img src="/MoneyTracker/logo_apk.png" alt="SakuJago" class="w-10 h-10 rounded-xl object-cover shadow-lg shadow-amber-500/20 border border-amber-500/30" />
       <div>
         <div class="flex items-center gap-1.5">
           <h1 class="font-extrabold text-lg tracking-tight">SakuJago</h1>
@@ -94,19 +114,19 @@
     </div>
 
     <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
-      <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-amber-500/15 text-amber-600 dark:text-amber-400">
+      <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-amber-500/15 text-amber-600 dark:text-amber-400">
         <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
         <span>Beranda & Kantong</span>
       </button>
-      <button onclick="switchTab('split')" data-nav="split" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all">
+      <button onclick="switchTab('split')" data-nav="split" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200">
         <i data-lucide="percent" class="w-4 h-4"></i>
         <span>Bagi Hasil & Kurs USD</span>
       </button>
-      <button onclick="switchTab('transactions')" data-nav="transactions" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all">
+      <button onclick="switchTab('transactions')" data-nav="transactions" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200">
         <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
         <span>Riwayat Transaksi</span>
       </button>
-      <button onclick="switchTab('pockets')" data-nav="pockets" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all">
+      <button onclick="switchTab('pockets')" data-nav="pockets" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200">
         <i data-lucide="layers" class="w-4 h-4"></i>
         <span>Kelola Kantong Jago</span>
       </button>
@@ -117,9 +137,9 @@
         <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Kurs Aktif (1 USD)</span>
         <span id="sidebar-rate-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">Live</span>
       </div>
-      <div class="flex items-baseline justify-between">
-        <div id="sidebar-rate-display" class="font-num font-bold text-lg text-slate-900 dark:text-white">Rp 16.250</div>
-        <button onclick="openRateModal()" class="text-xs font-semibold text-amber-500 hover:text-amber-400 underline">Edit</button>
+      <div class="flex items-baseline justify-between gap-2">
+        <div id="sidebar-rate-display" class="font-num font-bold text-base lg:text-lg text-slate-900 dark:text-white">Rp 17.828,697</div>
+        <button onclick="openRateModal()" class="text-xs font-semibold text-amber-500 hover:text-amber-400 underline shrink-0">Edit</button>
       </div>
       <p id="sidebar-rate-time" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Belum disinkronkan</p>
       <button onclick="fetchLiveRate(true)" class="w-full py-1.5 px-3 rounded-lg bg-slate-200/80 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
@@ -147,7 +167,7 @@
     <header class="sticky top-0 z-20 bg-white/85 dark:bg-[#090D16]/85 glass-card border-b border-slate-200 dark:border-slate-800/80 px-4 sm:px-6 py-3.5">
       <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 md:hidden">
-          <img src="/MoneyTracker/logo_apk.jpeg" alt="SakuJago" class="w-9 h-9 rounded-xl object-cover shadow-md border border-amber-500/30" />
+          <img src="/MoneyTracker/logo_apk.png" alt="SakuJago" class="w-9 h-9 rounded-xl object-cover shadow-md border border-amber-500/30 shrink-0" />
           <div>
             <h1 class="font-extrabold text-base leading-tight">SakuJago</h1>
             <p class="text-[11px] text-slate-500 dark:text-slate-400">USD & Kantong Tracker</p>
@@ -163,7 +183,7 @@
           <button onclick="openRateModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-semibold transition-all">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
             <span class="hidden sm:inline">1 USD =</span>
-            <span id="header-rate-pill" class="font-num font-bold">Rp 16.250</span>
+            <span id="header-rate-pill" class="font-num font-bold">Rp 17.828,697</span>
             <i data-lucide="pencil" class="w-3 h-3 opacity-75"></i>
           </button>
 
@@ -187,7 +207,7 @@
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 space-y-6">
 
       <!-- TAB 1: DASHBOARD -->
-      <section id="tab-dashboard" class="tab-panel space-y-6">
+      <section id="tab-dashboard" class="tab-panel panel-smooth space-y-6">
         <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-[#131C31] to-slate-900 border border-slate-800 p-4 sm:p-5 text-white shadow-xl relative overflow-hidden">
           <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"></div>
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
@@ -200,8 +220,8 @@
                 <span id="banner-rate-mode" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Auto Live Harian</span>
               </div>
               <div class="flex flex-wrap items-baseline gap-3">
-                <span id="banner-rate-value" class="font-num text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Rp 16.250</span>
-                <span id="banner-rate-market-ref" class="text-xs text-slate-400 font-num">Kurs pasar asli: Rp 16.250</span>
+                <span id="banner-rate-value" class="font-num text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Rp 17.828,697</span>
+                <span id="banner-rate-market-ref" class="text-xs text-slate-400 font-num">Kurs pasar asli: Rp 17.828,697</span>
               </div>
               <p id="banner-rate-updated" class="text-xs text-slate-400 flex items-center gap-1.5">
                 <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-500"></i>
@@ -227,7 +247,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="md:col-span-2 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div class="md:col-span-2 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between smooth-card">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Saldo Gabungan (Semua Kantong)</span>
@@ -266,7 +286,7 @@
             </div>
           </div>
 
-          <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between space-y-3">
+          <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between space-y-3 smooth-card">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 text-amber-500"></i>
@@ -280,17 +300,17 @@
                 <label class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block mb-1">Jumlah Dolar (USD)</label>
                 <div class="relative">
                   <span class="absolute left-3 top-1/2 -translate-y-1/2 font-num font-bold text-sm text-emerald-500">$</span>
-                  <input id="quick-usd-input" type="number" step="any" value="100" oninput="convertQuickUsdToIdr()" class="w-full pl-7 pr-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-amber-500" />
+                  <input id="quick-usd-input" type="text" inputmode="decimal" value="144,08" oninput="convertQuickUsdToIdr()" class="w-full pl-7 pr-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-amber-500 transition-colors" />
                 </div>
               </div>
               <div>
                 <div class="flex items-center justify-between mb-1">
                   <label class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Setara Rupiah (IDR)</label>
-                  <span id="quick-idr-formatted" class="font-num text-[11px] font-bold text-amber-600 dark:text-amber-400">Rp 1.625.000</span>
+                  <span id="quick-idr-formatted" class="font-num text-[11px] font-bold text-amber-600 dark:text-amber-400">Rp 2.568.759</span>
                 </div>
                 <div class="relative">
                   <span class="absolute left-3 top-1/2 -translate-y-1/2 font-num font-bold text-xs text-slate-400">Rp</span>
-                  <input id="quick-idr-input" type="number" step="any" oninput="convertQuickIdrToUsd()" class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-amber-500" />
+                  <input id="quick-idr-input" type="text" inputmode="decimal" oninput="convertQuickIdrToUsd()" class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-amber-500 transition-colors" />
                 </div>
               </div>
             </div>
@@ -305,7 +325,7 @@
           <div class="flex items-center justify-between">
             <div>
               <h3 class="font-bold text-base">Kantong Keuangan (Bank Jago & Dompet)</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Klik tombol Edit/Kurangi di kantong untuk potong pengeluaran atau ubah saldo</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Klik Edit / Kurangi untuk potong pengeluaran atau ubah saldo</p>
             </div>
             <button onclick="openPocketModal()" class="text-xs font-bold text-amber-500 hover:text-amber-400 flex items-center gap-1">
               <i data-lucide="plus-circle" class="w-4 h-4"></i>
@@ -328,14 +348,15 @@
       </section>
 
       <!-- TAB 2: REVENUE SPLIT & USD CALCULATOR -->
-      <section id="tab-split" class="tab-panel hidden space-y-6">
+      <section id="tab-split" class="tab-panel panel-smooth hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
+          <!-- Left Calculator Inputs -->
           <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
               <div>
-                <h3 class="font-bold text-lg">Kalkulator Bagi Hasil & Persenan</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Hitung pembagian kotor, bersih, maupun hitung balik (reverse split)</p>
+                <h3 class="font-bold text-lg">Kalkulator Bagi Hasil Kustom</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Mendukung koma (mis. 37,5%), bagi 2/3/4+, dan nama kustom</p>
               </div>
               <div class="flex rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800">
                 <button id="split-curr-usd" onclick="setSplitCurrency('USD')" class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all">USD ($)</button>
@@ -343,135 +364,132 @@
               </div>
             </div>
 
+            <!-- PAYPAL STYLE RATE EDITOR (TITIK RIBUAN & KOMA DESIMAL: 17.828,697) -->
             <div class="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/25 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Edit Kurs di Kalkulator Bagi Hasil (1 USD)</span>
-                  <p id="split-rate-ref-text" class="text-[11px] text-slate-500 dark:text-slate-400">Kurs pasar: Rp 16.250</p>
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Kurs 1 USD (Format PayPal: 17.828,697)</span>
+                  <p id="split-rate-ref-text" class="text-[11px] text-slate-500 dark:text-slate-400">Kurs pasar: Rp 17.828,697</p>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="adjustSplitRate(-100)" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-num text-[11px] font-bold">-100</button>
-                  <button type="button" onclick="adjustSplitRate(-50)" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-num text-[11px] font-bold">-50</button>
-                  <button type="button" onclick="adjustSplitRate(50)" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-num text-[11px] font-bold">+50</button>
-                  <button type="button" onclick="resetSplitRateToMarket()" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">Reset Pasar</button>
+                  <button type="button" onclick="adjustSplitRate(-100)" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-num text-[11px] font-bold transition-colors">-100</button>
+                  <button type="button" onclick="adjustSplitRate(-50)" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-num text-[11px] font-bold transition-colors">-50</button>
+                  <button type="button" onclick="adjustSplitRate(50)" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-num text-[11px] font-bold transition-colors">+50</button>
+                  <button type="button" onclick="resetSplitRateToMarket()" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold transition-colors">Reset Pasar</button>
                 </div>
               </div>
 
               <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <div class="relative flex-1">
                   <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-num font-bold text-xs text-slate-400">Rp</span>
-                  <input id="split-rate-input" type="number" step="any" min="1" oninput="onSplitRateInputChange()" class="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-amber-500" />
+                  <input id="split-rate-input" type="text" inputmode="decimal" oninput="onSplitRateInputChange()" onblur="formatRateInputOnBlur('split-rate-input')" placeholder="17.828,697" class="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-amber-500 transition-colors" />
                 </div>
-                <button type="button" onclick="saveSplitRateToApp()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs whitespace-nowrap transition-all">
+                <button type="button" onclick="saveSplitRateToApp()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs whitespace-nowrap transition-all active:scale-95">
                   Simpan Kurs Aktif
                 </button>
               </div>
             </div>
 
+            <!-- Mode Selector -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <button id="mode-gross-btn" onclick="setSplitMode('gross')" class="p-3 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-left transition-all">
                 <div class="font-bold text-xs text-amber-600 dark:text-amber-400">Mode Normal (Dari 100% Kotor)</div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Input total pendapatan kotor lalu bagi sesuai %</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Input total pendapatan lalu bagi sesuai % tiap orang</p>
               </button>
               <button id="mode-reverse-btn" onclick="setSplitMode('reverse')" class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-left transition-all">
-                <div class="font-bold text-xs text-slate-700 dark:text-slate-300">Mode Hitung Balik (Dari % Bersih)</div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Input angka bagian bersih untuk cari 100% kotor</p>
+                <div class="font-bold text-xs text-slate-700 dark:text-slate-300">Mode Hitung Balik (Dari Bagian Saya)</div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Input nominal bagian Anda untuk cari total kotor</p>
               </button>
             </div>
 
+            <!-- Amount & Fee -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label id="split-amount-label" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Total Pendapatan Kotor (USD)</label>
                 <div class="relative">
                   <span id="split-amount-prefix" class="absolute left-3.5 top-1/2 -translate-y-1/2 font-num font-bold text-sm text-emerald-500">$</span>
-                  <input id="split-amount-input" type="number" step="any" value="1000" oninput="calculateSplit()" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500" />
+                  <input id="split-amount-input" type="text" inputmode="decimal" value="1.000" oninput="calculateSplit()" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500 transition-colors" />
                 </div>
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Potongan Biaya / Admin (Opsional)</label>
                 <div class="relative">
                   <span id="split-fee-prefix" class="absolute left-3.5 top-1/2 -translate-y-1/2 font-num font-bold text-sm text-slate-400">$</span>
-                  <input id="split-fee-input" type="number" step="any" value="0" oninput="calculateSplit()" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500" />
+                  <input id="split-fee-input" type="text" inputmode="decimal" value="0" oninput="calculateSplit()" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500 transition-colors" />
                 </div>
               </div>
             </div>
 
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Skema Pembagian Persen (Saya / Partner)</label>
-                <span class="text-[11px] text-slate-400">Klik preset atau isi manual</span>
-              </div>
-              <div class="flex flex-wrap gap-2 mb-3">
-                <button onclick="applySplitPreset(40, 60)" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-bold font-num transition-colors">40% / 60%</button>
-                <button onclick="applySplitPreset(50, 50)" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-bold font-num transition-colors">50% / 50%</button>
-                <button onclick="applySplitPreset(60, 40)" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-bold font-num transition-colors">60% / 40%</button>
-                <button onclick="applySplitPreset(70, 30)" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-bold font-num transition-colors">70% / 30%</button>
-                <button onclick="applySplitPreset(80, 20)" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-bold font-num transition-colors">80% / 20%</button>
+            <!-- Quick Presets & Party Controls -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Preset & Jumlah Pihak</label>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="applyPreset2Parties(37.5, 62.5)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold font-num transition-colors">37,5% / Sisa</button>
+                  <button type="button" onclick="applyPreset2Parties(40, 60)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold font-num transition-colors">40% / 60%</button>
+                  <button type="button" onclick="applyPreset3Parties(25, 25, 50)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold font-num transition-colors">25% / 25% / 50%</button>
+                  <button type="button" onclick="applyEqualSplit(3)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold transition-colors">Bagi 3 Rata</button>
+                  <button type="button" onclick="applyEqualSplit(4)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold transition-colors">Bagi 4 Rata</button>
+                </div>
               </div>
 
-              <div class="grid grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mb-1">Persentase Bagian Saya (%)</label>
-                  <input id="split-my-pct" type="number" step="any" min="0" max="100" value="40" oninput="syncPartnerPct()" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-emerald-500" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-purple-600 dark:text-purple-400 mb-1">Persentase Bagian Partner (%)</label>
-                  <input id="split-partner-pct" type="number" step="any" min="0" max="100" value="60" oninput="syncMyPct()" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-purple-500" />
+              <!-- Dynamic Parties List -->
+              <div id="split-parties-container" class="space-y-2.5">
+                <!-- Rendered by JS -->
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <button type="button" onclick="addSplitParty()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 text-amber-600 dark:text-amber-400 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                  <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                  <span>Tambah Orang / Bagian</span>
+                </button>
+                <div class="text-xs font-num">
+                  <span class="text-slate-500 dark:text-slate-400">Total Persen:</span>
+                  <strong id="split-total-pct-label" class="ml-1 text-emerald-500">100%</strong>
                 </div>
               </div>
             </div>
           </div>
 
+          <!-- Right Split Results & Save to Pocket -->
           <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-5">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
                 <h4 class="font-bold text-base">Rincian Hasil Pembagian</h4>
-                <span id="split-summary-badge" class="text-xs font-num font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500">40% / 60%</span>
+                <span id="split-summary-badge" class="text-xs font-num font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500">3 Pihak</span>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 space-y-1.5 text-xs">
                 <div class="flex justify-between">
                   <span class="text-slate-500 dark:text-slate-400">Kurs Perhitungan:</span>
-                  <span id="split-active-rate" class="font-num font-bold">1 USD = Rp 16.250</span>
+                  <span id="split-active-rate" class="font-num font-bold">1 USD = Rp 17.828,697</span>
                 </div>
                 <div class="flex justify-between">
                   <span class="text-slate-500 dark:text-slate-400">Total 100% Kotor:</span>
-                  <span id="res-gross-display" class="font-num font-bold">$1,000.00 (Rp 16.250.000)</span>
+                  <span id="res-gross-display" class="font-num font-bold">$1,000.00 (Rp 17.828.697)</span>
                 </div>
                 <div class="flex justify-between">
                   <span class="text-slate-500 dark:text-slate-400">Setelah Potongan Biaya:</span>
-                  <span id="res-net-display" class="font-num font-bold">$1,000.00 (Rp 16.250.000)</span>
+                  <span id="res-net-display" class="font-num font-bold">$1,000.00 (Rp 17.828.697)</span>
                 </div>
               </div>
 
-              <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-1">
-                <div class="flex items-center justify-between">
-                  <span id="res-my-label" class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Bagian Saya (40%)</span>
-                  <i data-lucide="wallet" class="w-4 h-4 text-emerald-500"></i>
-                </div>
-                <div id="res-my-idr" class="font-num text-2xl font-extrabold text-slate-900 dark:text-white">Rp 6.500.000</div>
-                <div id="res-my-usd" class="font-num text-xs font-semibold text-emerald-600 dark:text-emerald-400">$400.00 USD</div>
-              </div>
-
-              <div class="p-4 rounded-2xl bg-purple-500/10 border border-purple-500/30 space-y-1">
-                <div class="flex items-center justify-between">
-                  <span id="res-partner-label" class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Bagian Partner (60%)</span>
-                  <i data-lucide="users" class="w-4 h-4 text-purple-500"></i>
-                </div>
-                <div id="res-partner-idr" class="font-num text-xl font-bold text-slate-900 dark:text-white">Rp 9.750.000</div>
-                <div id="res-partner-usd" class="font-num text-xs font-semibold text-purple-600 dark:text-purple-400">$600.00 USD</div>
+              <!-- Dynamic Result Cards per Party -->
+              <div id="split-results-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+                <!-- Rendered by JS -->
               </div>
             </div>
 
+            <!-- Save My Share directly to a Pocket -->
             <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Masukkan Bagian Saya ke Kantong:</label>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Masukkan Bagian Utama (Pihak #1) ke Kantong:</label>
                 <select id="split-target-pocket" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:border-amber-500"></select>
               </div>
               <input id="split-note-input" type="text" placeholder="Catatan transaksi (mis. Bagi hasil proyek bulan ini)" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-amber-500" />
               <button onclick="recordSplitToPocket()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all active:scale-95">
                 <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                <span>Catat Bagian Saya ke Kantong</span>
+                <span>Catat Bagian Utama ke Kantong</span>
               </button>
             </div>
           </div>
@@ -480,7 +498,7 @@
       </section>
 
       <!-- TAB 3: TRANSACTIONS HISTORY -->
-      <section id="tab-transactions" class="tab-panel hidden space-y-4">
+      <section id="tab-transactions" class="tab-panel panel-smooth hidden space-y-4">
         <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -507,11 +525,11 @@
       </section>
 
       <!-- TAB 4: POCKETS MANAGEMENT -->
-      <section id="tab-pockets" class="tab-panel hidden space-y-4">
+      <section id="tab-pockets" class="tab-panel panel-smooth hidden space-y-4">
         <div class="flex items-center justify-between">
           <div>
             <h3 class="font-bold text-lg">Kelola Kantong Bank Jago & Dompet</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Edit saldo, kurangi pengeluaran yang harus diambil, atau tambah kantong</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Edit saldo, kurangi pengeluaran yang harus diambil, dan cek total akhir</p>
           </div>
           <button onclick="openPocketModal()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5">
             <i data-lucide="plus" class="w-4 h-4"></i>
@@ -526,31 +544,31 @@
 
   <!-- MOBILE BOTTOM NAVIGATION -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#0D1320]/95 glass-card border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 flex items-center justify-around">
-    <button onclick="switchTab('dashboard')" data-mob-nav="dashboard" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-bold text-amber-500">
+    <button onclick="switchTab('dashboard')" data-mob-nav="dashboard" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-bold text-amber-500 transition-colors">
       <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
       <span>Beranda</span>
     </button>
-    <button onclick="switchTab('split')" data-mob-nav="split" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400">
+    <button onclick="switchTab('split')" data-mob-nav="split" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors">
       <i data-lucide="percent" class="w-4 h-4"></i>
       <span>Bagi Hasil</span>
     </button>
-    <button onclick="switchTab('transactions')" data-mob-nav="transactions" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400">
+    <button onclick="switchTab('transactions')" data-mob-nav="transactions" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors">
       <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
       <span>Mutasi</span>
     </button>
-    <button onclick="switchTab('pockets')" data-mob-nav="pockets" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400">
+    <button onclick="switchTab('pockets')" data-mob-nav="pockets" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors">
       <i data-lucide="layers" class="w-4 h-4"></i>
       <span>Kantong</span>
     </button>
   </nav>
 
-  <!-- MODAL: RATE EDITOR -->
+  <!-- MODAL: RATE EDITOR (PAYPAL FORMAT 17.828,697) -->
   <div id="rate-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+    <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 panel-smooth">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="font-bold text-base">Pengaturan Kurs USD ke IDR</h3>
-          <p id="rate-modal-market-info" class="text-xs text-slate-500 dark:text-slate-400">Kurs pasar asli: Rp 16.250</p>
+          <p id="rate-modal-market-info" class="text-xs text-slate-500 dark:text-slate-400">Kurs pasar asli: Rp 17.828,697</p>
         </div>
         <button onclick="closeRateModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -559,10 +577,10 @@
 
       <div>
         <div class="flex items-center justify-between mb-1">
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Nilai 1 USD (dalam Rupiah)</label>
-          <span id="modal-rate-formatted" class="font-num text-xs font-bold text-amber-500">Rp 16.250</span>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Nilai 1 USD (Format Titik & Koma, cth: 17.828,697)</label>
+          <span id="modal-rate-formatted" class="font-num text-xs font-bold text-amber-500">Rp 17.828,697</span>
         </div>
-        <input id="modal-rate-input" type="number" step="any" oninput="updateModalRatePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500" />
+        <input id="modal-rate-input" type="text" inputmode="decimal" oninput="updateModalRatePreview()" onblur="formatRateInputOnBlur('modal-rate-input')" placeholder="17.828,697" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500" />
       </div>
 
       <div class="flex flex-wrap gap-2">
@@ -586,7 +604,7 @@
 
   <!-- MODAL: TRANSACTION -->
   <div id="tx-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+    <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 panel-smooth">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base">Catat Transaksi Baru</h3>
         <button onclick="closeTxModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
@@ -610,7 +628,7 @@
             <label class="block text-xs font-semibold">Nominal</label>
             <span id="tx-amount-formatted" class="font-num text-[11px] font-bold text-amber-500"></span>
           </div>
-          <input id="tx-amount-input" type="number" step="any" placeholder="0" oninput="updateTxAmountPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm" />
+          <input id="tx-amount-input" type="text" inputmode="decimal" placeholder="0" oninput="updateTxAmountPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm" />
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1">Mata Uang</label>
@@ -633,9 +651,9 @@
     </div>
   </div>
 
-  <!-- MODAL: POCKET (EDIT SALDO, PENGURANGAN PENGELUARAN & TOTAL AKHIR) -->
+  <!-- MODAL: POCKET -->
   <div id="pocket-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+    <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 panel-smooth">
       <div class="flex items-center justify-between">
         <h3 id="pocket-modal-title" class="font-bold text-base">Tambah Kantong Baru</h3>
         <button onclick="closePocketModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
@@ -655,7 +673,7 @@
             <label id="pocket-balance-label" class="block text-xs font-semibold">Saldo (IDR)</label>
             <span id="pocket-balance-formatted" class="font-num text-[11px] font-bold text-slate-400">Rp 0</span>
           </div>
-          <input id="pocket-balance-input" type="number" step="any" value="0" oninput="recalcPocketModalTotal()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm" />
+          <input id="pocket-balance-input" type="text" inputmode="decimal" value="0" oninput="recalcPocketModalTotal()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm" />
         </div>
 
         <div id="pocket-deduct-wrapper">
@@ -663,7 +681,7 @@
             <label class="block text-xs font-semibold text-rose-500">Pengurangan Diambil (IDR)</label>
             <span id="pocket-deduct-formatted" class="font-num text-[11px] font-bold text-rose-500">-Rp 0</span>
           </div>
-          <input id="pocket-deduct-input" type="number" step="any" min="0" value="0" placeholder="0" oninput="recalcPocketModalTotal()" class="w-full px-3.5 py-2.5 rounded-xl bg-rose-500/5 dark:bg-rose-950/20 border border-rose-500/40 font-num font-bold text-sm text-rose-600 dark:text-rose-400 focus:outline-none focus:border-rose-500" />
+          <input id="pocket-deduct-input" type="text" inputmode="decimal" value="0" placeholder="0" oninput="recalcPocketModalTotal()" class="w-full px-3.5 py-2.5 rounded-xl bg-rose-500/5 dark:bg-rose-950/20 border border-rose-500/40 font-num font-bold text-sm text-rose-600 dark:text-rose-400 focus:outline-none focus:border-rose-500" />
         </div>
       </div>
 
@@ -700,7 +718,7 @@
 
   <!-- MODAL: BACKUP & RESTORE -->
   <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+    <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 panel-smooth">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="font-bold text-base">Backup & Restore Data (HP ↔ PC)</h3>
@@ -733,19 +751,19 @@
   <div id="toast-container" class="fixed top-16 right-4 z-50 space-y-2 pointer-events-none"></div>
 
   <script>
-    const STORAGE_KEY = 'sakujago_v2_state';
+    const STORAGE_KEY = 'sakujago_v3_state';
 
     const defaultState = {
       theme: 'dark',
       activeTab: 'dashboard',
       rate: {
-        current: 16250,
-        market: 16250,
+        current: 17828.697,
+        market: 17828.697,
         isCustom: false,
         autoDaily: true,
         lastSyncDateKey: '',
         lastUpdatedAt: '',
-        source: 'Default',
+        source: 'PayPal Ref',
         history: []
       },
       pockets: [
@@ -759,8 +777,10 @@
         mode: 'gross',
         amount: 1000,
         fee: 0,
-        myPct: 40,
-        partnerPct: 60
+        parties: [
+          { id: 'party-me', name: 'Bagian Saya', pct: 37.5 },
+          { id: 'party-partner', name: 'Partner', pct: 62.5 }
+        ]
       },
       txFormType: 'income'
     };
@@ -772,11 +792,15 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
+        const mergedSplit = { ...structuredClone(defaultState.split), ...(parsed.split || {}) };
+        if (!Array.isArray(mergedSplit.parties) || mergedSplit.parties.length === 0) {
+          mergedSplit.parties = structuredClone(defaultState.split.parties);
+        }
         return {
           ...structuredClone(defaultState),
           ...parsed,
           rate: { ...structuredClone(defaultState.rate), ...(parsed.rate || {}) },
-          split: { ...structuredClone(defaultState.split), ...(parsed.split || {}) },
+          split: mergedSplit,
           pockets: Array.isArray(parsed.pockets) && parsed.pockets.length ? parsed.pockets : structuredClone(defaultState.pockets),
           transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
         };
@@ -789,13 +813,68 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    // Format Rupiah asli memakai titik pemisah ribuan (contoh: Rp 1.000.000, Rp 10.000)
+    // Parse angka yang memakai titik ribuan (.) dan/atau koma desimal (,) gaya PayPal (17.828,697 atau 37,5)
+    function parseFlexibleNumber(val) {
+      if (typeof val === 'number') return isFinite(val) ? val : 0;
+      if (!val) return 0;
+      let str = String(val).trim().replace(/\s+/g, '');
+      if (!str) return 0;
+
+      const hasComma = str.includes(',');
+      const hasDot = str.includes('.');
+
+      if (hasComma && hasDot) {
+        // Contoh: 17.828,697 -> hapus titik ribuan, ubah koma jadi titik desimal
+        str = str.replace(/\./g, '').replace(',', '.');
+      } else if (hasComma) {
+        // Contoh: 37,5 atau 18412,777 -> ubah koma jadi titik desimal
+        str = str.replace(',', '.');
+      } else if (hasDot) {
+        // Jika ada lebih dari satu titik (mis. 1.000.000), hapus semua titik ribuan
+        const dotParts = str.split('.');
+        if (dotParts.length > 2) {
+          str = str.replace(/\./g, '');
+        }
+      }
+
+      const num = parseFloat(str);
+      return isFinite(num) ? num : 0;
+    }
+
+    // Format Rupiah pakai titik ribuan (contoh: Rp 1.000.000, Rp 10.000)
     function formatIDR(num) {
       const n = Number(num) || 0;
       const sign = n < 0 ? '-' : '';
       const absVal = Math.round(Math.abs(n));
       const dotted = absVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
       return `${sign}Rp ${dotted}`;
+    }
+
+    // Format kurs gaya PayPal (contoh: Rp 17.828,697 atau Rp 18.412,777)
+    function formatRatePayPal(num) {
+      const n = Number(num) || 0;
+      const sign = n < 0 ? '-' : '';
+      const absVal = Math.abs(n);
+      const fixedStr = Number.isInteger(absVal) ? String(absVal) : Number(absVal.toFixed(4)).toString();
+      const [intPart, decPart] = fixedStr.split('.');
+      const dottedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return decPart ? `${sign}Rp ${dottedInt},${decPart}` : `${sign}Rp ${dottedInt}`;
+    }
+
+    // Format angka input gaya PayPal tanpa simbol Rp (contoh: 17.828,697)
+    function formatNumberPayPalInput(num) {
+      const n = Number(num) || 0;
+      const fixedStr = Number.isInteger(n) ? String(n) : Number(n.toFixed(4)).toString();
+      const [intPart, decPart] = fixedStr.split('.');
+      const dottedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return decPart ? `${dottedInt},${decPart}` : dottedInt;
+    }
+
+    // Format persen pakai koma jika ada desimal (contoh: 37,5% atau 25%)
+    function formatPercentID(pct) {
+      const n = Number(pct) || 0;
+      const rounded = Math.round(n * 1000) / 1000;
+      return String(rounded).replace('.', ',') + '%';
     }
 
     function formatUSD(num) {
@@ -829,7 +908,7 @@
         error: 'bg-rose-500 text-white',
         info: 'bg-slate-900 dark:bg-slate-800 text-white border border-slate-700'
       };
-      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold transition-all ${colors[type] || colors.info}`;
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold transition-all duration-200 ${colors[type] || colors.info}`;
       el.textContent = message;
       container.appendChild(el);
       setTimeout(() => {
@@ -865,25 +944,30 @@
 
       document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
       const activePanel = document.getElementById(`tab-${tabName}`);
-      if (activePanel) activePanel.classList.remove('hidden');
+      if (activePanel) {
+        activePanel.classList.remove('hidden');
+        activePanel.classList.remove('panel-smooth');
+        void activePanel.offsetWidth;
+        activePanel.classList.add('panel-smooth');
+      }
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isCurrent = btn.dataset.nav === tabName;
         btn.className = isCurrent
-          ? 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-amber-500/15 text-amber-600 dark:text-amber-400'
-          : 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all';
+          ? 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-amber-500/15 text-amber-600 dark:text-amber-400'
+          : 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200';
       });
 
       document.querySelectorAll('.mob-nav-btn').forEach(btn => {
         const isCurrent = btn.dataset.mobNav === tabName;
         btn.className = isCurrent
-          ? 'mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-bold text-amber-500'
-          : 'mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400';
+          ? 'mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-bold text-amber-500 transition-colors'
+          : 'mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors';
       });
 
       const titles = {
         dashboard: ['Beranda & Ringkasan Kantong', 'Pantau saldo IDR/USD, kurs harian asli, dan pembagian hasil'],
-        split: ['Kalkulator Bagi Hasil & Kurs USD', 'Edit kurs langsung di halaman bagi hasil, hitung kotor/bersih & hitung balik'],
+        split: ['Kalkulator Bagi Hasil & Kurs USD', 'Persenan koma (37,5%), bagi 2/3/4+, nama kustom & kurs format PayPal'],
         transactions: ['Riwayat Transaksi', 'Catatan seluruh mutasi masuk dan keluar di setiap kantong'],
         pockets: ['Kelola Kantong Bank Jago', 'Edit saldo, kurangi pengeluaran yang harus diambil, dan cek total akhir']
       };
@@ -891,7 +975,11 @@
       document.getElementById('desktop-page-title').textContent = t;
       document.getElementById('desktop-page-subtitle').textContent = s;
 
-      if (tabName === 'split') syncSplitRateInputFromState();
+      if (tabName === 'split') {
+        syncSplitRateInputFromState();
+        renderSplitPartiesUI();
+        calculateSplit();
+      }
       if (tabName === 'transactions') renderTransactionsPage();
       if (tabName === 'pockets') renderPocketsPage();
       renderIcons();
@@ -936,7 +1024,7 @@
           const data = await res.json();
           const val = ep.parse(data);
           if (val && isFinite(val) && val > 1000) {
-            fetchedRate = Math.round(val * 100) / 100;
+            fetchedRate = Math.round(val * 1000) / 1000;
             usedSource = ep.name;
             break;
           }
@@ -965,7 +1053,7 @@
         calculateSplit();
         renderDashboard();
         if (manualTrigger) {
-          showToast(`Kurs diperbarui: 1 USD = ${formatIDR(fetchedRate)} (${usedSource})`, 'success');
+          showToast(`Kurs diperbarui: 1 USD = ${formatRatePayPal(fetchedRate)} (${usedSource})`, 'success');
         }
       } else if (manualTrigger) {
         showToast('Gagal mengambil kurs live. Anda tetap bisa mengedit kurs manual.', 'error');
@@ -982,62 +1070,72 @@
     }
 
     function renderRateUI() {
-      const cur = Number(state.rate.current) || 16250;
+      const cur = Number(state.rate.current) || 17828.697;
       const mkt = Number(state.rate.market) || cur;
       const modeText = state.rate.isCustom ? 'Kurs Diedit Manual' : 'Auto Live Harian';
 
-      document.getElementById('header-rate-pill').textContent = formatIDR(cur);
-      document.getElementById('sidebar-rate-display').textContent = formatIDR(cur);
+      document.getElementById('header-rate-pill').textContent = formatRatePayPal(cur);
+      document.getElementById('sidebar-rate-display').textContent = formatRatePayPal(cur);
       document.getElementById('sidebar-rate-badge').textContent = state.rate.isCustom ? 'Manual' : 'Live';
       document.getElementById('sidebar-rate-time').textContent = state.rate.lastUpdatedAt
         ? `Update: ${state.rate.lastUpdatedAt} (${state.rate.source})`
         : 'Belum disinkronkan';
 
-      document.getElementById('banner-rate-value').textContent = formatIDR(cur);
-      document.getElementById('banner-rate-market-ref').textContent = `Kurs pasar asli: ${formatIDR(mkt)} (${state.rate.source})`;
+      document.getElementById('banner-rate-value').textContent = formatRatePayPal(cur);
+      document.getElementById('banner-rate-market-ref').textContent = `Kurs pasar asli: ${formatRatePayPal(mkt)} (${state.rate.source})`;
       document.getElementById('banner-rate-mode').textContent = modeText;
       document.getElementById('banner-rate-updated').innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i><span>Terakhir diperbarui: ${state.rate.lastUpdatedAt || 'Manual / Awal'} • Auto-harian: ${state.rate.autoDaily ? 'Aktif' : 'Nonaktif'}</span>`;
 
       document.getElementById('auto-daily-rate-toggle').checked = Boolean(state.rate.autoDaily);
-      document.getElementById('split-active-rate').textContent = `1 USD = ${formatIDR(cur)}`;
-      document.getElementById('split-rate-ref-text').textContent = `Kurs pasar asli: ${formatIDR(mkt)} • ${state.rate.isCustom ? 'Mode Edit Manual' : 'Mengikuti Kurs Aktif'}`;
+      document.getElementById('split-active-rate').textContent = `1 USD = ${formatRatePayPal(cur)}`;
+      document.getElementById('split-rate-ref-text').textContent = `Kurs pasar asli: ${formatRatePayPal(mkt)} • ${state.rate.isCustom ? 'Mode Edit Manual' : 'Mengikuti Kurs Aktif'}`;
 
       renderIcons();
     }
 
+    function formatRateInputOnBlur(inputId) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      const parsed = parseFlexibleNumber(el.value);
+      if (parsed > 0) {
+        el.value = formatNumberPayPalInput(parsed);
+      }
+    }
+
+    // Split page inline rate editing
     function syncSplitRateInputFromState() {
       const rateInput = document.getElementById('split-rate-input');
       if (rateInput) {
-        rateInput.value = Number(state.rate.current) || 16250;
+        rateInput.value = formatNumberPayPalInput(Number(state.rate.current) || 17828.697);
       }
     }
 
     function getEffectiveSplitRate() {
       const inputEl = document.getElementById('split-rate-input');
-      const val = inputEl ? Number(inputEl.value) : Number(state.rate.current);
+      const val = inputEl ? parseFlexibleNumber(inputEl.value) : Number(state.rate.current);
       if (val && isFinite(val) && val > 0) return val;
-      return Number(state.rate.current) || 16250;
+      return Number(state.rate.current) || 17828.697;
     }
 
     function onSplitRateInputChange() {
-      const val = Number(document.getElementById('split-rate-input').value);
+      const val = parseFlexibleNumber(document.getElementById('split-rate-input').value);
       if (val && isFinite(val) && val > 0) {
-        document.getElementById('split-active-rate').textContent = `1 USD = ${formatIDR(val)} (Pratinjau)`;
+        document.getElementById('split-active-rate').textContent = `1 USD = ${formatRatePayPal(val)} (Pratinjau)`;
       }
       calculateSplit();
     }
 
     function adjustSplitRate(delta) {
       const inputEl = document.getElementById('split-rate-input');
-      const currentVal = Number(inputEl.value) || Number(state.rate.current) || 16250;
-      const nextVal = Math.max(100, Math.round((currentVal + delta) * 100) / 100);
-      inputEl.value = nextVal;
+      const currentVal = parseFlexibleNumber(inputEl.value) || Number(state.rate.current) || 17828.697;
+      const nextVal = Math.max(100, Math.round((currentVal + delta) * 1000) / 1000);
+      inputEl.value = formatNumberPayPalInput(nextVal);
       onSplitRateInputChange();
     }
 
     function resetSplitRateToMarket() {
-      const marketVal = Number(state.rate.market) || 16250;
-      document.getElementById('split-rate-input').value = marketVal;
+      const marketVal = Number(state.rate.market) || 17828.697;
+      document.getElementById('split-rate-input').value = formatNumberPayPalInput(marketVal);
       state.rate.current = marketVal;
       state.rate.isCustom = false;
       state.rate.lastUpdatedAt = formatNowLabel();
@@ -1047,40 +1145,41 @@
       convertQuickUsdToIdr();
       calculateSplit();
       renderDashboard();
-      showToast(`Kurs dikembalikan ke pasar: ${formatIDR(marketVal)}`, 'info');
+      showToast(`Kurs dikembalikan ke pasar: ${formatRatePayPal(marketVal)}`, 'info');
     }
 
     function saveSplitRateToApp() {
-      const val = Number(document.getElementById('split-rate-input').value);
+      const val = parseFlexibleNumber(document.getElementById('split-rate-input').value);
       if (!val || !isFinite(val) || val <= 0) {
         showToast('Masukkan nilai kurs yang valid', 'error');
         return;
       }
       state.rate.current = val;
-      state.rate.isCustom = val !== Number(state.rate.market);
+      state.rate.isCustom = Math.abs(val - Number(state.rate.market)) > 0.0001;
       state.rate.lastUpdatedAt = formatNowLabel();
+      document.getElementById('split-rate-input').value = formatNumberPayPalInput(val);
       pushRateHistory(val, 'Edit di Bagi Hasil');
       saveState();
       renderRateUI();
       convertQuickUsdToIdr();
       calculateSplit();
       renderDashboard();
-      showToast(`Kurs aktif disimpan: 1 USD = ${formatIDR(val)}`, 'success');
+      showToast(`Kurs aktif disimpan: 1 USD = ${formatRatePayPal(val)}`, 'success');
     }
 
     function updateModalRatePreview() {
-      const val = Number(document.getElementById('modal-rate-input').value) || 0;
-      document.getElementById('modal-rate-formatted').textContent = formatIDR(val);
+      const val = parseFlexibleNumber(document.getElementById('modal-rate-input').value);
+      document.getElementById('modal-rate-formatted').textContent = formatRatePayPal(val);
     }
 
     function openRateModal() {
-      document.getElementById('modal-rate-input').value = state.rate.current;
+      document.getElementById('modal-rate-input').value = formatNumberPayPalInput(state.rate.current);
       updateModalRatePreview();
-      document.getElementById('rate-modal-market-info').textContent = `Kurs pasar asli: ${formatIDR(state.rate.market)} (${state.rate.source})`;
+      document.getElementById('rate-modal-market-info').textContent = `Kurs pasar asli: ${formatRatePayPal(state.rate.market)} (${state.rate.source})`;
       const histEl = document.getElementById('rate-history-list');
       const items = state.rate.history || [];
       histEl.innerHTML = items.length
-        ? items.map(h => `<div class="py-1.5 flex items-center justify-between"><span class="font-num font-bold">${formatIDR(h.rate)}</span><span class="text-slate-400">${h.source} • ${h.time}</span></div>`).join('')
+        ? items.map(h => `<div class="py-1.5 flex items-center justify-between"><span class="font-num font-bold">${formatRatePayPal(h.rate)}</span><span class="text-slate-400">${h.source} • ${h.time}</span></div>`).join('')
         : '<p class="py-2 text-slate-400">Belum ada riwayat kurs.</p>';
 
       const modal = document.getElementById('rate-modal');
@@ -1096,13 +1195,15 @@
 
     function adjustModalRate(delta) {
       const input = document.getElementById('modal-rate-input');
-      input.value = Math.max(100, (Number(input.value) || state.rate.current) + delta);
+      const cur = parseFlexibleNumber(input.value) || state.rate.current;
+      const next = Math.max(100, Math.round((cur + delta) * 1000) / 1000);
+      input.value = formatNumberPayPalInput(next);
       updateModalRatePreview();
     }
 
     function resetRateToMarket() {
-      const mkt = Number(state.rate.market) || 16250;
-      document.getElementById('modal-rate-input').value = mkt;
+      const mkt = Number(state.rate.market) || 17828.697;
+      document.getElementById('modal-rate-input').value = formatNumberPayPalInput(mkt);
       state.rate.current = mkt;
       state.rate.isCustom = false;
       state.rate.lastUpdatedAt = formatNowLabel();
@@ -1114,17 +1215,17 @@
       calculateSplit();
       renderDashboard();
       closeRateModal();
-      showToast(`Direset ke kurs pasar: ${formatIDR(mkt)}`, 'success');
+      showToast(`Direset ke kurs pasar: ${formatRatePayPal(mkt)}`, 'success');
     }
 
     function saveCustomRate() {
-      const val = Number(document.getElementById('modal-rate-input').value);
+      const val = parseFlexibleNumber(document.getElementById('modal-rate-input').value);
       if (!val || !isFinite(val) || val <= 0) {
         showToast('Masukkan kurs yang valid', 'error');
         return;
       }
       state.rate.current = val;
-      state.rate.isCustom = val !== Number(state.rate.market);
+      state.rate.isCustom = Math.abs(val - Number(state.rate.market)) > 0.0001;
       state.rate.lastUpdatedAt = formatNowLabel();
       pushRateHistory(val, 'Edit Manual');
       saveState();
@@ -1134,31 +1235,180 @@
       calculateSplit();
       renderDashboard();
       closeRateModal();
-      showToast(`Kurs disimpan: 1 USD = ${formatIDR(val)}`, 'success');
+      showToast(`Kurs disimpan: 1 USD = ${formatRatePayPal(val)}`, 'success');
     }
 
+    // Quick Converter
     function convertQuickUsdToIdr() {
-      const rate = Number(state.rate.current) || 16250;
-      const usd = Number(document.getElementById('quick-usd-input').value) || 0;
+      const rate = Number(state.rate.current) || 17828.697;
+      const usd = parseFlexibleNumber(document.getElementById('quick-usd-input').value);
       const idrRounded = Math.round(usd * rate);
-      document.getElementById('quick-idr-input').value = idrRounded;
+      document.getElementById('quick-idr-input').value = formatNumberPayPalInput(idrRounded);
       document.getElementById('quick-idr-formatted').textContent = formatIDR(idrRounded);
     }
 
     function convertQuickIdrToUsd() {
-      const rate = Number(state.rate.current) || 16250;
-      const idr = Number(document.getElementById('quick-idr-input').value) || 0;
+      const rate = Number(state.rate.current) || 17828.697;
+      const idr = parseFlexibleNumber(document.getElementById('quick-idr-input').value);
       document.getElementById('quick-idr-formatted').textContent = formatIDR(idr);
-      document.getElementById('quick-usd-input').value = rate > 0 ? (idr / rate).toFixed(2) : '0.00';
+      const usdVal = rate > 0 ? (idr / rate) : 0;
+      document.getElementById('quick-usd-input').value = formatNumberPayPalInput(Number(usdVal.toFixed(2)));
     }
 
     function sendQuickConvertToSplit() {
-      const usdVal = Number(document.getElementById('quick-usd-input').value) || 0;
+      const usdVal = parseFlexibleNumber(document.getElementById('quick-usd-input').value);
       setSplitCurrency('USD');
       setSplitMode('gross');
-      document.getElementById('split-amount-input').value = usdVal;
+      document.getElementById('split-amount-input').value = formatNumberPayPalInput(usdVal);
       calculateSplit();
       switchTab('split');
+    }
+
+    // Split Calculator with Multiple Parties, Custom Names, Comma Decimals & Remainder
+    function renderSplitPartiesUI() {
+      const container = document.getElementById('split-parties-container');
+      const parties = state.split.parties || [];
+
+      container.innerHTML = parties.map((party, index) => {
+        const pctDisplay = formatNumberPayPalInput(party.pct);
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center gap-2.5 transition-all">
+            <div class="flex items-center gap-2 flex-1 min-w-0">
+              <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-500 font-num font-bold text-xs flex items-center justify-center shrink-0">${index + 1}</span>
+              <input
+                type="text"
+                value="${escapeHtmlAttr(party.name)}"
+                oninput="updatePartyName(${index}, this.value)"
+                placeholder="Nama pihak (cth: Orang A)"
+                class="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:border-amber-500"
+              />
+            </div>
+
+            <div class="flex items-center gap-1.5 justify-end">
+              <div class="relative w-24">
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  value="${pctDisplay}"
+                  oninput="updatePartyPct(${index}, this.value)"
+                  class="w-full pl-2.5 pr-6 py-1.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-num font-bold text-xs text-right focus:outline-none focus:border-amber-500"
+                />
+                <span class="absolute right-2 top-1/2 -translate-y-1/2 font-num text-xs font-bold text-slate-400">%</span>
+              </div>
+
+              ${parties.length > 1 ? `
+                <button type="button" onclick="fillRemainderForParty(${index})" title="Isi sisa agar total 100%" class="px-2 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold whitespace-nowrap transition-colors">
+                  Sisa %
+                </button>
+              ` : ''}
+
+              ${parties.length > 2 ? `
+                <button type="button" onclick="removeSplitParty(${index})" title="Hapus pihak" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderIcons();
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function updatePartyName(index, val) {
+      if (!state.split.parties[index]) return;
+      state.split.parties[index].name = val;
+      saveState();
+      calculateSplit();
+    }
+
+    function updatePartyPct(index, val) {
+      if (!state.split.parties[index]) return;
+      state.split.parties[index].pct = Math.max(0, parseFlexibleNumber(val));
+      saveState();
+      calculateSplit();
+    }
+
+    function fillRemainderForParty(targetIndex) {
+      const parties = state.split.parties;
+      let otherSum = 0;
+      parties.forEach((p, idx) => {
+        if (idx !== targetIndex) otherSum += (Number(p.pct) || 0);
+      });
+      const rem = Math.max(0, Math.round((100 - otherSum) * 1000) / 1000);
+      parties[targetIndex].pct = rem;
+      saveState();
+      renderSplitPartiesUI();
+      calculateSplit();
+      showToast(`Diisi sisa ${formatPercentID(rem)} untuk ${parties[targetIndex].name || 'Pihak #' + (targetIndex + 1)}`, 'info');
+    }
+
+    function addSplitParty() {
+      const nextNum = state.split.parties.length + 1;
+      const labels = ['Orang A', 'Orang B', 'Orang C', 'Orang D'];
+      const defaultName = labels[nextNum - 2] || `Pihak ${nextNum}`;
+      state.split.parties.push({
+        id: 'party-' + Date.now() + '-' + nextNum,
+        name: defaultName,
+        pct: 0
+      });
+      saveState();
+      renderSplitPartiesUI();
+      calculateSplit();
+    }
+
+    function removeSplitParty(index) {
+      if (state.split.parties.length <= 2) return;
+      state.split.parties.splice(index, 1);
+      saveState();
+      renderSplitPartiesUI();
+      calculateSplit();
+    }
+
+    function applyPreset2Parties(myPct, partnerPct) {
+      state.split.parties = [
+        { id: 'party-me', name: state.split.parties[0]?.name || 'Bagian Saya', pct: myPct },
+        { id: 'party-partner', name: state.split.parties[1]?.name || 'Partner', pct: partnerPct }
+      ];
+      saveState();
+      renderSplitPartiesUI();
+      calculateSplit();
+    }
+
+    function applyPreset3Parties(p1, p2, p3) {
+      state.split.parties = [
+        { id: 'party-1', name: state.split.parties[0]?.name || 'Bagian Saya', pct: p1 },
+        { id: 'party-2', name: state.split.parties[1]?.name || 'Orang A', pct: p2 },
+        { id: 'party-3', name: state.split.parties[2]?.name || 'Orang B', pct: p3 }
+      ];
+      saveState();
+      renderSplitPartiesUI();
+      calculateSplit();
+    }
+
+    function applyEqualSplit(count) {
+      const base = Math.floor((100 / count) * 100) / 100;
+      const list = [];
+      let allocated = 0;
+      const names = ['Bagian Saya', 'Orang A', 'Orang B', 'Orang C', 'Orang D'];
+      for (let i = 0; i < count; i++) {
+        const isLast = i === count - 1;
+        const pct = isLast ? Math.round((100 - allocated) * 100) / 100 : base;
+        allocated += pct;
+        list.push({
+          id: 'party-eq-' + i,
+          name: state.split.parties[i]?.name || names[i] || `Pihak ${i + 1}`,
+          pct
+        });
+      }
+      state.split.parties = list;
+      saveState();
+      renderSplitPartiesUI();
+      calculateSplit();
     }
 
     function setSplitCurrency(curr) {
@@ -1174,6 +1424,7 @@
       document.getElementById('split-amount-prefix').textContent = isUsd ? '$' : 'Rp';
       document.getElementById('split-fee-prefix').textContent = isUsd ? '$' : 'Rp';
       updateSplitAmountLabel();
+      saveState();
       calculateSplit();
     }
 
@@ -1187,44 +1438,27 @@
         ? 'p-3 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-left transition-all'
         : 'p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-left transition-all';
       updateSplitAmountLabel();
+      saveState();
       calculateSplit();
     }
 
     function updateSplitAmountLabel() {
       const curr = state.split.currency;
+      const firstPartyName = state.split.parties[0]?.name || 'Bagian Saya';
       if (state.split.mode === 'reverse') {
-        document.getElementById('split-amount-label').textContent = `Nominal Bagian Bersih Anda (${curr})`;
+        document.getElementById('split-amount-label').textContent = `Nominal ${firstPartyName} (${curr})`;
       } else {
         document.getElementById('split-amount-label').textContent = `Total Pendapatan Kotor (${curr})`;
       }
     }
 
-    function applySplitPreset(myPct, partnerPct) {
-      document.getElementById('split-my-pct').value = myPct;
-      document.getElementById('split-partner-pct').value = partnerPct;
-      calculateSplit();
-    }
-
-    function syncPartnerPct() {
-      const my = Math.min(100, Math.max(0, Number(document.getElementById('split-my-pct').value) || 0));
-      document.getElementById('split-my-pct').value = my;
-      document.getElementById('split-partner-pct').value = Math.round((100 - my) * 100) / 100;
-      calculateSplit();
-    }
-
-    function syncMyPct() {
-      const partner = Math.min(100, Math.max(0, Number(document.getElementById('split-partner-pct').value) || 0));
-      document.getElementById('split-partner-pct').value = partner;
-      document.getElementById('split-my-pct').value = Math.round((100 - partner) * 100) / 100;
-      calculateSplit();
-    }
-
     function getSplitCalculationResult() {
       const rate = getEffectiveSplitRate();
-      const inputAmt = Math.max(0, Number(document.getElementById('split-amount-input').value) || 0);
-      const inputFee = Math.max(0, Number(document.getElementById('split-fee-input').value) || 0);
-      const myPct = Math.min(100, Math.max(0, Number(document.getElementById('split-my-pct').value) || 0));
-      const partnerPct = Math.min(100, Math.max(0, Number(document.getElementById('split-partner-pct').value) || 0));
+      const inputAmt = Math.max(0, parseFlexibleNumber(document.getElementById('split-amount-input').value));
+      const inputFee = Math.max(0, parseFlexibleNumber(document.getElementById('split-fee-input').value));
+      const parties = state.split.parties || [];
+      const firstPct = Number(parties[0]?.pct) || 0;
+      const totalPct = parties.reduce((s, p) => s + (Number(p.pct) || 0), 0);
 
       const toUsd = (v) => state.split.currency === 'USD' ? v : (rate > 0 ? v / rate : 0);
       const toIdr = (v) => state.split.currency === 'IDR' ? v : (v * rate);
@@ -1232,56 +1466,88 @@
       let grossOrig = inputAmt;
       let netOrig = Math.max(0, grossOrig - inputFee);
 
-      if (state.split.mode === 'reverse' && myPct > 0) {
-        netOrig = inputAmt / (myPct / 100);
+      if (state.split.mode === 'reverse' && firstPct > 0) {
+        netOrig = inputAmt / (firstPct / 100);
         grossOrig = netOrig + inputFee;
       }
 
-      const myShareOrig = netOrig * (myPct / 100);
-      const partnerShareOrig = netOrig * (partnerPct / 100);
+      const partyBreakdowns = parties.map((p, idx) => {
+        const pct = Number(p.pct) || 0;
+        const shareOrig = netOrig * (pct / 100);
+        return {
+          index: idx,
+          name: (p.name || '').trim() || `Pihak #${idx + 1}`,
+          pct,
+          usd: toUsd(shareOrig),
+          idr: toIdr(shareOrig)
+        };
+      });
 
       return {
         rate,
-        myPct,
-        partnerPct,
+        totalPct,
         grossUsd: toUsd(grossOrig),
         grossIdr: toIdr(grossOrig),
         netUsd: toUsd(netOrig),
         netIdr: toIdr(netOrig),
-        myUsd: toUsd(myShareOrig),
-        myIdr: toIdr(myShareOrig),
-        partnerUsd: toUsd(partnerShareOrig),
-        partnerIdr: toIdr(partnerShareOrig)
+        partyBreakdowns
       };
     }
 
     function calculateSplit() {
       const res = getSplitCalculationResult();
-      document.getElementById('split-summary-badge').textContent = `${res.myPct}% / ${res.partnerPct}%`;
+      const totalPctFormatted = formatPercentID(res.totalPct);
+      const totalPctEl = document.getElementById('split-total-pct-label');
+      totalPctEl.textContent = totalPctFormatted;
+      totalPctEl.className = Math.abs(res.totalPct - 100) < 0.01
+        ? 'ml-1 text-emerald-500 font-bold'
+        : 'ml-1 text-amber-500 font-bold';
+
+      document.getElementById('split-summary-badge').textContent = `${res.partyBreakdowns.length} Pihak • ${totalPctFormatted}`;
       document.getElementById('res-gross-display').textContent = `${formatUSD(res.grossUsd)} (${formatIDR(res.grossIdr)})`;
       document.getElementById('res-net-display').textContent = `${formatUSD(res.netUsd)} (${formatIDR(res.netIdr)})`;
-      document.getElementById('res-my-label').textContent = `Bagian Saya (${res.myPct}%)`;
-      document.getElementById('res-my-idr').textContent = formatIDR(res.myIdr);
-      document.getElementById('res-my-usd').textContent = `${formatUSD(res.myUsd)} USD`;
-      document.getElementById('res-partner-label').textContent = `Bagian Partner (${res.partnerPct}%)`;
-      document.getElementById('res-partner-idr').textContent = formatIDR(res.partnerIdr);
-      document.getElementById('res-partner-usd').textContent = `${formatUSD(res.partnerUsd)} USD`;
+
+      const palette = [
+        'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400',
+        'bg-purple-500/10 border-purple-500/30 text-purple-600 dark:text-purple-400',
+        'bg-sky-500/10 border-sky-500/30 text-sky-600 dark:text-sky-400',
+        'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400'
+      ];
+
+      const listEl = document.getElementById('split-results-list');
+      listEl.innerHTML = res.partyBreakdowns.map((item, idx) => {
+        const styleClass = palette[idx % palette.length];
+        const isFirst = idx === 0;
+        return `
+          <div class="p-3.5 rounded-2xl border ${styleClass} space-y-1 transition-all">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider truncate">${item.name} (${formatPercentID(item.pct)})</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/60 dark:bg-slate-900/60 shrink-0">${isFirst ? 'Utama' : `Pihak ${idx + 1}`}</span>
+            </div>
+            <div class="font-num ${isFirst ? 'text-xl sm:text-2xl font-extrabold' : 'text-lg font-bold'} text-slate-900 dark:text-white">${formatIDR(item.idr)}</div>
+            <div class="font-num text-xs font-semibold opacity-90">${formatUSD(item.usd)} USD</div>
+          </div>
+        `;
+      }).join('');
     }
 
     function recordSplitToPocket() {
       const res = getSplitCalculationResult();
+      const mainParty = res.partyBreakdowns[0];
+      if (!mainParty) return;
+
       const pocketId = document.getElementById('split-target-pocket').value;
       const pocket = state.pockets.find(p => p.id === pocketId);
       if (!pocket) {
         showToast('Pilih kantong tujuan terlebih dahulu', 'error');
         return;
       }
-      const addIdr = Math.round(res.myIdr);
+      const addIdr = Math.round(mainParty.idr);
       if (addIdr <= 0) {
-        showToast('Nominal bagian saya masih 0', 'error');
+        showToast('Nominal bagian utama masih 0', 'error');
         return;
       }
-      const note = document.getElementById('split-note-input').value.trim() || `Bagi Hasil (${res.myPct}%) • Kurs ${formatIDR(res.rate)}`;
+      const note = document.getElementById('split-note-input').value.trim() || `${mainParty.name} (${formatPercentID(mainParty.pct)}) • Kurs ${formatRatePayPal(res.rate)}`;
       pocket.balanceIdr = (Number(pocket.balanceIdr) || 0) + addIdr;
 
       state.transactions.unshift({
@@ -1290,7 +1556,7 @@
         pocketId: pocket.id,
         pocketName: pocket.name,
         amountIdr: addIdr,
-        amountUsd: res.myUsd,
+        amountUsd: mainParty.usd,
         rateUsed: res.rate,
         note,
         date: formatNowLabel()
@@ -1302,6 +1568,7 @@
       showToast(`+${formatIDR(addIdr)} masuk ke ${pocket.name}`, 'success');
     }
 
+    // Pockets & Transactions
     function getColorClasses(color) {
       const map = {
         amber: 'border-amber-500/40 bg-amber-500/5 text-amber-500',
@@ -1324,7 +1591,7 @@
     }
 
     function renderDashboard() {
-      const rate = Number(state.rate.current) || 16250;
+      const rate = Number(state.rate.current) || 17828.697;
       const totalIdr = state.pockets.reduce((acc, p) => acc + (Number(p.balanceIdr) || 0), 0);
       const totalUsd = rate > 0 ? totalIdr / rate : 0;
 
@@ -1342,7 +1609,7 @@
         const pUsd = rate > 0 ? (Number(p.balanceIdr) || 0) / rate : 0;
         const badgeStyle = getColorClasses(p.color);
         return `
-          <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 p-4 shadow-sm transition-all space-y-3">
+          <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 p-4 shadow-sm smooth-card space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span onclick="openTxModal('${p.id}')" class="cursor-pointer font-bold text-sm truncate hover:text-amber-500">${p.name}</span>
               <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border shrink-0 ${badgeStyle}">${p.color}</span>
@@ -1406,7 +1673,7 @@
               <div class="py-3 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <p class="font-semibold text-xs sm:text-sm truncate">${tx.note || 'Transaksi'}</p>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400">${tx.pocketName || 'Kantong'} • ${tx.date || ''} • Kurs ${formatIDR(tx.rateUsed || state.rate.current)}</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">${tx.pocketName || 'Kantong'} • ${tx.date || ''} • Kurs ${formatRatePayPal(tx.rateUsed || state.rate.current)}</p>
                 </div>
                 <div class="flex items-center gap-3 shrink-0">
                   <div class="text-right">
@@ -1441,12 +1708,12 @@
     }
 
     function renderPocketsPage() {
-      const rate = Number(state.rate.current) || 16250;
+      const rate = Number(state.rate.current) || 17828.697;
       const grid = document.getElementById('all-pockets-grid');
       grid.innerHTML = state.pockets.map(p => {
         const pUsd = rate > 0 ? (Number(p.balanceIdr) || 0) / rate : 0;
         return `
-          <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm smooth-card space-y-4">
             <div class="flex items-center justify-between">
               <h4 class="font-bold text-base">${p.name}</h4>
               <div class="flex items-center gap-1">
@@ -1468,8 +1735,8 @@
     }
 
     function recalcPocketModalTotal() {
-      const baseBal = Number(document.getElementById('pocket-balance-input').value) || 0;
-      const deduct = Math.max(0, Number(document.getElementById('pocket-deduct-input').value) || 0);
+      const baseBal = parseFlexibleNumber(document.getElementById('pocket-balance-input').value);
+      const deduct = Math.max(0, parseFlexibleNumber(document.getElementById('pocket-deduct-input').value));
       const finalBal = baseBal - deduct;
 
       document.getElementById('pocket-balance-formatted').textContent = formatIDR(baseBal);
@@ -1490,8 +1757,8 @@
         document.getElementById('pocket-edit-id').value = p.id;
         document.getElementById('pocket-name-input').value = p.name;
         document.getElementById('pocket-balance-label').textContent = 'Saldo Sekarang (IDR)';
-        document.getElementById('pocket-balance-input').value = Number(p.balanceIdr) || 0;
-        document.getElementById('pocket-deduct-input').value = 0;
+        document.getElementById('pocket-balance-input').value = formatNumberPayPalInput(Number(p.balanceIdr) || 0);
+        document.getElementById('pocket-deduct-input').value = '0';
         document.getElementById('pocket-deduct-note').value = '';
         document.getElementById('pocket-color-input').value = p.color || 'amber';
         deductWrapper.classList.remove('hidden');
@@ -1502,8 +1769,8 @@
         document.getElementById('pocket-edit-id').value = '';
         document.getElementById('pocket-name-input').value = '';
         document.getElementById('pocket-balance-label').textContent = 'Saldo Awal (IDR)';
-        document.getElementById('pocket-balance-input').value = 0;
-        document.getElementById('pocket-deduct-input').value = 0;
+        document.getElementById('pocket-balance-input').value = '0';
+        document.getElementById('pocket-deduct-input').value = '0';
         document.getElementById('pocket-deduct-note').value = '';
         document.getElementById('pocket-color-input').value = 'amber';
         deductWrapper.classList.add('hidden');
@@ -1523,11 +1790,11 @@
     function savePocket() {
       const editId = document.getElementById('pocket-edit-id').value;
       const name = document.getElementById('pocket-name-input').value.trim();
-      const baseBalanceIdr = Number(document.getElementById('pocket-balance-input').value) || 0;
-      const deductIdr = Math.max(0, Number(document.getElementById('pocket-deduct-input').value) || 0);
+      const baseBalanceIdr = parseFlexibleNumber(document.getElementById('pocket-balance-input').value);
+      const deductIdr = Math.max(0, parseFlexibleNumber(document.getElementById('pocket-deduct-input').value));
       const deductNote = document.getElementById('pocket-deduct-note').value.trim();
       const color = document.getElementById('pocket-color-input').value;
-      const rate = Number(state.rate.current) || 16250;
+      const rate = Number(state.rate.current) || 17828.697;
 
       if (!name) {
         showToast('Nama kantong wajib diisi', 'error');
@@ -1585,9 +1852,9 @@
     }
 
     function updateTxAmountPreview() {
-      const amt = Number(document.getElementById('tx-amount-input').value) || 0;
+      const amt = parseFlexibleNumber(document.getElementById('tx-amount-input').value);
       const curr = document.getElementById('tx-currency-select').value;
-      const rate = Number(state.rate.current) || 16250;
+      const rate = Number(state.rate.current) || 17828.697;
       if (amt <= 0) {
         document.getElementById('tx-amount-formatted').textContent = '';
         return;
@@ -1635,10 +1902,10 @@
     function saveTransaction() {
       const pocketId = document.getElementById('tx-pocket-select').value;
       const pocket = state.pockets.find(p => p.id === pocketId);
-      const rawAmt = Number(document.getElementById('tx-amount-input').value) || 0;
+      const rawAmt = parseFlexibleNumber(document.getElementById('tx-amount-input').value);
       const curr = document.getElementById('tx-currency-select').value;
       const note = document.getElementById('tx-note-input').value.trim() || (state.txFormType === 'income' ? 'Pemasukan' : 'Pengeluaran');
-      const rate = Number(state.rate.current) || 16250;
+      const rate = Number(state.rate.current) || 17828.697;
 
       if (!pocket || rawAmt <= 0) {
         showToast('Masukkan nominal yang lebih besar dari 0', 'error');
@@ -1672,6 +1939,7 @@
       showToast('Transaksi tersimpan', 'success');
     }
 
+    // Backup & CSV
     function openBackupModal() {
       const modal = document.getElementById('backup-modal');
       modal.classList.remove('hidden');
@@ -1706,17 +1974,22 @@
             showToast('Format file backup tidak valid', 'error');
             return;
           }
+          const mergedSplit = { ...structuredClone(defaultState.split), ...(imported.split || {}) };
+          if (!Array.isArray(mergedSplit.parties) || mergedSplit.parties.length === 0) {
+            mergedSplit.parties = structuredClone(defaultState.split.parties);
+          }
           state = {
             ...structuredClone(defaultState),
             ...imported,
             rate: { ...structuredClone(defaultState.rate), ...(imported.rate || {}) },
-            split: { ...structuredClone(defaultState.split), ...(imported.split || {}) }
+            split: mergedSplit
           };
           saveState();
           applyTheme();
           renderRateUI();
           convertQuickUsdToIdr();
           syncSplitRateInputFromState();
+          renderSplitPartiesUI();
           calculateSplit();
           renderDashboard();
           closeBackupModal();
@@ -1737,7 +2010,7 @@
         `"${(t.pocketName || '').replace(/"/g, '""')}"`,
         Math.round(Number(t.amountIdr) || 0),
         (Number(t.amountUsd) || 0).toFixed(2),
-        Math.round(Number(t.rateUsed) || state.rate.current),
+        Number(t.rateUsed || state.rate.current),
         `"${(t.note || '').replace(/"/g, '""')}"`
       ]);
       const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
@@ -1751,18 +2024,18 @@
       showToast('CSV transaksi diunduh', 'success');
     }
 
+    // Init
     (function initApp() {
       applyTheme();
-      document.getElementById('split-my-pct').value = state.split.myPct;
-      document.getElementById('split-partner-pct').value = state.split.partnerPct;
-      document.getElementById('split-amount-input').value = state.split.amount;
-      document.getElementById('split-fee-input').value = state.split.fee;
+      document.getElementById('split-amount-input').value = formatNumberPayPalInput(state.split.amount);
+      document.getElementById('split-fee-input').value = formatNumberPayPalInput(state.split.fee);
       setSplitCurrency(state.split.currency || 'USD');
       setSplitMode(state.split.mode || 'gross');
 
       renderRateUI();
       convertQuickUsdToIdr();
       syncSplitRateInputFromState();
+      renderSplitPartiesUI();
       calculateSplit();
       renderDashboard();
       switchTab(state.activeTab || 'dashboard');
