@@ -18,7 +18,7 @@
     {
       "src": "/MoneyTracker/logo_apk.jpeg",
       "sizes": "512x512",
-      "type": "png/jpeg",
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]
