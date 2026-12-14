@@ -11,8 +11,8 @@
   <title>SakuJago — Money Tracker, Kurs USD & Bagi Hasil</title>
 
   <link rel="manifest" href="/MoneyTracker/manifest.json" />
-  <link rel="icon" type="image/png" href="/MoneyTracker/logo_apk.png" />
-  <link rel="apple-touch-icon" href="/MoneyTracker/logo_apk.png" />
+  <link rel="icon" type="image/jpeg" href="/MoneyTracker/logo_apk.jpeg" />
+  <link rel="apple-touch-icon" href="/MoneyTracker/logo_apk.jpeg" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -103,7 +103,7 @@
   <!-- DESKTOP SIDEBAR -->
   <aside class="hidden md:flex md:w-64 lg:w-72 md:flex-col md:fixed md:inset-y-0 border-r border-slate-200 dark:border-slate-800/80 bg-white/90 dark:bg-[#0D1320]/95 glass-card z-30">
     <div class="p-6 flex items-center gap-3 border-b border-slate-200 dark:border-slate-800/80">
-      <img src="/MoneyTracker/logo_apk.png" alt="SakuJago" class="w-10 h-10 rounded-xl object-cover shadow-lg shadow-amber-500/20 border border-amber-500/30" />
+      <img src="/MoneyTracker/logo_apk.jpeg" onerror="this.onerror=null;this.src='/MoneyTracker/icon_apk.jpeg';" alt="SakuJago" class="w-10 h-10 rounded-xl object-cover shadow-lg shadow-amber-500/20 border border-amber-500/30 shrink-0" />
       <div>
         <div class="flex items-center gap-1.5">
           <h1 class="font-extrabold text-lg tracking-tight">SakuJago</h1>
@@ -120,7 +120,7 @@
       </button>
       <button onclick="switchTab('split')" data-nav="split" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200">
         <i data-lucide="percent" class="w-4 h-4"></i>
-        <span>Bagi Hasil & Kurs USD</span>
+        <span>Bagi Hasil & Target Harian</span>
       </button>
       <button onclick="switchTab('transactions')" data-nav="transactions" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200">
         <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
@@ -167,7 +167,7 @@
     <header class="sticky top-0 z-20 bg-white/85 dark:bg-[#090D16]/85 glass-card border-b border-slate-200 dark:border-slate-800/80 px-4 sm:px-6 py-3.5">
       <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 md:hidden">
-          <img src="/MoneyTracker/logo_apk.png" alt="SakuJago" class="w-9 h-9 rounded-xl object-cover shadow-md border border-amber-500/30 shrink-0" />
+          <img src="/MoneyTracker/logo_apk.jpeg" onerror="this.onerror=null;this.src='/MoneyTracker/icon_apk.jpeg';" alt="SakuJago" class="w-9 h-9 rounded-xl object-cover shadow-md border border-amber-500/30 shrink-0" />
           <div>
             <h1 class="font-extrabold text-base leading-tight">SakuJago</h1>
             <p class="text-[11px] text-slate-500 dark:text-slate-400">USD & Kantong Tracker</p>
@@ -347,7 +347,7 @@
         </div>
       </section>
 
-      <!-- TAB 2: REVENUE SPLIT & USD CALCULATOR -->
+      <!-- TAB 2: REVENUE SPLIT, TARGET HARIAN & USD CALCULATOR -->
       <section id="tab-split" class="tab-panel panel-smooth hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
@@ -355,8 +355,8 @@
           <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
               <div>
-                <h3 class="font-bold text-lg">Kalkulator Bagi Hasil Kustom</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Mendukung koma (mis. 37,5%), bagi 2/3/4+, dan nama kustom</p>
+                <h3 class="font-bold text-lg">Simulasi Harian & Bagi Hasil Kustom</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Hitung target harian × hari lalu langsung bagi persenan</p>
               </div>
               <div class="flex rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800">
                 <button id="split-curr-usd" onclick="setSplitCurrency('USD')" class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all">USD ($)</button>
@@ -364,7 +364,63 @@
               </div>
             </div>
 
-            <!-- PAYPAL STYLE RATE EDITOR (TITIK RIBUAN & KOMA DESIMAL: 17.828,697) -->
+            <!-- SIMULASI PENDAPATAN HARIAN -->
+            <div class="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/25 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+                    <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                  </span>
+                  <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Simulasi Pendapatan Harian</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Edit nominal per hari & jumlah hari sesuka keinginan</p>
+                  </div>
+                </div>
+                <label class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold cursor-pointer select-none">
+                  <input id="daily-auto-sync-toggle" type="checkbox" onchange="toggleDailyAutoSync(this.checked)" class="accent-emerald-500 w-3.5 h-3.5 rounded" checked />
+                  <span>Otomatis ke Bagi Hasil</span>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                <div class="sm:col-span-5">
+                  <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Pendapatan per Hari (<span id="daily-curr-label">USD</span>)</label>
+                  <div class="relative">
+                    <span id="daily-amount-prefix" class="absolute left-3 top-1/2 -translate-y-1/2 font-num font-bold text-xs text-emerald-500">$</span>
+                    <input id="daily-rate-amount-input" type="text" inputmode="decimal" value="5" oninput="calculateDailyProjection()" class="w-full pl-8 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
+                  </div>
+                </div>
+
+                <div class="sm:col-span-4">
+                  <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Jumlah Hari</label>
+                  <div class="relative">
+                    <input id="daily-days-input" type="text" inputmode="decimal" value="30" oninput="calculateDailyProjection()" class="w-full pl-3 pr-11 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">Hari</span>
+                  </div>
+                </div>
+
+                <div class="sm:col-span-3">
+                  <button type="button" onclick="applyDailyToSplit()" class="w-full py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-all active:scale-95">
+                    Bagi Hasilkan
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="setDailyPresetDays(7)" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-[11px] font-num font-bold transition-colors">7 Hari</button>
+                  <button type="button" onclick="setDailyPresetDays(14)" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-[11px] font-num font-bold transition-colors">14 Hari</button>
+                  <button type="button" onclick="setDailyPresetDays(30)" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-[11px] font-num font-bold transition-colors">30 Hari</button>
+                  <button type="button" onclick="setDailyPresetDays(60)" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-[11px] font-num font-bold transition-colors">60 Hari</button>
+                </div>
+                <div class="text-right">
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">Total Akumulasi: </span>
+                  <span id="daily-total-summary" class="font-num text-xs font-extrabold text-emerald-600 dark:text-emerald-400">$150.00 (Rp 2.674.305)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAYPAL STYLE RATE EDITOR -->
             <div class="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/25 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -408,7 +464,7 @@
                 <label id="split-amount-label" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Total Pendapatan Kotor (USD)</label>
                 <div class="relative">
                   <span id="split-amount-prefix" class="absolute left-3.5 top-1/2 -translate-y-1/2 font-num font-bold text-sm text-emerald-500">$</span>
-                  <input id="split-amount-input" type="text" inputmode="decimal" value="1.000" oninput="calculateSplit()" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500 transition-colors" />
+                  <input id="split-amount-input" type="text" inputmode="decimal" value="150" oninput="onManualSplitAmountEdit()" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500 transition-colors" />
                 </div>
               </div>
               <div>
@@ -433,10 +489,7 @@
                 </div>
               </div>
 
-              <!-- Dynamic Parties List -->
-              <div id="split-parties-container" class="space-y-2.5">
-                <!-- Rendered by JS -->
-              </div>
+              <div id="split-parties-container" class="space-y-2.5"></div>
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <button type="button" onclick="addSplitParty()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 text-amber-600 dark:text-amber-400 text-xs font-bold flex items-center gap-1.5 transition-colors">
@@ -456,7 +509,7 @@
             <div class="space-y-4">
               <div class="flex items-center justify-between">
                 <h4 class="font-bold text-base">Rincian Hasil Pembagian</h4>
-                <span id="split-summary-badge" class="text-xs font-num font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500">3 Pihak</span>
+                <span id="split-summary-badge" class="text-xs font-num font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500">2 Pihak</span>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 space-y-1.5 text-xs">
@@ -466,27 +519,23 @@
                 </div>
                 <div class="flex justify-between">
                   <span class="text-slate-500 dark:text-slate-400">Total 100% Kotor:</span>
-                  <span id="res-gross-display" class="font-num font-bold">$1,000.00 (Rp 17.828.697)</span>
+                  <span id="res-gross-display" class="font-num font-bold">$150.00 (Rp 2.674.305)</span>
                 </div>
                 <div class="flex justify-between">
                   <span class="text-slate-500 dark:text-slate-400">Setelah Potongan Biaya:</span>
-                  <span id="res-net-display" class="font-num font-bold">$1,000.00 (Rp 17.828.697)</span>
+                  <span id="res-net-display" class="font-num font-bold">$150.00 (Rp 2.674.305)</span>
                 </div>
               </div>
 
-              <!-- Dynamic Result Cards per Party -->
-              <div id="split-results-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
-                <!-- Rendered by JS -->
-              </div>
+              <div id="split-results-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
             </div>
 
-            <!-- Save My Share directly to a Pocket -->
             <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
               <div>
                 <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Masukkan Bagian Utama (Pihak #1) ke Kantong:</label>
                 <select id="split-target-pocket" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:border-amber-500"></select>
               </div>
-              <input id="split-note-input" type="text" placeholder="Catatan transaksi (mis. Bagi hasil proyek bulan ini)" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-amber-500" />
+              <input id="split-note-input" type="text" placeholder="Catatan transaksi (mis. Target 30 hari x $5)" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-amber-500" />
               <button onclick="recordSplitToPocket()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all active:scale-95">
                 <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                 <span>Catat Bagian Utama ke Kantong</span>
@@ -562,7 +611,7 @@
     </button>
   </nav>
 
-  <!-- MODAL: RATE EDITOR (PAYPAL FORMAT 17.828,697) -->
+  <!-- MODAL: RATE EDITOR -->
   <div id="rate-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 panel-smooth">
       <div class="flex items-center justify-between">
@@ -751,7 +800,7 @@
   <div id="toast-container" class="fixed top-16 right-4 z-50 space-y-2 pointer-events-none"></div>
 
   <script>
-    const STORAGE_KEY = 'sakujago_v3_state';
+    const STORAGE_KEY = 'sakujago_v4_state';
 
     const defaultState = {
       theme: 'dark',
@@ -772,10 +821,15 @@
         { id: 'p-split', name: 'Kantong Bagi Hasil', balanceIdr: 0, color: 'purple' }
       ],
       transactions: [],
+      dailySim: {
+        perDay: 5,
+        days: 30,
+        autoSync: true
+      },
       split: {
         currency: 'USD',
         mode: 'gross',
-        amount: 1000,
+        amount: 150,
         fee: 0,
         parties: [
           { id: 'party-me', name: 'Bagian Saya', pct: 37.5 },
@@ -800,6 +854,7 @@
           ...structuredClone(defaultState),
           ...parsed,
           rate: { ...structuredClone(defaultState.rate), ...(parsed.rate || {}) },
+          dailySim: { ...structuredClone(defaultState.dailySim), ...(parsed.dailySim || {}) },
           split: mergedSplit,
           pockets: Array.isArray(parsed.pockets) && parsed.pockets.length ? parsed.pockets : structuredClone(defaultState.pockets),
           transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
@@ -813,7 +868,6 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    // Parse angka yang memakai titik ribuan (.) dan/atau koma desimal (,) gaya PayPal (17.828,697 atau 37,5)
     function parseFlexibleNumber(val) {
       if (typeof val === 'number') return isFinite(val) ? val : 0;
       if (!val) return 0;
@@ -824,13 +878,10 @@
       const hasDot = str.includes('.');
 
       if (hasComma && hasDot) {
-        // Contoh: 17.828,697 -> hapus titik ribuan, ubah koma jadi titik desimal
         str = str.replace(/\./g, '').replace(',', '.');
       } else if (hasComma) {
-        // Contoh: 37,5 atau 18412,777 -> ubah koma jadi titik desimal
         str = str.replace(',', '.');
       } else if (hasDot) {
-        // Jika ada lebih dari satu titik (mis. 1.000.000), hapus semua titik ribuan
         const dotParts = str.split('.');
         if (dotParts.length > 2) {
           str = str.replace(/\./g, '');
@@ -841,7 +892,6 @@
       return isFinite(num) ? num : 0;
     }
 
-    // Format Rupiah pakai titik ribuan (contoh: Rp 1.000.000, Rp 10.000)
     function formatIDR(num) {
       const n = Number(num) || 0;
       const sign = n < 0 ? '-' : '';
@@ -850,7 +900,6 @@
       return `${sign}Rp ${dotted}`;
     }
 
-    // Format kurs gaya PayPal (contoh: Rp 17.828,697 atau Rp 18.412,777)
     function formatRatePayPal(num) {
       const n = Number(num) || 0;
       const sign = n < 0 ? '-' : '';
@@ -861,7 +910,6 @@
       return decPart ? `${sign}Rp ${dottedInt},${decPart}` : `${sign}Rp ${dottedInt}`;
     }
 
-    // Format angka input gaya PayPal tanpa simbol Rp (contoh: 17.828,697)
     function formatNumberPayPalInput(num) {
       const n = Number(num) || 0;
       const fixedStr = Number.isInteger(n) ? String(n) : Number(n.toFixed(4)).toString();
@@ -870,7 +918,6 @@
       return decPart ? `${dottedInt},${decPart}` : dottedInt;
     }
 
-    // Format persen pakai koma jika ada desimal (contoh: 37,5% atau 25%)
     function formatPercentID(pct) {
       const n = Number(pct) || 0;
       const rounded = Math.round(n * 1000) / 1000;
@@ -967,7 +1014,7 @@
 
       const titles = {
         dashboard: ['Beranda & Ringkasan Kantong', 'Pantau saldo IDR/USD, kurs harian asli, dan pembagian hasil'],
-        split: ['Kalkulator Bagi Hasil & Kurs USD', 'Persenan koma (37,5%), bagi 2/3/4+, nama kustom & kurs format PayPal'],
+        split: ['Simulasi Pendapatan Harian & Bagi Hasil', 'Hitung pendapatan/hari × hari lalu langsung bagi persenan'],
         transactions: ['Riwayat Transaksi', 'Catatan seluruh mutasi masuk dan keluar di setiap kantong'],
         pockets: ['Kelola Kantong Bank Jago', 'Edit saldo, kurangi pengeluaran yang harus diambil, dan cek total akhir']
       };
@@ -977,6 +1024,7 @@
 
       if (tabName === 'split') {
         syncSplitRateInputFromState();
+        calculateDailyProjection();
         renderSplitPartiesUI();
         calculateSplit();
       }
@@ -1029,7 +1077,7 @@
             break;
           }
         } catch (err) {
-          // Try next endpoint
+          // Try next
         }
       }
 
@@ -1050,6 +1098,7 @@
         renderRateUI();
         convertQuickUsdToIdr();
         syncSplitRateInputFromState();
+        calculateDailyProjection();
         calculateSplit();
         renderDashboard();
         if (manualTrigger) {
@@ -1102,7 +1151,6 @@
       }
     }
 
-    // Split page inline rate editing
     function syncSplitRateInputFromState() {
       const rateInput = document.getElementById('split-rate-input');
       if (rateInput) {
@@ -1122,6 +1170,7 @@
       if (val && isFinite(val) && val > 0) {
         document.getElementById('split-active-rate').textContent = `1 USD = ${formatRatePayPal(val)} (Pratinjau)`;
       }
+      calculateDailyProjection();
       calculateSplit();
     }
 
@@ -1143,6 +1192,7 @@
       saveState();
       renderRateUI();
       convertQuickUsdToIdr();
+      calculateDailyProjection();
       calculateSplit();
       renderDashboard();
       showToast(`Kurs dikembalikan ke pasar: ${formatRatePayPal(marketVal)}`, 'info');
@@ -1162,9 +1212,73 @@
       saveState();
       renderRateUI();
       convertQuickUsdToIdr();
+      calculateDailyProjection();
       calculateSplit();
       renderDashboard();
       showToast(`Kurs aktif disimpan: 1 USD = ${formatRatePayPal(val)}`, 'success');
+    }
+
+    function toggleDailyAutoSync(checked) {
+      state.dailySim.autoSync = Boolean(checked);
+      saveState();
+      if (state.dailySim.autoSync) {
+        calculateDailyProjection();
+      }
+    }
+
+    function setDailyPresetDays(daysCount) {
+      document.getElementById('daily-days-input').value = String(daysCount);
+      calculateDailyProjection();
+    }
+
+    function calculateDailyProjection() {
+      const rate = getEffectiveSplitRate();
+      const perDay = Math.max(0, parseFlexibleNumber(document.getElementById('daily-rate-amount-input').value));
+      const days = Math.max(0, parseFlexibleNumber(document.getElementById('daily-days-input').value));
+
+      state.dailySim.perDay = perDay;
+      state.dailySim.days = days;
+      saveState();
+
+      const totalOrig = perDay * days;
+      const isUsd = state.split.currency === 'USD';
+      const totalUsd = isUsd ? totalOrig : (rate > 0 ? totalOrig / rate : 0);
+      const totalIdr = isUsd ? (totalOrig * rate) : totalOrig;
+
+      document.getElementById('daily-total-summary').textContent = `${formatUSD(totalUsd)} (${formatIDR(totalIdr)})`;
+
+      if (state.dailySim.autoSync) {
+        if (state.split.mode !== 'gross') {
+          setSplitMode('gross');
+        }
+        state.split.amount = totalOrig;
+        document.getElementById('split-amount-input').value = formatNumberPayPalInput(totalOrig);
+        calculateSplit();
+      }
+    }
+
+    function applyDailyToSplit() {
+      const perDay = Math.max(0, parseFlexibleNumber(document.getElementById('daily-rate-amount-input').value));
+      const days = Math.max(0, parseFlexibleNumber(document.getElementById('daily-days-input').value));
+      const totalOrig = perDay * days;
+
+      setSplitMode('gross');
+      state.split.amount = totalOrig;
+      document.getElementById('split-amount-input').value = formatNumberPayPalInput(totalOrig);
+      saveState();
+      calculateSplit();
+      showToast(`Total ${formatNumberPayPalInput(totalOrig)} ${state.split.currency} (${days} hari) dimasukkan ke Bagi Hasil`, 'success');
+    }
+
+    function onManualSplitAmountEdit() {
+      state.split.amount = Math.max(0, parseFlexibleNumber(document.getElementById('split-amount-input').value));
+      if (state.dailySim.autoSync) {
+        state.dailySim.autoSync = false;
+        const toggleEl = document.getElementById('daily-auto-sync-toggle');
+        if (toggleEl) toggleEl.checked = false;
+      }
+      saveState();
+      calculateSplit();
     }
 
     function updateModalRatePreview() {
@@ -1212,6 +1326,7 @@
       renderRateUI();
       convertQuickUsdToIdr();
       syncSplitRateInputFromState();
+      calculateDailyProjection();
       calculateSplit();
       renderDashboard();
       closeRateModal();
@@ -1232,13 +1347,13 @@
       renderRateUI();
       convertQuickUsdToIdr();
       syncSplitRateInputFromState();
+      calculateDailyProjection();
       calculateSplit();
       renderDashboard();
       closeRateModal();
       showToast(`Kurs disimpan: 1 USD = ${formatRatePayPal(val)}`, 'success');
     }
 
-    // Quick Converter
     function convertQuickUsdToIdr() {
       const rate = Number(state.rate.current) || 17828.697;
       const usd = parseFlexibleNumber(document.getElementById('quick-usd-input').value);
@@ -1257,6 +1372,10 @@
 
     function sendQuickConvertToSplit() {
       const usdVal = parseFlexibleNumber(document.getElementById('quick-usd-input').value);
+      state.dailySim.autoSync = false;
+      const toggleEl = document.getElementById('daily-auto-sync-toggle');
+      if (toggleEl) toggleEl.checked = false;
+
       setSplitCurrency('USD');
       setSplitMode('gross');
       document.getElementById('split-amount-input').value = formatNumberPayPalInput(usdVal);
@@ -1264,7 +1383,6 @@
       switchTab('split');
     }
 
-    // Split Calculator with Multiple Parties, Custom Names, Comma Decimals & Remainder
     function renderSplitPartiesUI() {
       const container = document.getElementById('split-parties-container');
       const parties = state.split.parties || [];
@@ -1421,10 +1539,13 @@
         ? 'px-3 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all'
         : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition-all';
 
+      document.getElementById('daily-curr-label').textContent = curr;
+      document.getElementById('daily-amount-prefix').textContent = isUsd ? '$' : 'Rp';
       document.getElementById('split-amount-prefix').textContent = isUsd ? '$' : 'Rp';
       document.getElementById('split-fee-prefix').textContent = isUsd ? '$' : 'Rp';
       updateSplitAmountLabel();
       saveState();
+      calculateDailyProjection();
       calculateSplit();
     }
 
@@ -1568,7 +1689,6 @@
       showToast(`+${formatIDR(addIdr)} masuk ke ${pocket.name}`, 'success');
     }
 
-    // Pockets & Transactions
     function getColorClasses(color) {
       const map = {
         amber: 'border-amber-500/40 bg-amber-500/5 text-amber-500',
@@ -1939,7 +2059,6 @@
       showToast('Transaksi tersimpan', 'success');
     }
 
-    // Backup & CSV
     function openBackupModal() {
       const modal = document.getElementById('backup-modal');
       modal.classList.remove('hidden');
@@ -1982,13 +2101,18 @@
             ...structuredClone(defaultState),
             ...imported,
             rate: { ...structuredClone(defaultState.rate), ...(imported.rate || {}) },
+            dailySim: { ...structuredClone(defaultState.dailySim), ...(imported.dailySim || {}) },
             split: mergedSplit
           };
           saveState();
           applyTheme();
+          document.getElementById('daily-rate-amount-input').value = formatNumberPayPalInput(state.dailySim.perDay);
+          document.getElementById('daily-days-input').value = formatNumberPayPalInput(state.dailySim.days);
+          document.getElementById('daily-auto-sync-toggle').checked = Boolean(state.dailySim.autoSync);
           renderRateUI();
           convertQuickUsdToIdr();
           syncSplitRateInputFromState();
+          calculateDailyProjection();
           renderSplitPartiesUI();
           calculateSplit();
           renderDashboard();
@@ -2024,9 +2148,12 @@
       showToast('CSV transaksi diunduh', 'success');
     }
 
-    // Init
     (function initApp() {
       applyTheme();
+      document.getElementById('daily-rate-amount-input').value = formatNumberPayPalInput(state.dailySim.perDay);
+      document.getElementById('daily-days-input').value = formatNumberPayPalInput(state.dailySim.days);
+      document.getElementById('daily-auto-sync-toggle').checked = Boolean(state.dailySim.autoSync);
+
       document.getElementById('split-amount-input').value = formatNumberPayPalInput(state.split.amount);
       document.getElementById('split-fee-input').value = formatNumberPayPalInput(state.split.fee);
       setSplitCurrency(state.split.currency || 'USD');
@@ -2035,10 +2162,12 @@
       renderRateUI();
       convertQuickUsdToIdr();
       syncSplitRateInputFromState();
+      calculateDailyProjection();
       renderSplitPartiesUI();
       calculateSplit();
       renderDashboard();
       switchTab(state.activeTab || 'dashboard');
+      renderIcons();
 
       if (state.rate.autoDaily && state.rate.lastSyncDateKey !== getTodayDateKey()) {
         fetchLiveRate(false);
