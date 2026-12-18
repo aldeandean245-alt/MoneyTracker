@@ -50,6 +50,10 @@
   </script>
 
   <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
     body {
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
@@ -109,30 +113,30 @@
   <aside class="hidden md:flex md:w-64 lg:w-72 md:flex-col md:fixed md:inset-y-0 border-r border-slate-200 dark:border-slate-800/80 bg-white/90 dark:bg-[#0D1320]/95 glass-card z-30">
     <div class="p-6 flex items-center gap-3 border-b border-slate-200 dark:border-slate-800/80">
       <img src="./logo_apk.jpeg" onerror="this.onerror=null;this.src='./icon_apk.jpeg';" alt="SakuJago" class="w-10 h-10 rounded-xl object-cover shadow-lg shadow-amber-500/20 border border-amber-500/30 shrink-0" />
-      <div>
+      <div class="min-w-0">
         <div class="flex items-center gap-1.5">
-          <h1 class="font-extrabold text-lg tracking-tight">SakuJago</h1>
-          <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-500 border border-amber-500/30">USD+IDR</span>
+          <h1 class="font-extrabold text-lg tracking-tight truncate">SakuJago</h1>
+          <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-500 border border-amber-500/30 shrink-0">USD+IDR</span>
         </div>
-        <p class="text-xs text-slate-500 dark:text-slate-400">Kantong, Kurs & Bagi Hasil</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Kantong, Kurs & Bagi Hasil</p>
       </div>
     </div>
 
     <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
       <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-amber-500/15 text-amber-600 dark:text-amber-400">
-        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
         <span>Beranda & Kantong</span>
       </button>
       <button onclick="switchTab('split')" data-nav="split" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200">
-        <i data-lucide="percent" class="w-4 h-4"></i>
+        <i data-lucide="percent" class="w-4 h-4 shrink-0"></i>
         <span>Bagi Hasil & Target Harian</span>
       </button>
       <button onclick="switchTab('transactions')" data-nav="transactions" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200">
-        <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+        <i data-lucide="arrow-left-right" class="w-4 h-4 shrink-0"></i>
         <span>Riwayat Transaksi</span>
       </button>
       <button onclick="switchTab('pockets')" data-nav="pockets" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200">
-        <i data-lucide="layers" class="w-4 h-4"></i>
+        <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
         <span>Kelola Kantong Jago</span>
       </button>
     </nav>
@@ -182,46 +186,48 @@
   </aside>
 
   <!-- MAIN CONTENT WRAPPER -->
-  <div class="flex-1 md:pl-64 lg:pl-72 flex flex-col min-h-screen pb-24 md:pb-8">
+  <div class="flex-1 md:pl-64 lg:pl-72 flex flex-col min-h-screen min-w-0 pb-24 md:pb-8">
 
     <!-- TOP HEADER BAR -->
-    <header class="sticky top-0 z-20 bg-white/85 dark:bg-[#090D16]/85 glass-card border-b border-slate-200 dark:border-slate-800/80 px-4 sm:px-6 py-3.5">
-      <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 md:hidden">
-          <img src="./logo_apk.jpeg" onerror="this.onerror=null;this.src='./icon_apk.jpeg';" alt="SakuJago" class="w-9 h-9 rounded-xl object-cover shadow-md border border-amber-500/30 shrink-0" />
-          <div>
-            <h1 class="font-extrabold text-base leading-tight">SakuJago</h1>
-            <p id="mobile-sync-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[130px]">Mode Lokal</p>
+    <header class="sticky top-0 z-20 bg-white/90 dark:bg-[#090D16]/90 glass-card border-b border-slate-200 dark:border-slate-800/80 px-3.5 sm:px-6 py-3">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-2 min-w-0">
+        <div class="flex items-center gap-2 md:hidden min-w-0">
+          <img src="./logo_apk.jpeg" onerror="this.onerror=null;this.src='./icon_apk.jpeg';" alt="SakuJago" class="w-8 h-8 rounded-lg object-cover shadow-md border border-amber-500/30 shrink-0" />
+          <div class="min-w-0">
+            <h1 class="font-extrabold text-sm leading-tight truncate">SakuJago</h1>
+            <p id="mobile-sync-subtitle" class="text-[10px] text-slate-500 dark:text-slate-400 truncate max-w-[92px]">Mode Lokal</p>
           </div>
         </div>
 
-        <div class="hidden md:block">
-          <h2 id="desktop-page-title" class="font-bold text-lg tracking-tight">Beranda & Ringkasan Kantong</h2>
-          <p id="desktop-page-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Pantau kurs global & PayPal harian otomatis, saldo, dan bagi hasil</p>
+        <div class="hidden md:block min-w-0">
+          <h2 id="desktop-page-title" class="font-bold text-lg tracking-tight truncate">Beranda & Ringkasan Kantong</h2>
+          <p id="desktop-page-subtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">Pantau kurs global & PayPal harian otomatis, saldo, dan bagi hasil</p>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button onclick="openAuthModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-amber-500/15 border border-slate-200 dark:border-slate-700 text-xs font-bold transition-all">
-            <i id="header-auth-icon" data-lucide="cloud" class="w-3.5 h-3.5 text-amber-500"></i>
-            <span id="header-auth-label" class="max-w-[85px] truncate">Login Cloud</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="openAuthModal()" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-amber-500/15 border border-slate-200 dark:border-slate-700 text-xs font-bold transition-all whitespace-nowrap">
+            <i id="header-auth-icon" data-lucide="cloud" class="w-3.5 h-3.5 text-amber-500 shrink-0"></i>
+            <span id="header-auth-label" class="max-w-[90px] truncate">Login Cloud</span>
           </button>
 
-          <button onclick="openRateModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-semibold transition-all">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span id="header-rate-source-tag" class="hidden sm:inline">PayPal:</span>
+          <button onclick="openRateModal()" class="flex items-center gap-1 px-2 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+            <span id="header-rate-source-tag" class="hidden lg:inline">PayPal:</span>
             <span id="header-rate-pill" class="font-num font-bold">Rp 15.440</span>
-            <i data-lucide="pencil" class="w-3 h-3 opacity-75"></i>
           </button>
 
-          <button onclick="openTxModal()" class="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition-all active:scale-95">
-            <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+          <button onclick="openTxModal()" class="flex items-center gap-1 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition-all active:scale-95 whitespace-nowrap">
+            <i data-lucide="plus" class="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5] shrink-0"></i>
             <span>Catat</span>
           </button>
 
-          <button onclick="openBackupModal()" title="Backup & Restore" class="md:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">
+          <button onclick="openAuthModal()" title="Akun Cloud" class="sm:hidden p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-amber-500 shrink-0">
+            <i data-lucide="cloud" class="w-4 h-4"></i>
+          </button>
+          <button onclick="openBackupModal()" title="Backup & Restore" class="md:hidden p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 shrink-0">
             <i data-lucide="database" class="w-4 h-4"></i>
           </button>
-          <button onclick="toggleTheme()" title="Ganti Tema" class="md:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">
+          <button onclick="toggleTheme()" title="Ganti Tema" class="md:hidden p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 shrink-0">
             <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
             <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
           </button>
@@ -230,116 +236,116 @@
     </header>
 
     <!-- MAIN CONTAINER -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 space-y-6">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 pt-4 sm:pt-5 space-y-5 sm:space-y-6 min-w-0">
 
       <!-- TAB 1: DASHBOARD -->
-      <section id="tab-dashboard" class="tab-panel panel-smooth space-y-6">
+      <section id="tab-dashboard" class="tab-panel panel-smooth space-y-5 sm:space-y-6">
         <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-[#131C31] to-slate-900 border border-slate-800 p-4 sm:p-5 text-white shadow-xl relative overflow-hidden space-y-4">
           <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"></div>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-10">
-            <div>
+            <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
-                  Kurs Dolar Harian (Global & PayPal)
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span>Kurs Dolar Harian</span>
                 </span>
-                <span id="banner-rate-mode" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Auto Live Harian</span>
+                <span id="banner-rate-mode" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">Auto Live Harian</span>
               </div>
-              <p id="banner-rate-updated" class="text-xs text-slate-400 flex items-center gap-1.5 mt-1">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-500"></i>
+              <p id="banner-rate-updated" class="text-xs text-slate-400 flex items-start gap-1.5 mt-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5"></i>
                 <span>Menunggu sinkronisasi kurs hari ini...</span>
               </p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-xs cursor-pointer select-none">
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+              <label class="col-span-2 sm:col-span-auto flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-xs cursor-pointer select-none whitespace-nowrap">
                 <input id="auto-daily-rate-toggle" type="checkbox" onchange="toggleAutoDailyRate(this.checked)" class="accent-amber-500 w-3.5 h-3.5 rounded" checked />
                 <span class="text-slate-200 font-medium">Auto-Update Harian</span>
               </label>
-              <button id="btn-refresh-live-rate" onclick="fetchLiveRate(true)" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all active:scale-95">
-                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                <span>Update Sekarang</span>
+              <button id="btn-refresh-live-rate" onclick="fetchLiveRate(true)" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 whitespace-nowrap">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>Update</span>
               </button>
-              <button onclick="openRateModal()" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center gap-1.5 transition-all">
-                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-                <span>Atur Spread / Edit</span>
+              <button onclick="openRateModal()" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-bold text-xs flex items-center justify-center gap-1.5 transition-all whitespace-nowrap">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>Spread / Edit</span>
               </button>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 relative z-10">
-            <button id="card-rate-global" type="button" onclick="selectRateTarget('global')" class="text-left p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/60 hover:border-emerald-400/70 transition-all space-y-1">
+            <button id="card-rate-global" type="button" onclick="selectRateTarget('global')" class="text-left p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/60 hover:border-emerald-400/70 transition-all space-y-1 min-w-0">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-                  <i data-lucide="globe" class="w-3.5 h-3.5"></i>
-                  Kurs Global (Pasar)
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5 truncate">
+                  <i data-lucide="globe" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span class="truncate">Kurs Global</span>
                 </span>
-                <span id="badge-active-global" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300">Pilih Aktif</span>
+                <span id="badge-active-global" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 whitespace-nowrap shrink-0">Pilih Aktif</span>
               </div>
               <div id="banner-global-value" class="font-num text-2xl sm:text-3xl font-extrabold text-white">Rp 16.000</div>
-              <p id="banner-global-source" class="text-[11px] text-slate-400 font-num">Sumber: Menunggu API</p>
+              <p id="banner-global-source" class="text-[11px] text-slate-400 font-num truncate">Sumber: Menunggu API</p>
             </button>
 
-            <button id="card-rate-paypal" type="button" onclick="selectRateTarget('paypal')" class="text-left p-4 rounded-2xl border-2 border-amber-500 bg-amber-500/10 hover:border-amber-400 transition-all space-y-1">
+            <button id="card-rate-paypal" type="button" onclick="selectRateTarget('paypal')" class="text-left p-4 rounded-2xl border-2 border-amber-500 bg-amber-500/10 hover:border-amber-400 transition-all space-y-1 min-w-0">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-                  <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
-                  Kurs Dolar PayPal
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5 truncate">
+                  <i data-lucide="wallet" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span class="truncate">Kurs PayPal</span>
                 </span>
-                <span id="badge-active-paypal" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-slate-950">Dipakai Aktif</span>
+                <span id="badge-active-paypal" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 whitespace-nowrap shrink-0">Dipakai Aktif</span>
               </div>
               <div id="banner-paypal-value" class="font-num text-2xl sm:text-3xl font-extrabold text-white">Rp 15.440</div>
-              <p id="banner-paypal-spread" class="text-[11px] text-amber-200/80 font-num">Estimasi otomatis: Global -3,5%</p>
+              <p id="banner-paypal-spread" class="text-[11px] text-amber-200/80 font-num truncate">Estimasi otomatis: Global -3,5%</p>
             </button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="md:col-span-2 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between smooth-card">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Saldo Gabungan (Semua Kantong)</span>
-                <div id="total-balance-idr" class="font-num text-3xl sm:text-4xl font-extrabold tracking-tight mt-1 text-slate-900 dark:text-white">Rp 0</div>
-                <div class="flex items-center gap-2 mt-1.5">
+          <div class="md:col-span-2 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm flex flex-col justify-between smooth-card min-w-0">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="min-w-0">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Total Saldo Gabungan</span>
+                <div id="total-balance-idr" class="font-num text-2xl sm:text-4xl font-extrabold tracking-tight mt-1 text-slate-900 dark:text-white">Rp 0</div>
+                <div class="flex flex-wrap items-center gap-2 mt-1.5">
                   <span id="total-balance-usd" class="font-num text-sm font-semibold text-emerald-600 dark:text-emerald-400">≈ $0.00 USD</span>
                   <span class="text-xs text-slate-400">•</span>
                   <span id="pocket-count-label" class="text-xs text-slate-500 dark:text-slate-400">0 Kantong Aktif</span>
                 </div>
               </div>
-              <button onclick="openPocketModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-semibold flex items-center gap-1.5 transition-colors">
-                <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+              <button onclick="openPocketModal()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0">
+                <i data-lucide="folder-plus" class="w-3.5 h-3.5 shrink-0"></i>
                 <span>Kantong Baru</span>
               </button>
             </div>
 
-            <div class="grid grid-cols-2 gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+            <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
                   <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
                 </div>
                 <div class="min-w-0">
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Total Pemasukan</p>
-                  <p id="summary-income-idr" class="font-num font-bold text-sm sm:text-base text-emerald-600 dark:text-emerald-400 truncate">Rp 0</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Pemasukan</p>
+                  <p id="summary-income-idr" class="font-num font-bold text-xs sm:text-base text-emerald-600 dark:text-emerald-400 truncate">Rp 0</p>
                 </div>
               </div>
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0">
                   <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                 </div>
                 <div class="min-w-0">
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Total Pengeluaran</p>
-                  <p id="summary-expense-idr" class="font-num font-bold text-sm sm:text-base text-rose-600 dark:text-rose-400 truncate">Rp 0</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Pengeluaran</p>
+                  <p id="summary-expense-idr" class="font-num font-bold text-xs sm:text-base text-rose-600 dark:text-rose-400 truncate">Rp 0</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between space-y-3 smooth-card">
-            <div class="flex items-center justify-between">
+          <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col justify-between space-y-3 smooth-card min-w-0">
+            <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 text-amber-500"></i>
-                Konverter Cepat
+                <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 text-amber-500 shrink-0"></i>
+                <span>Konverter Cepat</span>
               </span>
-              <button onclick="switchTab('split')" class="text-xs font-semibold text-amber-500 hover:underline">Bagi Hasil →</button>
+              <button onclick="switchTab('split')" class="text-xs font-semibold text-amber-500 hover:underline whitespace-nowrap shrink-0">Bagi Hasil →</button>
             </div>
 
             <div class="space-y-2.5">
@@ -351,9 +357,9 @@
                 </div>
               </div>
               <div>
-                <div class="flex items-center justify-between mb-1">
-                  <label class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Setara Rupiah (<span id="quick-rate-label">PayPal</span>)</label>
-                  <span id="quick-idr-formatted" class="font-num text-[11px] font-bold text-amber-600 dark:text-amber-400">Rp 0</span>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <label class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">Rupiah (<span id="quick-rate-label">PayPal</span>)</label>
+                  <span id="quick-idr-formatted" class="font-num text-[11px] font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">Rp 0</span>
                 </div>
                 <div class="relative">
                   <span class="absolute left-3 top-1/2 -translate-y-1/2 font-num font-bold text-xs text-slate-400">Rp</span>
@@ -369,59 +375,59 @@
         </div>
 
         <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
               <h3 class="font-bold text-base">Kantong Keuangan (Bank Jago & Dompet)</h3>
               <p class="text-xs text-slate-500 dark:text-slate-400">Klik Edit / Kurangi untuk potong pengeluaran atau ubah saldo</p>
             </div>
-            <button onclick="openPocketModal()" class="text-xs font-bold text-amber-500 hover:text-amber-400 flex items-center gap-1">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <button onclick="openPocketModal()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 text-amber-600 dark:text-amber-400 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors">
+              <i data-lucide="plus-circle" class="w-3.5 h-3.5 shrink-0"></i>
               <span>Tambah Kantong</span>
             </button>
           </div>
           <div id="dashboard-pockets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
 
-        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
+        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
               <h3 class="font-bold text-base">Mutasi Terbaru</h3>
               <p class="text-xs text-slate-500 dark:text-slate-400">5 aktivitas pemasukan & pengeluaran terakhir</p>
             </div>
-            <button onclick="switchTab('transactions')" class="text-xs font-semibold text-amber-500 hover:underline">Lihat Semua →</button>
+            <button onclick="switchTab('transactions')" class="text-xs font-semibold text-amber-500 hover:underline whitespace-nowrap shrink-0">Lihat Semua →</button>
           </div>
           <div id="recent-transactions-list" class="divide-y divide-slate-100 dark:divide-slate-800/80"></div>
         </div>
       </section>
 
       <!-- TAB 2: REVENUE SPLIT, TARGET HARIAN & USD CALCULATOR -->
-      <section id="tab-split" class="tab-panel panel-smooth hidden space-y-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section id="tab-split" class="tab-panel panel-smooth hidden space-y-5 sm:space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
 
-          <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-5 min-w-0">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
-              <div>
-                <h3 class="font-bold text-lg">Simulasi Harian & Bagi Hasil Kustom</h3>
+              <div class="min-w-0">
+                <h3 class="font-bold text-base sm:text-lg">Simulasi Harian & Bagi Hasil Kustom</h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400">Hitung target harian × hari lalu langsung bagi persenan</p>
               </div>
-              <div class="flex rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800">
-                <button id="split-curr-usd" onclick="setSplitCurrency('USD')" class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all">USD ($)</button>
-                <button id="split-curr-idr" onclick="setSplitCurrency('IDR')" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition-all">IDR (Rp)</button>
+              <div class="flex rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800 shrink-0">
+                <button id="split-curr-usd" onclick="setSplitCurrency('USD')" class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all whitespace-nowrap">USD ($)</button>
+                <button id="split-curr-idr" onclick="setSplitCurrency('IDR')" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition-all whitespace-nowrap">IDR (Rp)</button>
               </div>
             </div>
 
             <div class="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/25 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 min-w-0">
                   <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
                     <i data-lucide="calendar-days" class="w-4 h-4"></i>
                   </span>
-                  <div>
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Simulasi Pendapatan Harian</h4>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Edit nominal per hari & jumlah hari sesuka keinginan</p>
+                  <div class="min-w-0">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 truncate">Simulasi Pendapatan Harian</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Edit nominal per hari & jumlah hari</p>
                   </div>
                 </div>
-                <label class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold cursor-pointer select-none">
+                <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold cursor-pointer select-none whitespace-nowrap">
                   <input id="daily-auto-sync-toggle" type="checkbox" onchange="toggleDailyAutoSync(this.checked)" class="accent-emerald-500 w-3.5 h-3.5 rounded" checked />
                   <span>Otomatis ke Bagi Hasil</span>
                 </label>
@@ -429,7 +435,7 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                 <div class="sm:col-span-5">
-                  <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Pendapatan per Hari (<span id="daily-curr-label">USD</span>)</label>
+                  <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Pendapatan/Hari (<span id="daily-curr-label">USD</span>)</label>
                   <div class="relative">
                     <span id="daily-amount-prefix" class="absolute left-3 top-1/2 -translate-y-1/2 font-num font-bold text-xs text-emerald-500">$</span>
                     <input id="daily-rate-amount-input" type="text" inputmode="decimal" value="5" oninput="calculateDailyProjection()" class="w-full pl-8 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
@@ -445,7 +451,7 @@
                 </div>
 
                 <div class="sm:col-span-3">
-                  <button type="button" onclick="applyDailyToSplit()" class="w-full py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-all active:scale-95">
+                  <button type="button" onclick="applyDailyToSplit()" class="w-full py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-all active:scale-95 whitespace-nowrap">
                     Bagi Hasilkan
                   </button>
                 </div>
@@ -453,13 +459,13 @@
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <div class="flex flex-wrap gap-1.5">
-                  <button type="button" onclick="setDailyPresetDays(7)" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-[11px] font-num font-bold transition-colors">7 Hari</button>
-                  <button type="button" onclick="setDailyPresetDays(14)" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-[11px] font-num font-bold transition-colors">14 Hari</button>
-                  <button type="button" onclick="setDailyPresetDays(30)" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-[11px] font-num font-bold transition-colors">30 Hari</button>
-                  <button type="button" onclick="setDailyPresetDays(60)" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-[11px] font-num font-bold transition-colors">60 Hari</button>
+                  <button type="button" onclick="setDailyPresetDays(7)" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-[11px] font-num font-bold transition-colors whitespace-nowrap">7 Hari</button>
+                  <button type="button" onclick="setDailyPresetDays(14)" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-[11px] font-num font-bold transition-colors whitespace-nowrap">14 Hari</button>
+                  <button type="button" onclick="setDailyPresetDays(30)" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-[11px] font-num font-bold transition-colors whitespace-nowrap">30 Hari</button>
+                  <button type="button" onclick="setDailyPresetDays(60)" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-[11px] font-num font-bold transition-colors whitespace-nowrap">60 Hari</button>
                 </div>
-                <div class="text-right">
-                  <span class="text-[11px] text-slate-500 dark:text-slate-400">Total Akumulasi: </span>
+                <div class="text-left sm:text-right">
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">Total: </span>
                   <span id="daily-total-summary" class="font-num text-xs font-extrabold text-emerald-600 dark:text-emerald-400">$150.00</span>
                 </div>
               </div>
@@ -467,13 +473,13 @@
 
             <div class="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/25 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Kurs 1 USD untuk Perhitungan</span>
-                  <p id="split-rate-ref-text" class="text-[11px] text-slate-500 dark:text-slate-400">Global: Rp 16.000 • PayPal: Rp 15.440</p>
+                <div class="min-w-0">
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 block">Kurs 1 USD untuk Perhitungan</span>
+                  <p id="split-rate-ref-text" class="text-[11px] text-slate-500 dark:text-slate-400 break-words">Global: Rp 16.000 • PayPal: Rp 15.440</p>
                 </div>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="selectRateTarget('global')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold transition-colors">Pakai Global</button>
-                  <button type="button" onclick="selectRateTarget('paypal')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-400 text-[11px] font-bold transition-colors">Pakai PayPal</button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="selectRateTarget('global')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold transition-colors whitespace-nowrap">Pakai Global</button>
+                  <button type="button" onclick="selectRateTarget('paypal')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-400 text-[11px] font-bold transition-colors whitespace-nowrap">Pakai PayPal</button>
                 </div>
               </div>
 
@@ -520,18 +526,18 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Preset & Jumlah Pihak</label>
                 <div class="flex flex-wrap gap-1.5">
-                  <button type="button" onclick="applyPreset2Parties(37.5, 62.5)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold font-num transition-colors">37,5% / Sisa</button>
-                  <button type="button" onclick="applyPreset2Parties(40, 60)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold font-num transition-colors">40% / 60%</button>
-                  <button type="button" onclick="applyPreset3Parties(25, 25, 50)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold font-num transition-colors">25% / 25% / 50%</button>
-                  <button type="button" onclick="applyEqualSplit(3)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold transition-colors">Bagi 3 Rata</button>
-                  <button type="button" onclick="applyEqualSplit(4)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold transition-colors">Bagi 4 Rata</button>
+                  <button type="button" onclick="applyPreset2Parties(37.5, 62.5)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold font-num transition-colors whitespace-nowrap">37,5% / Sisa</button>
+                  <button type="button" onclick="applyPreset2Parties(40, 60)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold font-num transition-colors whitespace-nowrap">40% / 60%</button>
+                  <button type="button" onclick="applyPreset3Parties(25, 25, 50)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold font-num transition-colors whitespace-nowrap">25/25/50%</button>
+                  <button type="button" onclick="applyEqualSplit(3)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold transition-colors whitespace-nowrap">Bagi 3</button>
+                  <button type="button" onclick="applyEqualSplit(4)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold transition-colors whitespace-nowrap">Bagi 4</button>
                 </div>
               </div>
 
               <div id="split-parties-container" class="space-y-2.5"></div>
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <button type="button" onclick="addSplitParty()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 text-amber-600 dark:text-amber-400 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                <button type="button" onclick="addSplitParty()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 text-amber-600 dark:text-amber-400 text-xs font-bold flex items-center gap-1.5 transition-colors whitespace-nowrap">
                   <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
                   <span>Tambah Orang / Bagian</span>
                 </button>
@@ -543,25 +549,25 @@
             </div>
           </div>
 
-          <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-5">
+          <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm flex flex-col justify-between space-y-5 min-w-0">
             <div class="space-y-4">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <h4 class="font-bold text-base">Rincian Hasil Pembagian</h4>
-                <span id="split-summary-badge" class="text-xs font-num font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500">2 Pihak</span>
+                <span id="split-summary-badge" class="text-xs font-num font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500 whitespace-nowrap">2 Pihak</span>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 space-y-1.5 text-xs">
-                <div class="flex justify-between">
+                <div class="flex justify-between gap-2">
                   <span class="text-slate-500 dark:text-slate-400">Kurs Perhitungan:</span>
-                  <span id="split-active-rate" class="font-num font-bold">1 USD = Rp 15.440</span>
+                  <span id="split-active-rate" class="font-num font-bold text-right">1 USD = Rp 15.440</span>
                 </div>
-                <div class="flex justify-between">
+                <div class="flex justify-between gap-2">
                   <span class="text-slate-500 dark:text-slate-400">Total 100% Kotor:</span>
-                  <span id="res-gross-display" class="font-num font-bold">$150.00</span>
+                  <span id="res-gross-display" class="font-num font-bold text-right">$150.00</span>
                 </div>
-                <div class="flex justify-between">
-                  <span class="text-slate-500 dark:text-slate-400">Setelah Potongan Biaya:</span>
-                  <span id="res-net-display" class="font-num font-bold">$150.00</span>
+                <div class="flex justify-between gap-2">
+                  <span class="text-slate-500 dark:text-slate-400">Setelah Potongan:</span>
+                  <span id="res-net-display" class="font-num font-bold text-right">$150.00</span>
                 </div>
               </div>
 
@@ -575,7 +581,7 @@
               </div>
               <input id="split-note-input" type="text" placeholder="Catatan transaksi (mis. Target 30 hari x $5)" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-amber-500" />
               <button onclick="recordSplitToPocket()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all active:scale-95">
-                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
                 <span>Catat Bagian Utama ke Kantong</span>
               </button>
             </div>
@@ -586,22 +592,22 @@
 
       <!-- TAB 3: TRANSACTIONS HISTORY -->
       <section id="tab-transactions" class="tab-panel panel-smooth hidden space-y-4">
-        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
+            <div class="min-w-0">
               <h3 class="font-bold text-lg">Semua Riwayat Transaksi</h3>
               <p class="text-xs text-slate-500 dark:text-slate-400">Filter berdasarkan kantong atau jenis mutasi</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="filter-tx-pocket" onchange="renderTransactionsPage()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+              <select id="filter-tx-pocket" onchange="renderTransactionsPage()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold min-w-0">
                 <option value="ALL">Semua Kantong</option>
               </select>
-              <select id="filter-tx-type" onchange="renderTransactionsPage()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+              <select id="filter-tx-type" onchange="renderTransactionsPage()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold min-w-0">
                 <option value="ALL">Semua Tipe</option>
                 <option value="income">Pemasukan (+)</option>
                 <option value="expense">Pengeluaran (-)</option>
               </select>
-              <button onclick="exportTransactionsCSV()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors">
+              <button onclick="exportTransactionsCSV()" class="col-span-2 sm:col-span-auto px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap">
                 <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
                 <span>Ekspor CSV</span>
               </button>
@@ -613,12 +619,12 @@
 
       <!-- TAB 4: POCKETS MANAGEMENT -->
       <section id="tab-pockets" class="tab-panel panel-smooth hidden space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="font-bold text-lg">Kelola Kantong Bank Jago & Dompet</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Edit saldo, kurangi pengeluaran yang harus diambil, dan cek total akhir</p>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h3 class="font-bold text-base sm:text-lg">Kelola Kantong Bank Jago & Dompet</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Edit saldo, kurangi pengeluaran, dan cek total akhir</p>
           </div>
-          <button onclick="openPocketModal()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5">
+          <button onclick="openPocketModal()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 whitespace-nowrap shrink-0">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>Kantong Baru</span>
           </button>
@@ -630,34 +636,34 @@
   </div>
 
   <!-- MOBILE BOTTOM NAVIGATION -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#0D1320]/95 glass-card border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 flex items-center justify-around">
-    <button onclick="switchTab('dashboard')" data-mob-nav="dashboard" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-bold text-amber-500 transition-colors">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#0D1320]/95 glass-card border-t border-slate-200 dark:border-slate-800 px-1.5 py-1.5 grid grid-cols-4 gap-1">
+    <button onclick="switchTab('dashboard')" data-mob-nav="dashboard" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-bold text-amber-500 transition-colors">
       <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-      <span>Beranda</span>
+      <span class="truncate">Beranda</span>
     </button>
-    <button onclick="switchTab('split')" data-mob-nav="split" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors">
+    <button onclick="switchTab('split')" data-mob-nav="split" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors">
       <i data-lucide="percent" class="w-4 h-4"></i>
-      <span>Bagi Hasil</span>
+      <span class="truncate">Bagi Hasil</span>
     </button>
-    <button onclick="switchTab('transactions')" data-mob-nav="transactions" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors">
+    <button onclick="switchTab('transactions')" data-mob-nav="transactions" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors">
       <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
-      <span>Mutasi</span>
+      <span class="truncate">Mutasi</span>
     </button>
-    <button onclick="switchTab('pockets')" data-mob-nav="pockets" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors">
+    <button onclick="switchTab('pockets')" data-mob-nav="pockets" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors">
       <i data-lucide="layers" class="w-4 h-4"></i>
-      <span>Kantong</span>
+      <span class="truncate">Kantong</span>
     </button>
   </nav>
 
   <!-- MODAL: FIREBASE ACCOUNT & CLOUD SYNC -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 panel-smooth">
-      <div class="flex items-center justify-between">
-        <div>
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
           <h3 class="font-bold text-base">Sinkronisasi Akun Firebase (HP ↔ PC)</h3>
           <p id="auth-modal-status" class="text-xs text-slate-500 dark:text-slate-400">Masuk atau daftar untuk menyimpan history ke cloud</p>
         </div>
-        <button onclick="closeAuthModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button onclick="closeAuthModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -698,22 +704,22 @@
   <!-- MODAL: RATE EDITOR (GLOBAL & PAYPAL SPREAD) -->
   <div id="rate-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 panel-smooth">
-      <div class="flex items-center justify-between">
-        <div>
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
           <h3 class="font-bold text-base">Pengaturan Kurs Global & PayPal</h3>
-          <p id="rate-modal-market-info" class="text-xs text-slate-500 dark:text-slate-400">Global: Rp 16.000 • PayPal: Rp 15.440</p>
+          <p id="rate-modal-market-info" class="text-xs text-slate-500 dark:text-slate-400 truncate">Global: Rp 16.000 • PayPal: Rp 15.440</p>
         </div>
-        <button onclick="closeRateModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button onclick="closeRateModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <label class="text-xs font-bold text-amber-600 dark:text-amber-400">Selisih (Spread) Kurs PayPal (%)</label>
+        <div class="flex items-center justify-between gap-2">
+          <label class="text-xs font-bold text-amber-600 dark:text-amber-400">Spread PayPal (%)</label>
           <span id="modal-paypal-preview" class="font-num text-xs font-bold text-slate-700 dark:text-slate-200">PayPal ≈ Rp 15.440</span>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <input id="modal-paypal-spread-input" type="text" inputmode="decimal" oninput="updateModalRatePreview()" placeholder="3,5" class="w-24 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-num font-bold text-sm" />
           <div class="flex flex-wrap gap-1.5">
             <button type="button" onclick="setModalSpreadPreset(2.5)" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-800 text-[11px] font-bold">2,5%</button>
@@ -726,7 +732,7 @@
 
       <div>
         <div class="flex items-center justify-between mb-1">
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Override Manual Kurs Aktif (Opsional)</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Override Manual Kurs Aktif</label>
           <span id="modal-rate-formatted" class="font-num text-xs font-bold text-amber-500">Rp 15.440</span>
         </div>
         <input id="modal-rate-input" type="text" inputmode="decimal" oninput="updateModalRatePreview()" onblur="formatRateInputOnBlur('modal-rate-input')" placeholder="15.440" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500" />
@@ -746,7 +752,7 @@
 
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="closeRateModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Batal</button>
-        <button onclick="saveCustomRate()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Simpan Pengaturan</button>
+        <button onclick="saveCustomRate()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Simpan</button>
       </div>
     </div>
   </div>
@@ -836,7 +842,7 @@
 
       <div id="pocket-final-box" class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1">
         <div class="flex items-center justify-between text-xs">
-          <span class="font-semibold text-emerald-700 dark:text-emerald-300">Total Akhir Setelah Dikurangi & Edit:</span>
+          <span class="font-semibold text-emerald-700 dark:text-emerald-300">Total Akhir:</span>
           <span id="pocket-final-formula" class="font-num text-[11px] text-slate-500 dark:text-slate-400">Rp 0 - Rp 0</span>
         </div>
         <div id="pocket-final-idr" class="font-num text-xl font-extrabold text-emerald-600 dark:text-emerald-400">Rp 0</div>
@@ -844,8 +850,8 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label class="block text-xs font-semibold mb-1">Keterangan Pengurangan (Opsional)</label>
-          <input id="pocket-deduct-note" type="text" placeholder="Contoh: Ambil bayar tagihan / tarik tunai" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs" />
+          <label class="block text-xs font-semibold mb-1">Keterangan Pengurangan</label>
+          <input id="pocket-deduct-note" type="text" placeholder="Contoh: Ambil bayar tagihan" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs" />
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1">Warna Tema</label>
@@ -881,11 +887,11 @@
       <div class="grid grid-cols-2 gap-3">
         <button onclick="downloadBackupJSON()" class="p-3.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-bold text-xs flex flex-col items-center gap-1.5">
           <i data-lucide="download" class="w-5 h-5"></i>
-          <span>Download Backup (.json)</span>
+          <span>Download (.json)</span>
         </button>
         <label class="p-3.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-600 dark:text-amber-400 font-bold text-xs flex flex-col items-center gap-1.5 cursor-pointer">
           <i data-lucide="upload" class="w-5 h-5"></i>
-          <span>Restore File (.json)</span>
+          <span>Restore (.json)</span>
           <input type="file" accept=".json,application/json" onchange="restoreBackupJSON(event)" class="hidden" />
         </label>
       </div>
@@ -897,7 +903,7 @@
   </div>
 
   <!-- TOAST -->
-  <div id="toast-container" class="fixed top-16 right-4 z-50 space-y-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-16 right-4 left-4 sm:left-auto z-50 space-y-2 pointer-events-none flex flex-col items-end"></div>
 
   <script>
     const FIREBASE_CONFIG = {
@@ -1062,7 +1068,7 @@
         sideBtnLabel.textContent = 'Kelola Akun Cloud';
         headerLabel.textContent = email.split('@')[0];
         headerIcon.className = 'w-3.5 h-3.5 text-emerald-500';
-        mobSub.textContent = 'Sinkron: ' + email;
+        mobSub.textContent = 'Cloud: ' + email.split('@')[0];
         modalStatusEl.textContent = 'Akun terhubung — riwayat & kantong otomatis tersimpan';
         activeEmailEl.textContent = email;
         if (syncStatusText) syncInfoEl.textContent = syncStatusText;
@@ -1075,7 +1081,7 @@
         sideBtnLabel.textContent = 'Login / Sinkron Cloud';
         headerLabel.textContent = 'Login Cloud';
         headerIcon.className = 'w-3.5 h-3.5 text-amber-500';
-        mobSub.textContent = 'Mode Lokal (Belum Login)';
+        mobSub.textContent = 'Mode Lokal';
         modalStatusEl.textContent = 'Masuk atau daftar untuk menyinkronkan data HP & PC';
         loggedInPanel.classList.add('hidden');
         formPanel.classList.remove('hidden');
@@ -1281,7 +1287,7 @@
         error: 'bg-rose-500 text-white',
         info: 'bg-slate-900 dark:bg-slate-800 text-white border border-slate-700'
       };
-      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold transition-all duration-200 ${colors[type] || colors.info}`;
+      el.className = `pointer-events-auto max-w-sm w-fit px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold transition-all duration-200 ${colors[type] || colors.info}`;
       el.textContent = message;
       container.appendChild(el);
       setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2800);
@@ -1320,14 +1326,14 @@
       document.querySelectorAll('.mob-nav-btn').forEach(btn => {
         const isCurrent = btn.dataset.mobNav === tabName;
         btn.className = isCurrent
-          ? 'mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-bold text-amber-500 transition-colors'
-          : 'mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors';
+          ? 'mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-bold text-amber-500 bg-amber-500/10 transition-colors'
+          : 'mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors';
       });
       const titles = {
         dashboard: ['Beranda & Ringkasan Kantong', 'Pantau kurs global & PayPal harian otomatis, saldo, dan bagi hasil'],
         split: ['Simulasi Pendapatan Harian & Bagi Hasil', 'Hitung pendapatan/hari × hari lalu langsung bagi persenan'],
         transactions: ['Riwayat Transaksi', 'Catatan seluruh mutasi masuk dan keluar di setiap kantong'],
-        pockets: ['Kelola Kantong Bank Jago', 'Edit saldo, kurangi pengeluaran yang harus diambil, dan cek total akhir']
+        pockets: ['Kelola Kantong Bank Jago', 'Edit saldo, kurangi pengeluaran, dan cek total akhir']
       };
       const [t, s] = titles[tabName] || titles.dashboard;
       document.getElementById('desktop-page-title').textContent = t;
@@ -1462,23 +1468,23 @@
       document.getElementById('banner-paypal-value').textContent = formatRatePayPal(paypalVal);
       document.getElementById('banner-paypal-spread').textContent = `Estimasi otomatis: Global -${formatPercentID(spread)}`;
       document.getElementById('banner-rate-mode').textContent = state.rate.isCustom ? 'Override Manual' : 'Auto Live Harian';
-      document.getElementById('banner-rate-updated').innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i><span>Terakhir diperbarui: ${state.rate.lastUpdatedAt || 'Manual / Awal'} • Auto-harian: ${state.rate.autoDaily ? 'Aktif' : 'Nonaktif'}</span>`;
+      document.getElementById('banner-rate-updated').innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5"></i><span>Terakhir diperbarui: ${state.rate.lastUpdatedAt || 'Manual / Awal'} • Auto: ${state.rate.autoDaily ? 'Aktif' : 'Nonaktif'}</span>`;
 
       document.getElementById('card-rate-global').className = isGlobal && !state.rate.isCustom
-        ? 'text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 hover:border-emerald-400 transition-all space-y-1'
-        : 'text-left p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/60 hover:border-emerald-400/70 transition-all space-y-1';
+        ? 'text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 hover:border-emerald-400 transition-all space-y-1 min-w-0'
+        : 'text-left p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/60 hover:border-emerald-400/70 transition-all space-y-1 min-w-0';
       document.getElementById('badge-active-global').textContent = isGlobal && !state.rate.isCustom ? 'Dipakai Aktif' : 'Pilih Aktif';
       document.getElementById('badge-active-global').className = isGlobal && !state.rate.isCustom
-        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950'
-        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300';
+        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 whitespace-nowrap shrink-0'
+        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 whitespace-nowrap shrink-0';
 
       document.getElementById('card-rate-paypal').className = !isGlobal && !state.rate.isCustom
-        ? 'text-left p-4 rounded-2xl border-2 border-amber-500 bg-amber-500/10 hover:border-amber-400 transition-all space-y-1'
-        : 'text-left p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/60 hover:border-amber-400/70 transition-all space-y-1';
+        ? 'text-left p-4 rounded-2xl border-2 border-amber-500 bg-amber-500/10 hover:border-amber-400 transition-all space-y-1 min-w-0'
+        : 'text-left p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/60 hover:border-amber-400/70 transition-all space-y-1 min-w-0';
       document.getElementById('badge-active-paypal').textContent = !isGlobal && !state.rate.isCustom ? 'Dipakai Aktif' : 'Pilih Aktif';
       document.getElementById('badge-active-paypal').className = !isGlobal && !state.rate.isCustom
-        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-slate-950'
-        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300';
+        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 whitespace-nowrap shrink-0'
+        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 whitespace-nowrap shrink-0';
 
       document.getElementById('quick-rate-label').textContent = state.rate.isCustom ? 'Manual' : (isGlobal ? 'Global' : 'PayPal');
       document.getElementById('auto-daily-rate-toggle').checked = Boolean(state.rate.autoDaily);
@@ -1599,7 +1605,7 @@
       const histEl = document.getElementById('rate-history-list');
       const items = state.rate.history || [];
       histEl.innerHTML = items.length
-        ? items.map(h => `<div class="py-1.5 flex items-center justify-between"><span class="font-num font-bold">${formatRatePayPal(h.rate)}</span><span class="text-slate-400">${h.source} • ${h.time}</span></div>`).join('')
+        ? items.map(h => `<div class="py-1.5 flex items-center justify-between gap-2"><span class="font-num font-bold">${formatRatePayPal(h.rate)}</span><span class="text-slate-400 truncate">${h.source} • ${h.time}</span></div>`).join('')
         : '<p class="py-2 text-slate-400">Belum ada riwayat kurs.</p>';
       const modal = document.getElementById('rate-modal');
       modal.classList.remove('hidden');
@@ -1696,8 +1702,8 @@
               <input type="text" inputmode="decimal" value="${formatNumberPayPalInput(party.pct)}" oninput="updatePartyPct(${index}, this.value)" class="w-full pl-2.5 pr-6 py-1.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 font-num font-bold text-xs text-right focus:outline-none focus:border-amber-500" />
               <span class="absolute right-2 top-1/2 -translate-y-1/2 font-num text-xs font-bold text-slate-400">%</span>
             </div>
-            ${parties.length > 1 ? `<button type="button" onclick="fillRemainderForParty(${index})" class="px-2 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">Sisa %</button>` : ''}
-            ${parties.length > 2 ? `<button type="button" onclick="removeSplitParty(${index})" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+            ${parties.length > 1 ? `<button type="button" onclick="fillRemainderForParty(${index})" class="px-2 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold whitespace-nowrap">Sisa %</button>` : ''}
+            ${parties.length > 2 ? `<button type="button" onclick="removeSplitParty(${index})" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 shrink-0"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
           </div>
         </div>
       `).join('');
@@ -1748,8 +1754,8 @@
     function setSplitCurrency(curr) {
       state.split.currency = curr;
       const isUsd = curr === 'USD';
-      document.getElementById('split-curr-usd').className = isUsd ? 'px-3 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition-all';
-      document.getElementById('split-curr-idr').className = !isUsd ? 'px-3 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition-all';
+      document.getElementById('split-curr-usd').className = isUsd ? 'px-3 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all whitespace-nowrap' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition-all whitespace-nowrap';
+      document.getElementById('split-curr-idr').className = !isUsd ? 'px-3 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all whitespace-nowrap' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition-all whitespace-nowrap';
       document.getElementById('daily-curr-label').textContent = curr;
       document.getElementById('daily-amount-prefix').textContent = isUsd ? '$' : 'Rp';
       document.getElementById('split-amount-prefix').textContent = isUsd ? '$' : 'Rp';
@@ -1862,7 +1868,7 @@
       document.getElementById('summary-income-idr').textContent = formatIDR(state.transactions.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amountIdr) || 0), 0));
       document.getElementById('summary-expense-idr').textContent = formatIDR(state.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amountIdr) || 0), 0));
       document.getElementById('dashboard-pockets-grid').innerHTML = state.pockets.map(p => `
-        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 p-4 shadow-sm smooth-card space-y-3">
+        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 p-4 shadow-sm smooth-card space-y-3 min-w-0">
           <div class="flex items-center justify-between gap-2">
             <span onclick="openTxModal('${p.id}')" class="cursor-pointer font-bold text-sm truncate hover:text-amber-500">${p.name}</span>
             <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border shrink-0 ${getColorClasses(p.color)}">${p.color}</span>
@@ -1872,8 +1878,8 @@
             <div class="font-num text-xs text-slate-500 dark:text-slate-400">≈ ${formatUSD(rate > 0 ? (Number(p.balanceIdr) || 0) / rate : 0)}</div>
           </div>
           <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
-            <button type="button" onclick="openPocketModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold flex items-center gap-1 transition-colors"><i data-lucide="pencil" class="w-3 h-3"></i><span>Edit / Kurangi</span></button>
-            <button type="button" onclick="openTxModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">+ Catat</button>
+            <button type="button" onclick="openPocketModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold flex items-center gap-1 transition-colors whitespace-nowrap shrink-0"><i data-lucide="pencil" class="w-3 h-3"></i><span>Edit / Kurangi</span></button>
+            <button type="button" onclick="openTxModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold whitespace-nowrap shrink-0">+ Catat</button>
           </div>
         </div>
       `).join('');
@@ -1881,7 +1887,7 @@
       document.getElementById('recent-transactions-list').innerHTML = recent.length
         ? recent.map(tx => {
             const isInc = tx.type === 'income';
-            return `<div class="py-3 flex items-center justify-between gap-3"><div class="min-w-0"><p class="font-semibold text-xs sm:text-sm truncate">${tx.note || 'Transaksi'}</p><p class="text-[11px] text-slate-500 dark:text-slate-400">${tx.pocketName || 'Kantong'} • ${tx.date || ''}</p></div><div class="text-right shrink-0"><p class="font-num font-bold text-xs sm:text-sm ${isInc ? 'text-emerald-500' : 'text-rose-500'}">${isInc ? '+' : '-'}${formatIDR(tx.amountIdr)}</p><p class="font-num text-[10px] text-slate-400">≈ ${formatUSD(tx.amountUsd)}</p></div></div>`;
+            return `<div class="py-3 flex items-center justify-between gap-3 min-w-0"><div class="min-w-0"><p class="font-semibold text-xs sm:text-sm truncate">${tx.note || 'Transaksi'}</p><p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${tx.pocketName || 'Kantong'} • ${tx.date || ''}</p></div><div class="text-right shrink-0"><p class="font-num font-bold text-xs sm:text-sm ${isInc ? 'text-emerald-500' : 'text-rose-500'}">${isInc ? '+' : '-'}${formatIDR(tx.amountIdr)}</p><p class="font-num text-[10px] text-slate-400">≈ ${formatUSD(tx.amountUsd)}</p></div></div>`;
           }).join('')
         : '<p class="py-6 text-center text-xs text-slate-400">Belum ada transaksi tercatat.</p>';
       renderPocketSelects(); renderIcons();
@@ -1893,7 +1899,7 @@
       document.getElementById('all-transactions-list').innerHTML = filtered.length
         ? filtered.map(tx => {
             const isInc = tx.type === 'income';
-            return `<div class="py-3 flex items-center justify-between gap-3"><div class="min-w-0"><p class="font-semibold text-xs sm:text-sm truncate">${tx.note || 'Transaksi'}</p><p class="text-[11px] text-slate-500 dark:text-slate-400">${tx.pocketName || 'Kantong'} • ${tx.date || ''} • Kurs ${formatRatePayPal(tx.rateUsed || state.rate.current)}</p></div><div class="flex items-center gap-3 shrink-0"><div class="text-right"><p class="font-num font-bold text-xs sm:text-sm ${isInc ? 'text-emerald-500' : 'text-rose-500'}">${isInc ? '+' : '-'}${formatIDR(tx.amountIdr)}</p><p class="font-num text-[10px] text-slate-400">≈ ${formatUSD(tx.amountUsd)}</p></div><button onclick="deleteTransaction('${tx.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div></div>`;
+            return `<div class="py-3 flex items-center justify-between gap-3 min-w-0"><div class="min-w-0"><p class="font-semibold text-xs sm:text-sm truncate">${tx.note || 'Transaksi'}</p><p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${tx.pocketName || 'Kantong'} • ${tx.date || ''} • Kurs ${formatRatePayPal(tx.rateUsed || state.rate.current)}</p></div><div class="flex items-center gap-2 shrink-0"><div class="text-right"><p class="font-num font-bold text-xs sm:text-sm ${isInc ? 'text-emerald-500' : 'text-rose-500'}">${isInc ? '+' : '-'}${formatIDR(tx.amountIdr)}</p><p class="font-num text-[10px] text-slate-400">≈ ${formatUSD(tx.amountUsd)}</p></div><button onclick="deleteTransaction('${tx.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div></div>`;
           }).join('')
         : '<p class="py-8 text-center text-xs text-slate-400">Tidak ada transaksi sesuai filter.</p>';
       renderIcons();
@@ -1910,11 +1916,11 @@
     function renderPocketsPage() {
       const rate = Number(state.rate.current) || 15440;
       document.getElementById('all-pockets-grid').innerHTML = state.pockets.map(p => `
-        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm smooth-card space-y-4">
-          <div class="flex items-center justify-between">
-            <h4 class="font-bold text-base">${p.name}</h4>
-            <div class="flex items-center gap-1">
-              <button onclick="openPocketModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 text-amber-600 dark:text-amber-400 text-xs font-bold flex items-center gap-1"><i data-lucide="pencil" class="w-3.5 h-3.5"></i><span>Edit / Kurangi</span></button>
+        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm smooth-card space-y-4 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-bold text-sm sm:text-base truncate">${p.name}</h4>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="openPocketModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 text-amber-600 dark:text-amber-400 text-xs font-bold flex items-center gap-1 whitespace-nowrap"><i data-lucide="pencil" class="w-3.5 h-3.5"></i><span>Edit / Kurangi</span></button>
               ${state.pockets.length > 1 ? `<button onclick="deletePocket('${p.id}')" class="p-1.5 rounded-lg hover:bg-rose-500/10 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
             </div>
           </div>
