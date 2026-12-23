@@ -21,7 +21,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js" onerror="loadLucideFallback()"></script>
+  <script>
+    function loadLucideFallback() {
+      const s = document.createElement('script');
+      s.src = 'https://unpkg.com/lucide@latest';
+      document.head.appendChild(s);
+    }
+  </script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -41,30 +48,35 @@
     <aside class="hidden md:flex md:w-64 md:shrink-0 md:flex-col md:justify-between bg-white dark:bg-[#0D1320] border-r border-slate-200 dark:border-slate-800 p-4 sticky top-0 h-screen">
       <div class="space-y-6">
         <div class="flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <h1 class="font-extrabold text-lg tracking-tight">SakuJago</h1>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Kantong, Kurs &amp; Bagi Hasil</p>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            </span>
+            <div class="min-w-0">
+              <h1 class="font-extrabold text-lg tracking-tight leading-tight">SakuJago</h1>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Kantong, Kurs &amp; Bagi Hasil</p>
+            </div>
           </div>
-          <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 transition-colors" title="Ganti Tema">
-            <i data-lucide="sun-moon" class="w-4 h-4"></i>
+          <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 transition-colors shrink-0" title="Ganti Tema">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           </button>
         </div>
 
         <nav class="space-y-1">
           <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-amber-500/15 text-amber-600 dark:text-amber-400">
-            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
             <span>Beranda</span>
           </button>
           <button onclick="switchTab('split')" data-nav="split" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200">
-            <i data-lucide="percent" class="w-4 h-4"></i>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
             <span>Bagi Hasil</span>
           </button>
           <button onclick="switchTab('transactions')" data-nav="transactions" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200">
-            <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
             <span>Riwayat Mutasi</span>
           </button>
           <button onclick="switchTab('pockets')" data-nav="pockets" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200">
-            <i data-lucide="layers" class="w-4 h-4"></i>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
             <span>Kelola Kantong</span>
           </button>
         </nav>
@@ -92,7 +104,7 @@
           </button>
         </div>
         <button onclick="openBackupModal()" class="w-full py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
-          <i data-lucide="database" class="w-3.5 h-3.5"></i>
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
           <span>Backup / Restore JSON</span>
         </button>
       </div>
@@ -115,14 +127,14 @@
             <span id="header-rate-pill" class="text-amber-600 dark:text-amber-400">Rp 15.440,00</span>
           </button>
           <button id="btn-refresh-live-rate" onclick="fetchLiveRate(true)" class="p-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 transition-colors" title="Ambil Kurs Live">
-            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
           </button>
           <button onclick="openAuthModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors">
-            <i id="header-auth-icon" data-lucide="cloud" class="w-3.5 h-3.5 text-amber-500"></i>
+            <svg id="header-auth-icon" class="w-3.5 h-3.5 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
             <span id="header-auth-label" class="hidden sm:inline">Login Cloud</span>
           </button>
           <button onclick="openTxModal()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center gap-1 transition-colors">
-            <i data-lucide="plus" class="w-4 h-4"></i>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
             <span class="hidden sm:inline">Catat</span>
           </button>
         </div>
@@ -135,7 +147,7 @@
           <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400" id="banner-rate-updated">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 <span>Memuat status kurs...</span>
               </div>
               <div class="flex flex-wrap items-center gap-2">
@@ -252,7 +264,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2 min-w-0">
                     <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
-                      <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
                     </span>
                     <div class="min-w-0">
                       <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 truncate">Simulasi Pendapatan Harian</h4>
@@ -370,7 +382,7 @@
 
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                   <button type="button" onclick="addSplitParty()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 text-amber-600 dark:text-amber-400 text-xs font-bold flex items-center gap-1.5 transition-colors whitespace-nowrap">
-                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
                     <span>Tambah Orang / Bagian</span>
                   </button>
                   <div class="text-xs font-num">
@@ -413,7 +425,7 @@
                 </div>
                 <input id="split-note-input" type="text" placeholder="Catatan transaksi (mis. Target 30 hari x $5)" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-amber-500" />
                 <button onclick="recordSplitToPocket()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all active:scale-95">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
                   <span>Catat Bagian Utama ke Kantong</span>
                 </button>
               </div>
@@ -439,7 +451,7 @@
                   <option value="expense">Pengeluaran (-)</option>
                 </select>
                 <button onclick="exportTransactionsCSV()" class="col-span-2 sm:col-span-auto px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap">
-                  <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
                   <span>Ekspor CSV</span>
                 </button>
               </div>
@@ -456,7 +468,7 @@
               <p class="text-xs text-slate-500 dark:text-slate-400">Tambah saldo, kurangi pengeluaran, dan cek total akhir di semua kantong</p>
             </div>
             <button onclick="openPocketModal()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 whitespace-nowrap shrink-0">
-              <i data-lucide="plus" class="w-4 h-4"></i>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
               <span>Kantong Baru</span>
             </button>
           </div>
@@ -469,19 +481,19 @@
   <!-- MOBILE BOTTOM NAVIGATION -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#0D1320]/95 glass-card border-t border-slate-200 dark:border-slate-800 px-1.5 py-1.5 grid grid-cols-4 gap-1">
     <button onclick="switchTab('dashboard')" data-mob-nav="dashboard" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-bold text-amber-500 transition-colors">
-      <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
       <span class="truncate">Beranda</span>
     </button>
     <button onclick="switchTab('split')" data-mob-nav="split" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors">
-      <i data-lucide="percent" class="w-4 h-4"></i>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
       <span class="truncate">Bagi Hasil</span>
     </button>
     <button onclick="switchTab('transactions')" data-mob-nav="transactions" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors">
-      <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
       <span class="truncate">Mutasi</span>
     </button>
     <button onclick="switchTab('pockets')" data-mob-nav="pockets" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors">
-      <i data-lucide="layers" class="w-4 h-4"></i>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
       <span class="truncate">Kantong</span>
     </button>
   </nav>
@@ -494,9 +506,7 @@
           <h3 class="font-bold text-base">Sinkronisasi Akun Firebase (HP &harr; PC)</h3>
           <p id="auth-modal-status" class="text-xs text-slate-500 dark:text-slate-400">Masuk atau daftar untuk menyimpan history ke cloud</p>
         </div>
-        <button onclick="closeAuthModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button onclick="closeAuthModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">&times;</button>
       </div>
       <div id="auth-logged-in-panel" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-3">
         <div class="text-xs">
@@ -523,7 +533,6 @@
           <button onclick="registerWithEmail()" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-xs">Daftar Akun Baru</button>
         </div>
         <button onclick="loginWithGoogle()" class="w-full py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-bold text-xs flex items-center justify-center gap-1.5">
-          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
           <span>Lanjutkan dengan Akun Google</span>
         </button>
       </div>
@@ -538,9 +547,7 @@
           <h3 class="font-bold text-base">Pengaturan Kurs Global &amp; PayPal</h3>
           <p id="rate-modal-market-info" class="text-xs text-slate-500 dark:text-slate-400 truncate">Global: Rp 16.000,00 &bull; PayPal: Rp 15.440,00</p>
         </div>
-        <button onclick="closeRateModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button onclick="closeRateModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">&times;</button>
       </div>
       <div>
         <div class="flex items-center justify-between mb-1">
@@ -593,9 +600,7 @@
     <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 panel-smooth">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base">Catat Transaksi Baru</h3>
-        <button onclick="closeTxModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button onclick="closeTxModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">&times;</button>
       </div>
       <div class="grid grid-cols-2 gap-2">
         <button type="button" id="tx-type-income" onclick="setTxType('income')" class="py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Pemasukan (+)</button>
@@ -637,9 +642,7 @@
     <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 panel-smooth">
       <div class="flex items-center justify-between">
         <h3 id="pocket-modal-title" class="font-bold text-base">Tambah Kantong Baru</h3>
-        <button onclick="closePocketModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button onclick="closePocketModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">&times;</button>
       </div>
       <input id="pocket-edit-id" type="hidden" />
       <div>
@@ -706,17 +709,13 @@
           <h3 class="font-bold text-base">Backup &amp; Restore Data (JSON)</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400">Simpan file JSON sebagai cadangan tambahan</p>
         </div>
-        <button onclick="closeBackupModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button onclick="closeBackupModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">&times;</button>
       </div>
       <div class="grid grid-cols-2 gap-3">
         <button onclick="downloadBackupJSON()" class="p-3.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-bold text-xs flex flex-col items-center gap-1.5">
-          <i data-lucide="download" class="w-5 h-5"></i>
           <span>Download (.json)</span>
         </button>
         <label class="p-3.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-600 dark:text-amber-400 font-bold text-xs flex flex-col items-center gap-1.5 cursor-pointer">
-          <i data-lucide="upload" class="w-5 h-5"></i>
           <span>Restore (.json)</span>
           <input type="file" accept=".json,application/json" onchange="restoreBackupJSON(event)" class="hidden" />
         </label>
@@ -796,58 +795,32 @@
     let isApplyingRemoteState = false;
     let cloudSyncTimer = null;
 
-    function isFirebaseConfigured() {
-      return Boolean(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
-    }
+    function isFirebaseConfigured() { return Boolean(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId); }
 
     function initFirebase() {
-      if (!isFirebaseConfigured() || !window.firebase) {
-        updateAuthUI();
-        return;
-      }
+      if (!isFirebaseConfigured() || !window.firebase) { updateAuthUI(); return; }
       try {
         if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-        fbAuth = firebase.auth();
-        fbDb = firebase.firestore();
-        firebaseReady = true;
+        fbAuth = firebase.auth(); fbDb = firebase.firestore(); firebaseReady = true;
         fbAuth.onAuthStateChanged(user => {
-          currentUser = user || null;
-          updateAuthUI();
-          detachCloudListener();
+          currentUser = user || null; updateAuthUI(); detachCloudListener();
           if (currentUser) attachCloudListener(currentUser.uid);
         });
-      } catch (err) {
-        console.warn('Firebase init error:', err);
-        updateAuthUI();
-      }
+      } catch (err) { console.warn('Firebase init error:', err); updateAuthUI(); }
     }
 
-    function detachCloudListener() {
-      if (typeof unsubscribeCloudDoc === 'function') {
-        unsubscribeCloudDoc();
-        unsubscribeCloudDoc = null;
-      }
-    }
+    function detachCloudListener() { if (typeof unsubscribeCloudDoc === 'function') { unsubscribeCloudDoc(); unsubscribeCloudDoc = null; } }
 
     function attachCloudListener(uid) {
       if (!fbDb || !uid) return;
       const docRef = fbDb.collection('users').doc(uid).collection('sakujago').doc('state');
       unsubscribeCloudDoc = docRef.onSnapshot(snap => {
         if (!snap.exists) { pushStateToCloud(true); return; }
-        const remote = snap.data();
-        if (!remote || typeof remote !== 'object') return;
-        const localTs = Number(state.updatedAtMs) || 0;
-        const remoteTs = Number(remote.updatedAtMs) || 0;
-        if (remoteTs > localTs) {
-          isApplyingRemoteState = true;
-          applyImportedState(remote, false);
-          isApplyingRemoteState = false;
-          updateAuthUI('Tersinkron (' + formatNowLabel() + ')');
-        } else if (localTs > remoteTs) {
-          pushStateToCloud(true);
-        } else {
-          updateAuthUI('Tersinkron (' + formatNowLabel() + ')');
-        }
+        const remote = snap.data(); if (!remote || typeof remote !== 'object') return;
+        const localTs = Number(state.updatedAtMs) || 0; const remoteTs = Number(remote.updatedAtMs) || 0;
+        if (remoteTs > localTs) { isApplyingRemoteState = true; applyImportedState(remote, false); isApplyingRemoteState = false; updateAuthUI('Tersinkron (' + formatNowLabel() + ')'); }
+        else if (localTs > remoteTs) { pushStateToCloud(true); }
+        else { updateAuthUI('Tersinkron (' + formatNowLabel() + ')'); }
       }, err => console.warn('Firestore snapshot error:', err));
     }
 
@@ -855,14 +828,10 @@
       if (!firebaseReady || !fbDb || !currentUser || isApplyingRemoteState) return;
       try {
         const docRef = fbDb.collection('users').doc(currentUser.uid).collection('sakujago').doc('state');
-        const payload = JSON.parse(JSON.stringify(state));
-        payload.updatedAtMs = Number(state.updatedAtMs) || Date.now();
-        await docRef.set(payload, { merge: true });
-        updateAuthUI('Tersimpan ke Cloud');
+        const payload = JSON.parse(JSON.stringify(state)); payload.updatedAtMs = Number(state.updatedAtMs) || Date.now();
+        await docRef.set(payload, { merge: true }); updateAuthUI('Tersimpan ke Cloud');
         if (!silent) showToast('Data berhasil disinkronkan ke akun Firebase', 'success');
-      } catch (err) {
-        if (!silent) showToast('Gagal menyimpan ke cloud: ' + (err.message || err), 'error');
-      }
+      } catch (err) { if (!silent) showToast('Gagal menyimpan ke cloud: ' + (err.message || err), 'error'); }
     }
 
     function scheduleCloudSync() {
@@ -872,112 +841,59 @@
     }
 
     function updateAuthUI(syncStatusText = '') {
-      const emailEl = document.getElementById('sidebar-user-email');
-      const badgeEl = document.getElementById('sidebar-sync-badge');
-      const sideBtnLabel = document.getElementById('sidebar-auth-btn-label');
-      const headerLabel = document.getElementById('header-auth-label');
-      const headerIcon = document.getElementById('header-auth-icon');
-      const mobSub = document.getElementById('mobile-sync-subtitle');
-      const loggedInPanel = document.getElementById('auth-logged-in-panel');
-      const formPanel = document.getElementById('auth-form-panel');
-      const activeEmailEl = document.getElementById('auth-active-email');
-      const syncInfoEl = document.getElementById('auth-sync-info');
+      const emailEl = document.getElementById('sidebar-user-email'); const badgeEl = document.getElementById('sidebar-sync-badge');
+      const sideBtnLabel = document.getElementById('sidebar-auth-btn-label'); const headerLabel = document.getElementById('header-auth-label');
+      const headerIcon = document.getElementById('header-auth-icon'); const mobSub = document.getElementById('mobile-sync-subtitle');
+      const loggedInPanel = document.getElementById('auth-logged-in-panel'); const formPanel = document.getElementById('auth-form-panel');
+      const activeEmailEl = document.getElementById('auth-active-email'); const syncInfoEl = document.getElementById('auth-sync-info');
       const modalStatusEl = document.getElementById('auth-modal-status');
 
       if (currentUser) {
         const email = currentUser.email || 'Akun Google';
-        emailEl.textContent = email;
-        badgeEl.textContent = 'Cloud Aktif';
+        emailEl.textContent = email; badgeEl.textContent = 'Cloud Aktif';
         badgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500';
-        sideBtnLabel.textContent = 'Kelola Akun Cloud';
-        headerLabel.textContent = email.split('@')[0];
-        headerIcon.className = 'w-3.5 h-3.5 text-emerald-500';
-        mobSub.textContent = 'Cloud: ' + email.split('@')[0];
+        sideBtnLabel.textContent = 'Kelola Akun Cloud'; headerLabel.textContent = email.split('@')[0];
+        headerIcon.className = 'w-3.5 h-3.5 text-emerald-500 shrink-0'; mobSub.textContent = 'Cloud: ' + email.split('@')[0];
         modalStatusEl.textContent = 'Akun terhubung — riwayat & kantong otomatis tersimpan';
-        activeEmailEl.textContent = email;
-        if (syncStatusText) syncInfoEl.textContent = syncStatusText;
-        loggedInPanel.classList.remove('hidden');
-        formPanel.classList.add('hidden');
+        activeEmailEl.textContent = email; if (syncStatusText) syncInfoEl.textContent = syncStatusText;
+        loggedInPanel.classList.remove('hidden'); formPanel.classList.add('hidden');
       } else {
-        emailEl.textContent = 'Belum login (Mode Lokal)';
-        badgeEl.textContent = 'Lokal';
+        emailEl.textContent = 'Belum login (Mode Lokal)'; badgeEl.textContent = 'Lokal';
         badgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500';
-        sideBtnLabel.textContent = 'Login / Sinkron Cloud';
-        headerLabel.textContent = 'Login Cloud';
-        headerIcon.className = 'w-3.5 h-3.5 text-amber-500';
-        mobSub.textContent = 'Mode Lokal';
+        sideBtnLabel.textContent = 'Login / Sinkron Cloud'; headerLabel.textContent = 'Login Cloud';
+        headerIcon.className = 'w-3.5 h-3.5 text-amber-500 shrink-0'; mobSub.textContent = 'Mode Lokal';
         modalStatusEl.textContent = 'Masuk atau daftar untuk menyinkronkan data HP & PC';
-        loggedInPanel.classList.add('hidden');
-        formPanel.classList.remove('hidden');
+        loggedInPanel.classList.add('hidden'); formPanel.classList.remove('hidden');
       }
       renderIcons();
     }
 
-    function openAuthModal() {
-      updateAuthUI();
-      const modal = document.getElementById('auth-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-    function closeAuthModal() {
-      const modal = document.getElementById('auth-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+    function openAuthModal() { updateAuthUI(); const m = document.getElementById('auth-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeAuthModal() { const m = document.getElementById('auth-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
     async function loginWithEmail() {
       if (!firebaseReady || !fbAuth) return showToast('Firebase belum siap', 'error');
-      const email = document.getElementById('auth-email-input').value.trim();
-      const password = document.getElementById('auth-password-input').value;
+      const email = document.getElementById('auth-email-input').value.trim(); const password = document.getElementById('auth-password-input').value;
       if (!email || !password) return showToast('Isi email dan kata sandi', 'error');
-      try {
-        await fbAuth.signInWithEmailAndPassword(email, password);
-        closeAuthModal();
-        showToast('Berhasil masuk & menyinkronkan data', 'success');
-      } catch (err) {
-        showToast('Gagal masuk: ' + (err.message || err), 'error');
-      }
+      try { await fbAuth.signInWithEmailAndPassword(email, password); closeAuthModal(); showToast('Berhasil masuk & menyinkronkan data', 'success'); }
+      catch (err) { showToast('Gagal masuk: ' + (err.message || err), 'error'); }
     }
     async function registerWithEmail() {
       if (!firebaseReady || !fbAuth) return showToast('Firebase belum siap', 'error');
-      const email = document.getElementById('auth-email-input').value.trim();
-      const password = document.getElementById('auth-password-input').value;
+      const email = document.getElementById('auth-email-input').value.trim(); const password = document.getElementById('auth-password-input').value;
       if (!email || password.length < 6) return showToast('Isi email valid dan kata sandi minimal 6 karakter', 'error');
-      try {
-        await fbAuth.createUserWithEmailAndPassword(email, password);
-        state.updatedAtMs = Date.now();
-        saveState();
-        await pushStateToCloud(true);
-        closeAuthModal();
-        showToast('Akun dibuat & data tersimpan ke cloud', 'success');
-      } catch (err) {
-        showToast('Gagal daftar: ' + (err.message || err), 'error');
-      }
+      try { await fbAuth.createUserWithEmailAndPassword(email, password); state.updatedAtMs = Date.now(); saveState(); await pushStateToCloud(true); closeAuthModal(); showToast('Akun dibuat & data tersimpan ke cloud', 'success'); }
+      catch (err) { showToast('Gagal daftar: ' + (err.message || err), 'error'); }
     }
     async function loginWithGoogle() {
       if (!firebaseReady || !fbAuth) return showToast('Firebase belum siap', 'error');
-      try {
-        const provider = new firebase.auth.GoogleAuthProvider();
-        await fbAuth.signInWithPopup(provider);
-        closeAuthModal();
-        showToast('Berhasil masuk dengan Google', 'success');
-      } catch (err) {
-        showToast('Login Google gagal: ' + (err.message || err), 'error');
-      }
+      try { await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); closeAuthModal(); showToast('Berhasil masuk dengan Google', 'success'); }
+      catch (err) { showToast('Login Google gagal: ' + (err.message || err), 'error'); }
     }
     async function logoutFirebase() {
       if (!firebaseReady || !fbAuth) return;
-      detachCloudListener();
-      await fbAuth.signOut();
-      currentUser = null;
-      updateAuthUI();
-      closeAuthModal();
-      showToast('Keluar dari akun cloud', 'info');
+      detachCloudListener(); await fbAuth.signOut(); currentUser = null; updateAuthUI(); closeAuthModal(); showToast('Keluar dari akun cloud', 'info');
     }
-    async function forcePushCloudState() {
-      state.updatedAtMs = Date.now();
-      saveState();
-      await pushStateToCloud(false);
-    }
+    async function forcePushCloudState() { state.updatedAtMs = Date.now(); saveState(); await pushStateToCloud(false); }
 
     function loadState() {
       try {
@@ -992,24 +908,16 @@
         const mergedSplit = { ...structuredClone(defaultState.split), ...(parsed.split || {}) };
         if (!Array.isArray(mergedSplit.parties) || !mergedSplit.parties.length) mergedSplit.parties = structuredClone(defaultState.split.parties);
         return {
-          ...structuredClone(defaultState),
-          ...parsed,
-          rate: mergedRate,
+          ...structuredClone(defaultState), ...parsed, rate: mergedRate,
           dailySim: { ...structuredClone(defaultState.dailySim), ...(parsed.dailySim || {}) },
           split: mergedSplit,
           pockets: Array.isArray(parsed.pockets) && parsed.pockets.length ? parsed.pockets : structuredClone(defaultState.pockets),
           transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
         };
-      } catch (e) {
-        return structuredClone(defaultState);
-      }
+      } catch (e) { return structuredClone(defaultState); }
     }
 
-    function saveState() {
-      if (!isApplyingRemoteState) state.updatedAtMs = Date.now();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      scheduleCloudSync();
-    }
+    function saveState() { if (!isApplyingRemoteState) state.updatedAtMs = Date.now(); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); scheduleCloudSync(); }
 
     function applyImportedState(imported, shouldSaveLocal = true) {
       if (!imported || !Array.isArray(imported.pockets)) return;
@@ -1020,9 +928,7 @@
       const mergedSplit = { ...structuredClone(defaultState.split), ...(imported.split || {}) };
       if (!Array.isArray(mergedSplit.parties) || !mergedSplit.parties.length) mergedSplit.parties = structuredClone(defaultState.split.parties);
       state = {
-        ...structuredClone(defaultState),
-        ...imported,
-        rate: mergedRate,
+        ...structuredClone(defaultState), ...imported, rate: mergedRate,
         dailySim: { ...structuredClone(defaultState.dailySim), ...(imported.dailySim || {}) },
         split: mergedSplit,
         pockets: imported.pockets.length ? imported.pockets : structuredClone(defaultState.pockets),
@@ -1035,15 +941,8 @@
       document.getElementById('daily-auto-sync-toggle').checked = Boolean(state.dailySim.autoSync);
       document.getElementById('split-amount-input').value = formatNumberInput(state.split.amount, state.split.currency === 'IDR');
       document.getElementById('split-fee-input').value = formatNumberInput(state.split.fee, state.split.currency === 'IDR');
-      setSplitCurrency(state.split.currency || 'USD');
-      setSplitMode(state.split.mode || 'gross');
-      renderRateUI();
-      convertQuickUsdToIdr();
-      syncSplitRateInputFromState();
-      calculateDailyProjection();
-      renderSplitPartiesUI();
-      calculateSplit();
-      renderDashboard();
+      setSplitCurrency(state.split.currency || 'USD'); setSplitMode(state.split.mode || 'gross');
+      renderRateUI(); convertQuickUsdToIdr(); syncSplitRateInputFromState(); calculateDailyProjection(); renderSplitPartiesUI(); calculateSplit(); renderDashboard();
       if (!document.getElementById('tab-transactions').classList.contains('hidden')) renderTransactionsPage();
       if (!document.getElementById('tab-pockets').classList.contains('hidden')) renderPocketsPage();
     }
@@ -1053,152 +952,83 @@
       if (!val) return 0;
       let str = String(val).replace(/Rp/gi, '').replace(/\$/g, '').trim().replace(/\s+/g, '');
       if (!str) return 0;
-      const hasComma = str.includes(',');
-      const hasDot = str.includes('.');
-      if (hasComma && hasDot) {
-        str = str.replace(/\./g, '').replace(',', '.');
-      } else if (hasComma) {
-        str = str.replace(',', '.');
-      } else if (hasDot) {
-        if (/^-?\d{1,3}(\.\d{3})+$/.test(str)) {
-          str = str.replace(/\./g, '');
-        }
-      }
-      const num = parseFloat(str);
-      return isFinite(num) ? num : 0;
+      const hasComma = str.includes(','), hasDot = str.includes('.');
+      if (hasComma && hasDot) str = str.replace(/\./g, '').replace(',', '.');
+      else if (hasComma) str = str.replace(',', '.');
+      else if (hasDot && /^-?\d{1,3}(\.\d{3})+$/.test(str)) str = str.replace(/\./g, '');
+      const num = parseFloat(str); return isFinite(num) ? num : 0;
     }
 
     function formatIDR(num) {
-      const n = Number(num) || 0;
-      const sign = n < 0 ? '-' : '';
-      const fixed = Math.abs(n).toFixed(2);
-      const [intPart, decPart] = fixed.split('.');
-      const dottedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-      return `${sign}Rp ${dottedInt},${decPart}`;
+      const n = Number(num) || 0; const sign = n < 0 ? '-' : '';
+      const [intPart, decPart] = Math.abs(n).toFixed(2).split('.');
+      return `${sign}Rp ${intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${decPart}`;
     }
 
     function formatRupiahNumber(num) {
-      const n = Number(num) || 0;
-      const sign = n < 0 ? '-' : '';
-      const fixed = Math.abs(n).toFixed(2);
-      const [intPart, decPart] = fixed.split('.');
-      const dottedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-      return `${sign}${dottedInt},${decPart}`;
+      const n = Number(num) || 0; const sign = n < 0 ? '-' : '';
+      const [intPart, decPart] = Math.abs(n).toFixed(2).split('.');
+      return `${sign}${intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${decPart}`;
     }
 
     function formatNumberInput(num, asRupiah = true) {
       if (asRupiah) return formatRupiahNumber(num);
       const n = Number(num) || 0;
-      const fixedStr = Number.isInteger(n) ? String(n) : Number(n.toFixed(2)).toString();
-      return fixedStr.replace('.', ',');
+      return (Number.isInteger(n) ? String(n) : Number(n.toFixed(2)).toString()).replace('.', ',');
     }
 
-    /** Otomatis ubah ketikan seperti "12000" menjadi "12.000,00" saat mengetik */
     function handleLiveRupiahInput(el) {
       if (!el) return;
-      const raw = el.value;
-      if (raw === '' || raw === '-') return;
-      const clean = raw.replace(/[^\d,-]/g, '');
-      const hasComma = clean.includes(',');
-      let intDigits = '';
-      let decDigits = '';
-      if (hasComma) {
-        const parts = clean.split(',');
-        intDigits = parts[0].replace(/\D/g, '');
-        decDigits = parts.slice(1).join('').replace(/\D/g, '').slice(0, 2);
-      } else {
-        intDigits = clean.replace(/\D/g, '');
-      }
-      if (!intDigits && !decDigits) {
-        el.value = '';
-        return;
-      }
+      const raw = el.value; if (raw === '' || raw === '-') return;
+      const clean = raw.replace(/[^\d,-]/g, ''); const hasComma = clean.includes(',');
+      let intDigits = '', decDigits = '';
+      if (hasComma) { const parts = clean.split(','); intDigits = parts[0].replace(/\D/g, ''); decDigits = parts.slice(1).join('').replace(/\D/g, '').slice(0, 2); }
+      else { intDigits = clean.replace(/\D/g, ''); }
+      if (!intDigits && !decDigits) { el.value = ''; return; }
       const sign = clean.startsWith('-') ? '-' : '';
       const dotted = (intDigits || '0').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
       el.value = hasComma ? `${sign}${dotted},${decDigits.padEnd(2, '0')}` : `${sign}${dotted},00`;
     }
 
-    function handleLiveCurrencyInput(el, isRupiah) {
-      if (isRupiah) handleLiveRupiahInput(el);
-    }
-
-    function formatInputAsRupiah(el) {
-      if (!el) return;
-      const num = parseFlexibleNumber(el.value);
-      el.value = formatRupiahNumber(num);
-    }
-
-    function formatSplitCurrencyInputOnBlur(el) {
-      if (!el) return;
-      const num = parseFlexibleNumber(el.value);
-      el.value = formatNumberInput(num, state.split.currency === 'IDR');
-    }
-
+    function handleLiveCurrencyInput(el, isRupiah) { if (isRupiah) handleLiveRupiahInput(el); }
+    function formatInputAsRupiah(el) { if (el) el.value = formatRupiahNumber(parseFlexibleNumber(el.value)); }
+    function formatSplitCurrencyInputOnBlur(el) { if (el) el.value = formatNumberInput(parseFlexibleNumber(el.value), state.split.currency === 'IDR'); }
     function formatTxAmountOnBlur(el) {
       if (!el) return;
       const curr = document.getElementById('tx-currency-select').value;
-      const num = parseFlexibleNumber(el.value);
-      el.value = formatNumberInput(num, curr === 'IDR');
+      el.value = formatNumberInput(parseFlexibleNumber(el.value), curr === 'IDR');
       updateTxAmountPreview();
     }
 
-    function formatPercentID(pct) {
-      return String(Math.round((Number(pct) || 0) * 1000) / 1000).replace('.', ',') + '%';
-    }
-
-    function formatUSD(num) {
-      return '$' + (Number(num) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    function getTodayDateKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-    }
-
-    function formatNowLabel() {
-      return new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-    }
+    function formatPercentID(pct) { return String(Math.round((Number(pct) || 0) * 1000) / 1000).replace('.', ',') + '%'; }
+    function formatUSD(num) { return '$' + (Number(num) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function getTodayDateKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function formatNowLabel() { return new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
 
     function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      const colors = {
-        success: 'bg-emerald-500 text-slate-950',
-        error: 'bg-rose-500 text-white',
-        info: 'bg-slate-900 dark:bg-slate-800 text-white border border-slate-700'
-      };
+      const container = document.getElementById('toast-container'); const el = document.createElement('div');
+      const colors = { success: 'bg-emerald-500 text-slate-950', error: 'bg-rose-500 text-white', info: 'bg-slate-900 dark:bg-slate-800 text-white border border-slate-700' };
       el.className = `pointer-events-auto max-w-sm w-fit px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold transition-all duration-200 ${colors[type] || colors.info}`;
-      el.textContent = message;
-      container.appendChild(el);
+      el.textContent = message; container.appendChild(el);
       setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2800);
     }
 
     function applyTheme() { document.documentElement.classList.toggle('dark', state.theme === 'dark'); }
     function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState(); renderIcons(); }
-    function renderIcons() { if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons(); }
+    function renderIcons() { if (window.lucide && typeof window.lucide.createIcons === 'function') { try { window.lucide.createIcons(); } catch (_) {} } }
 
     function switchTab(tabName) {
-      state.activeTab = tabName;
-      saveState();
+      state.activeTab = tabName; saveState();
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       const activePanel = document.getElementById(`tab-${tabName}`);
-      if (activePanel) {
-        activePanel.classList.remove('hidden');
-        activePanel.classList.remove('panel-smooth');
-        void activePanel.offsetWidth;
-        activePanel.classList.add('panel-smooth');
-      }
+      if (activePanel) { activePanel.classList.remove('hidden'); activePanel.classList.remove('panel-smooth'); void activePanel.offsetWidth; activePanel.classList.add('panel-smooth'); }
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isCurrent = btn.dataset.nav === tabName;
-        btn.className = isCurrent
-          ? 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-amber-500/15 text-amber-600 dark:text-amber-400'
-          : 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200';
+        btn.className = isCurrent ? 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-amber-500/15 text-amber-600 dark:text-amber-400' : 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200';
       });
       document.querySelectorAll('.mob-nav-btn').forEach(btn => {
         const isCurrent = btn.dataset.mobNav === tabName;
-        btn.className = isCurrent
-          ? 'mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-bold text-amber-500 bg-amber-500/10 transition-colors'
-          : 'mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors';
+        btn.className = isCurrent ? 'mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-bold text-amber-500 bg-amber-500/10 transition-colors' : 'mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium text-slate-500 dark:text-slate-400 transition-colors';
       });
       const titles = {
         dashboard: ['Beranda & Ringkasan Kantong', 'Pantau kurs global & PayPal harian otomatis, saldo, dan bagi hasil'],
@@ -1207,114 +1037,59 @@
         pockets: ['Kelola Kantong Bank Jago', 'Tambah saldo, kurangi pengeluaran, dan cek total akhir di semua kantong']
       };
       const [t, s] = titles[tabName] || titles.dashboard;
-      document.getElementById('desktop-page-title').textContent = t;
-      document.getElementById('desktop-page-subtitle').textContent = s;
-      if (tabName === 'split') {
-        syncSplitRateInputFromState();
-        calculateDailyProjection();
-        renderSplitPartiesUI();
-        calculateSplit();
-      }
+      document.getElementById('desktop-page-title').textContent = t; document.getElementById('desktop-page-subtitle').textContent = s;
+      if (tabName === 'split') { syncSplitRateInputFromState(); calculateDailyProjection(); renderSplitPartiesUI(); calculateSplit(); }
       if (tabName === 'transactions') renderTransactionsPage();
       if (tabName === 'pockets') renderPocketsPage();
       renderIcons();
     }
 
-    function pushRateHistory(value, sourceLabel) {
-      state.rate.history = [{ rate: Number(value), source: sourceLabel, time: formatNowLabel() }, ...(state.rate.history || [])].slice(0, 10);
-    }
+    function pushRateHistory(value, sourceLabel) { state.rate.history = [{ rate: Number(value), source: sourceLabel, time: formatNowLabel() }, ...(state.rate.history || [])].slice(0, 10); }
 
     function selectRateTarget(target) {
-      state.rate.rateTarget = target === 'global' ? 'global' : 'paypal';
-      state.rate.isCustom = false;
+      state.rate.rateTarget = target === 'global' ? 'global' : 'paypal'; state.rate.isCustom = false;
       state.rate.current = state.rate.rateTarget === 'global' ? Number(state.rate.global) : Number(state.rate.paypal);
-      saveState();
-      renderRateUI();
-      convertQuickUsdToIdr();
-      syncSplitRateInputFromState();
-      calculateDailyProjection();
-      calculateSplit();
-      renderDashboard();
+      saveState(); renderRateUI(); convertQuickUsdToIdr(); syncSplitRateInputFromState(); calculateDailyProjection(); calculateSplit(); renderDashboard();
       showToast(`Kurs aktif dialihkan ke ${state.rate.rateTarget === 'global' ? 'Kurs Global' : 'Kurs PayPal'}`, 'info');
     }
 
     function applyFetchedGlobalRate(fetchedRate, usedSource, manualTrigger = false) {
-      const spread = Number(state.rate.paypalSpreadPct ?? 3.5);
-      const roundedGlobal = Math.round(fetchedRate * 100) / 100;
-      const paypalVal = computePaypalRate(roundedGlobal, spread);
-      state.rate.market = roundedGlobal;
-      state.rate.global = roundedGlobal;
-      state.rate.paypal = paypalVal;
-      state.rate.lastSyncDateKey = getTodayDateKey();
-      state.rate.lastUpdatedAt = formatNowLabel();
-      state.rate.source = usedSource;
-      if (!state.rate.isCustom || manualTrigger) {
-        state.rate.isCustom = false;
-        state.rate.current = state.rate.rateTarget === 'global' ? roundedGlobal : paypalVal;
-      }
-      pushRateHistory(roundedGlobal, `${usedSource} (Global)`);
-      pushRateHistory(paypalVal, `PayPal -${formatPercentID(spread)}`);
-      saveState();
-      renderRateUI();
-      convertQuickUsdToIdr();
-      syncSplitRateInputFromState();
-      calculateDailyProjection();
-      calculateSplit();
-      renderDashboard();
+      const spread = Number(state.rate.paypalSpreadPct ?? 3.5); const roundedGlobal = Math.round(fetchedRate * 100) / 100; const paypalVal = computePaypalRate(roundedGlobal, spread);
+      state.rate.market = roundedGlobal; state.rate.global = roundedGlobal; state.rate.paypal = paypalVal;
+      state.rate.lastSyncDateKey = getTodayDateKey(); state.rate.lastUpdatedAt = formatNowLabel(); state.rate.source = usedSource;
+      if (!state.rate.isCustom || manualTrigger) { state.rate.isCustom = false; state.rate.current = state.rate.rateTarget === 'global' ? roundedGlobal : paypalVal; }
+      pushRateHistory(roundedGlobal, `${usedSource} (Global)`); pushRateHistory(paypalVal, `PayPal -${formatPercentID(spread)}`);
+      saveState(); renderRateUI(); convertQuickUsdToIdr(); syncSplitRateInputFromState(); calculateDailyProjection(); calculateSplit(); renderDashboard();
       const modalGlobalEl = document.getElementById('modal-global-input');
-      if (modalGlobalEl) {
-        modalGlobalEl.value = formatRupiahNumber(roundedGlobal);
-        updateModalRatePreview();
-      }
+      if (modalGlobalEl) { modalGlobalEl.value = formatRupiahNumber(roundedGlobal); updateModalRatePreview(); }
     }
 
     async function fetchLiveRate(manualTrigger = false) {
-      const btn = document.getElementById('btn-refresh-live-rate');
-      if (btn) btn.classList.add('animate-pulse');
+      const btn = document.getElementById('btn-refresh-live-rate'); if (btn) btn.classList.add('animate-pulse');
       const endpoints = [
         { name: 'ExchangeRate-API', url: 'https://open.er-api.com/v6/latest/USD', parse: d => d && d.rates && Number(d.rates.IDR) },
         { name: 'Frankfurter', url: 'https://api.frankfurter.app/latest?from=USD&to=IDR', parse: d => d && d.rates && Number(d.rates.IDR) },
         { name: 'Currency-API CDN', url: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json', parse: d => d && d.usd && Number(d.usd.idr) }
       ];
-      let fetchedRate = null;
-      let usedSource = '';
+      let fetchedRate = null, usedSource = '';
       for (const ep of endpoints) {
         try {
-          const res = await fetch(ep.url, { cache: 'no-store' });
-          if (!res.ok) continue;
-          const data = await res.json();
-          const val = ep.parse(data);
-          if (val && isFinite(val) && val > 10000 && val < 30000) {
-            fetchedRate = Math.round(val * 100) / 100;
-            usedSource = ep.name;
-            break;
-          }
-        } catch (err) {}
+          const res = await fetch(ep.url, { cache: 'no-store' }); if (!res.ok) continue;
+          const data = await res.json(); const val = ep.parse(data);
+          if (val && isFinite(val) && val > 10000 && val < 30000) { fetchedRate = Math.round(val * 100) / 100; usedSource = ep.name; break; }
+        } catch (_) {}
       }
       if (btn) btn.classList.remove('animate-pulse');
-      if (fetchedRate) {
-        applyFetchedGlobalRate(fetchedRate, usedSource, manualTrigger);
-        if (manualTrigger) showToast(`Kurs diperbarui • Global: ${formatIDR(state.rate.global)} | PayPal: ${formatIDR(state.rate.paypal)}`, 'success');
-      } else if (manualTrigger) {
-        showToast('Gagal mengambil kurs live. Silakan masukkan kurs manual di menu Spread / Edit.', 'error');
-      }
+      if (fetchedRate) { applyFetchedGlobalRate(fetchedRate, usedSource, manualTrigger); if (manualTrigger) showToast(`Kurs diperbarui • Global: ${formatIDR(state.rate.global)} | PayPal: ${formatIDR(state.rate.paypal)}`, 'success'); }
+      else if (manualTrigger) { showToast('Gagal mengambil kurs live. Silakan masukkan kurs manual di menu Spread / Edit.', 'error'); }
     }
 
     function scheduleDailyRateWatcher() {
-      setInterval(() => {
-        if (state.rate.autoDaily && state.rate.lastSyncDateKey !== getTodayDateKey()) fetchLiveRate(false);
-      }, 30 * 60 * 1000);
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && state.rate.autoDaily && state.rate.lastSyncDateKey !== getTodayDateKey()) fetchLiveRate(false);
-      });
+      setInterval(() => { if (state.rate.autoDaily && state.rate.lastSyncDateKey !== getTodayDateKey()) fetchLiveRate(false); }, 30 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && state.rate.autoDaily && state.rate.lastSyncDateKey !== getTodayDateKey()) fetchLiveRate(false); });
     }
 
-    function toggleAutoDailyRate(checked) {
-      state.rate.autoDaily = Boolean(checked);
-      saveState();
-      renderRateUI();
-      if (state.rate.autoDaily && state.rate.lastSyncDateKey !== getTodayDateKey()) fetchLiveRate(false);
-    }
+    function toggleAutoDailyRate(checked) { state.rate.autoDaily = Boolean(checked); saveState(); renderRateUI(); if (state.rate.autoDaily && state.rate.lastSyncDateKey !== getTodayDateKey()) fetchLiveRate(false); }
 
     function renderRateUI() {
       const globalVal = Number(state.rate.global || state.rate.market) || 16000;
@@ -1334,21 +1109,13 @@
       document.getElementById('banner-paypal-value').textContent = formatIDR(paypalVal);
       document.getElementById('banner-paypal-spread').textContent = `Estimasi otomatis: Global -${formatPercentID(spread)}`;
       document.getElementById('banner-rate-mode').textContent = state.rate.isCustom ? 'Override Manual' : 'Auto Live Harian';
-      document.getElementById('banner-rate-updated').innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i><span>Terakhir diperbarui: ${state.rate.lastUpdatedAt || 'Manual / Awal'} • Auto: ${state.rate.autoDaily ? 'Aktif' : 'Nonaktif'}</span>`;
-      document.getElementById('card-rate-global').className = isGlobal && !state.rate.isCustom
-        ? 'text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 hover:border-emerald-400 transition-all space-y-1 min-w-0'
-        : 'text-left p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/60 hover:border-emerald-400/70 transition-all space-y-1 min-w-0';
+      document.getElementById('banner-rate-updated').innerHTML = `<svg class="w-3.5 h-3.5 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Terakhir diperbarui: ${state.rate.lastUpdatedAt || 'Manual / Awal'} • Auto: ${state.rate.autoDaily ? 'Aktif' : 'Nonaktif'}</span>`;
+      document.getElementById('card-rate-global').className = isGlobal && !state.rate.isCustom ? 'text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 hover:border-emerald-400 transition-all space-y-1 min-w-0' : 'text-left p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/60 hover:border-emerald-400/70 transition-all space-y-1 min-w-0';
       document.getElementById('badge-active-global').textContent = isGlobal && !state.rate.isCustom ? 'Dipakai Aktif' : 'Pilih Aktif';
-      document.getElementById('badge-active-global').className = isGlobal && !state.rate.isCustom
-        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 whitespace-nowrap shrink-0'
-        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 whitespace-nowrap shrink-0';
-      document.getElementById('card-rate-paypal').className = !isGlobal && !state.rate.isCustom
-        ? 'text-left p-4 rounded-2xl border-2 border-amber-500 bg-amber-500/10 hover:border-amber-400 transition-all space-y-1 min-w-0'
-        : 'text-left p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/60 hover:border-amber-400/70 transition-all space-y-1 min-w-0';
+      document.getElementById('badge-active-global').className = isGlobal && !state.rate.isCustom ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 whitespace-nowrap shrink-0' : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 whitespace-nowrap shrink-0';
+      document.getElementById('card-rate-paypal').className = !isGlobal && !state.rate.isCustom ? 'text-left p-4 rounded-2xl border-2 border-amber-500 bg-amber-500/10 hover:border-amber-400 transition-all space-y-1 min-w-0' : 'text-left p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/60 hover:border-amber-400/70 transition-all space-y-1 min-w-0';
       document.getElementById('badge-active-paypal').textContent = !isGlobal && !state.rate.isCustom ? 'Dipakai Aktif' : 'Pilih Aktif';
-      document.getElementById('badge-active-paypal').className = !isGlobal && !state.rate.isCustom
-        ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 whitespace-nowrap shrink-0'
-        : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 whitespace-nowrap shrink-0';
+      document.getElementById('badge-active-paypal').className = !isGlobal && !state.rate.isCustom ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 whitespace-nowrap shrink-0' : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 whitespace-nowrap shrink-0';
       document.getElementById('quick-rate-label').textContent = state.rate.isCustom ? 'Manual' : (isGlobal ? 'Global' : 'PayPal');
       document.getElementById('auto-daily-rate-toggle').checked = Boolean(state.rate.autoDaily);
       document.getElementById('split-active-rate').textContent = `1 USD = ${formatIDR(cur)}`;
@@ -1356,145 +1123,75 @@
       renderIcons();
     }
 
-    function syncSplitRateInputFromState() {
-      const el = document.getElementById('split-rate-input');
-      if (el) el.value = formatRupiahNumber(Number(state.rate.current) || 15440);
-    }
-    function getEffectiveSplitRate() {
-      const inputEl = document.getElementById('split-rate-input');
-      const val = inputEl ? parseFlexibleNumber(inputEl.value) : Number(state.rate.current);
-      return (val && isFinite(val) && val > 0) ? val : (Number(state.rate.current) || 15440);
-    }
-    function onSplitRateInputChange() {
-      const val = parseFlexibleNumber(document.getElementById('split-rate-input').value);
-      if (val && isFinite(val) && val > 0) document.getElementById('split-active-rate').textContent = `1 USD = ${formatIDR(val)} (Pratinjau)`;
-      calculateDailyProjection();
-      calculateSplit();
-    }
+    function syncSplitRateInputFromState() { const el = document.getElementById('split-rate-input'); if (el) el.value = formatRupiahNumber(Number(state.rate.current) || 15440); }
+    function getEffectiveSplitRate() { const el = document.getElementById('split-rate-input'); const val = el ? parseFlexibleNumber(el.value) : Number(state.rate.current); return (val && isFinite(val) && val > 0) ? val : (Number(state.rate.current) || 15440); }
+    function onSplitRateInputChange() { const val = parseFlexibleNumber(document.getElementById('split-rate-input').value); if (val && isFinite(val) && val > 0) document.getElementById('split-active-rate').textContent = `1 USD = ${formatIDR(val)} (Pratinjau)`; calculateDailyProjection(); calculateSplit(); }
     function saveSplitRateToApp() {
       const val = parseFlexibleNumber(document.getElementById('split-rate-input').value);
       if (!val || !isFinite(val) || val <= 0) return showToast('Masukkan nilai kurs yang valid', 'error');
-      state.rate.current = Math.round(val * 100) / 100;
-      state.rate.isCustom = true;
-      state.rate.lastUpdatedAt = formatNowLabel();
-      pushRateHistory(state.rate.current, 'Edit Manual di Bagi Hasil');
-      saveState(); renderRateUI(); convertQuickUsdToIdr(); syncSplitRateInputFromState(); calculateDailyProjection(); calculateSplit(); renderDashboard();
+      state.rate.current = Math.round(val * 100) / 100; state.rate.isCustom = true; state.rate.lastUpdatedAt = formatNowLabel();
+      pushRateHistory(state.rate.current, 'Edit Manual di Bagi Hasil'); saveState(); renderRateUI(); convertQuickUsdToIdr(); syncSplitRateInputFromState(); calculateDailyProjection(); calculateSplit(); renderDashboard();
       showToast(`Kurs aktif disimpan: 1 USD = ${formatIDR(state.rate.current)}`, 'success');
     }
 
     function toggleDailyAutoSync(checked) { state.dailySim.autoSync = Boolean(checked); saveState(); if (state.dailySim.autoSync) calculateDailyProjection(); }
     function setDailyPresetDays(daysCount) { document.getElementById('daily-days-input').value = String(daysCount); calculateDailyProjection(); }
     function calculateDailyProjection() {
-      const rate = getEffectiveSplitRate();
-      const perDay = Math.max(0, parseFlexibleNumber(document.getElementById('daily-rate-amount-input').value));
-      const days = Math.max(0, parseFlexibleNumber(document.getElementById('daily-days-input').value));
+      const rate = getEffectiveSplitRate(); const perDay = Math.max(0, parseFlexibleNumber(document.getElementById('daily-rate-amount-input').value)); const days = Math.max(0, parseFlexibleNumber(document.getElementById('daily-days-input').value));
       state.dailySim.perDay = perDay; state.dailySim.days = days; saveState();
-      const totalOrig = perDay * days;
-      const isUsd = state.split.currency === 'USD';
-      const totalUsd = isUsd ? totalOrig : (rate > 0 ? totalOrig / rate : 0);
-      const totalIdr = isUsd ? (totalOrig * rate) : totalOrig;
-      document.getElementById('daily-total-summary').textContent = `${formatUSD(totalUsd)} (${formatIDR(totalIdr)})`;
-      if (state.dailySim.autoSync) {
-        if (state.split.mode !== 'gross') setSplitMode('gross');
-        state.split.amount = totalOrig;
-        document.getElementById('split-amount-input').value = formatNumberInput(totalOrig, !isUsd);
-        calculateSplit();
-      }
+      const totalOrig = perDay * days; const isUsd = state.split.currency === 'USD';
+      document.getElementById('daily-total-summary').textContent = `${formatUSD(isUsd ? totalOrig : (rate > 0 ? totalOrig / rate : 0))} (${formatIDR(isUsd ? totalOrig * rate : totalOrig)})`;
+      if (state.dailySim.autoSync) { if (state.split.mode !== 'gross') setSplitMode('gross'); state.split.amount = totalOrig; document.getElementById('split-amount-input').value = formatNumberInput(totalOrig, !isUsd); calculateSplit(); }
     }
     function applyDailyToSplit() {
-      const perDay = Math.max(0, parseFlexibleNumber(document.getElementById('daily-rate-amount-input').value));
-      const days = Math.max(0, parseFlexibleNumber(document.getElementById('daily-days-input').value));
-      const totalOrig = perDay * days;
-      setSplitMode('gross'); state.split.amount = totalOrig;
-      document.getElementById('split-amount-input').value = formatNumberInput(totalOrig, state.split.currency === 'IDR');
-      saveState(); calculateSplit();
-      showToast(`Total ${formatNumberInput(totalOrig, state.split.currency === 'IDR')} ${state.split.currency} (${days} hari) dimasukkan ke Bagi Hasil`, 'success');
+      const totalOrig = Math.max(0, parseFlexibleNumber(document.getElementById('daily-rate-amount-input').value)) * Math.max(0, parseFlexibleNumber(document.getElementById('daily-days-input').value));
+      setSplitMode('gross'); state.split.amount = totalOrig; document.getElementById('split-amount-input').value = formatNumberInput(totalOrig, state.split.currency === 'IDR');
+      saveState(); calculateSplit(); showToast(`Total ${formatNumberInput(totalOrig, state.split.currency === 'IDR')} ${state.split.currency} dimasukkan ke Bagi Hasil`, 'success');
     }
-    function onManualSplitAmountEdit() {
-      state.split.amount = Math.max(0, parseFlexibleNumber(document.getElementById('split-amount-input').value));
-      if (state.dailySim.autoSync) {
-        state.dailySim.autoSync = false;
-        const toggleEl = document.getElementById('daily-auto-sync-toggle');
-        if (toggleEl) toggleEl.checked = false;
-      }
-      saveState(); calculateSplit();
-    }
+    function onManualSplitAmountEdit() { state.split.amount = Math.max(0, parseFlexibleNumber(document.getElementById('split-amount-input').value)); if (state.dailySim.autoSync) { state.dailySim.autoSync = false; const t = document.getElementById('daily-auto-sync-toggle'); if (t) t.checked = false; } saveState(); calculateSplit(); }
 
     function setModalSpreadPreset(pct) { document.getElementById('modal-paypal-spread-input').value = String(pct).replace('.', ','); updateModalRatePreview(); }
     function updateModalRatePreview() {
-      const globalInput = parseFlexibleNumber(document.getElementById('modal-global-input').value) || Number(state.rate.global || 16000);
-      const spread = Math.max(0, parseFlexibleNumber(document.getElementById('modal-paypal-spread-input').value));
-      document.getElementById('modal-paypal-preview').textContent = `PayPal ≈ ${formatIDR(computePaypalRate(globalInput, spread))}`;
+      const g = parseFlexibleNumber(document.getElementById('modal-global-input').value) || Number(state.rate.global || 16000);
+      const s = Math.max(0, parseFlexibleNumber(document.getElementById('modal-paypal-spread-input').value));
+      document.getElementById('modal-paypal-preview').textContent = `PayPal ≈ ${formatIDR(computePaypalRate(g, s))}`;
       document.getElementById('modal-rate-formatted').textContent = formatIDR(parseFlexibleNumber(document.getElementById('modal-rate-input').value));
     }
     function openRateModal() {
       document.getElementById('modal-global-input').value = formatRupiahNumber(state.rate.global || state.rate.market || 16000);
       document.getElementById('modal-paypal-spread-input').value = String(state.rate.paypalSpreadPct ?? 3.5).replace('.', ',');
       document.getElementById('modal-rate-input').value = formatRupiahNumber(state.rate.current);
-      updateModalRatePreview();
-      document.getElementById('rate-modal-market-info').textContent = `Global: ${formatIDR(state.rate.global)} • PayPal: ${formatIDR(state.rate.paypal)}`;
+      updateModalRatePreview(); document.getElementById('rate-modal-market-info').textContent = `Global: ${formatIDR(state.rate.global)} • PayPal: ${formatIDR(state.rate.paypal)}`;
       const items = state.rate.history || [];
-      document.getElementById('rate-history-list').innerHTML = items.length
-        ? items.map(h => `<div class="py-1.5 flex items-center justify-between gap-2"><span class="font-num font-bold">${formatIDR(h.rate)}</span><span class="text-slate-400 truncate">${h.source} • ${h.time}</span></div>`).join('')
-        : '<p class="py-2 text-slate-400">Belum ada riwayat kurs.</p>';
+      document.getElementById('rate-history-list').innerHTML = items.length ? items.map(h => `<div class="py-1.5 flex items-center justify-between gap-2"><span class="font-num font-bold">${formatIDR(h.rate)}</span><span class="text-slate-400 truncate">${h.source} • ${h.time}</span></div>`).join('') : '<p class="py-2 text-slate-400">Belum ada riwayat kurs.</p>';
       const m = document.getElementById('rate-modal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
     function closeRateModal() { const m = document.getElementById('rate-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function adjustModalRate(delta) {
-      const input = document.getElementById('modal-rate-input');
-      input.value = formatRupiahNumber(Math.max(100, (parseFlexibleNumber(input.value) || state.rate.current) + delta));
-      updateModalRatePreview();
-    }
+    function adjustModalRate(delta) { const i = document.getElementById('modal-rate-input'); i.value = formatRupiahNumber(Math.max(100, (parseFlexibleNumber(i.value) || state.rate.current) + delta)); updateModalRatePreview(); }
     function resetRateToAuto() {
-      const globalVal = parseFlexibleNumber(document.getElementById('modal-global-input').value) || Number(state.rate.global || 16000);
-      const spread = Math.max(0, parseFlexibleNumber(document.getElementById('modal-paypal-spread-input').value));
-      state.rate.global = Math.round(globalVal * 100) / 100; state.rate.paypalSpreadPct = spread;
-      state.rate.paypal = computePaypalRate(state.rate.global, spread); state.rate.isCustom = false;
+      const g = parseFlexibleNumber(document.getElementById('modal-global-input').value) || Number(state.rate.global || 16000);
+      const s = Math.max(0, parseFlexibleNumber(document.getElementById('modal-paypal-spread-input').value));
+      state.rate.global = Math.round(g * 100) / 100; state.rate.paypalSpreadPct = s; state.rate.paypal = computePaypalRate(state.rate.global, s); state.rate.isCustom = false;
       state.rate.current = state.rate.rateTarget === 'global' ? Number(state.rate.global) : Number(state.rate.paypal);
-      saveState(); renderRateUI(); convertQuickUsdToIdr(); syncSplitRateInputFromState(); calculateDailyProjection(); calculateSplit(); renderDashboard();
-      closeRateModal(); showToast('Kurs dikembalikan ke mode otomatis', 'success');
+      saveState(); renderRateUI(); convertQuickUsdToIdr(); syncSplitRateInputFromState(); calculateDailyProjection(); calculateSplit(); renderDashboard(); closeRateModal(); showToast('Kurs dikembalikan ke mode otomatis', 'success');
     }
     function saveCustomRate() {
-      const globalVal = parseFlexibleNumber(document.getElementById('modal-global-input').value);
-      const spread = Math.max(0, parseFlexibleNumber(document.getElementById('modal-paypal-spread-input').value));
-      const val = parseFlexibleNumber(document.getElementById('modal-rate-input').value);
-      if (!globalVal || globalVal <= 0 || !val || val <= 0) return showToast('Masukkan kurs yang valid', 'error');
-      state.rate.global = Math.round(globalVal * 100) / 100; state.rate.paypalSpreadPct = spread;
-      state.rate.paypal = computePaypalRate(state.rate.global, spread); state.rate.current = Math.round(val * 100) / 100;
+      const g = parseFlexibleNumber(document.getElementById('modal-global-input').value); const s = Math.max(0, parseFlexibleNumber(document.getElementById('modal-paypal-spread-input').value)); const v = parseFlexibleNumber(document.getElementById('modal-rate-input').value);
+      if (!g || g <= 0 || !v || v <= 0) return showToast('Masukkan kurs yang valid', 'error');
+      state.rate.global = Math.round(g * 100) / 100; state.rate.paypalSpreadPct = s; state.rate.paypal = computePaypalRate(state.rate.global, s); state.rate.current = Math.round(v * 100) / 100;
       const autoCurrent = state.rate.rateTarget === 'global' ? Number(state.rate.global) : Number(state.rate.paypal);
       state.rate.isCustom = Math.abs(state.rate.current - autoCurrent) > 0.05; state.rate.lastUpdatedAt = formatNowLabel();
-      pushRateHistory(state.rate.current, state.rate.isCustom ? 'Override Manual' : `Spread PayPal -${formatPercentID(spread)}`);
-      saveState(); renderRateUI(); convertQuickUsdToIdr(); syncSplitRateInputFromState(); calculateDailyProjection(); calculateSplit(); renderDashboard();
-      closeRateModal(); showToast(`Pengaturan kurs disimpan (${formatIDR(state.rate.current)})`, 'success');
+      pushRateHistory(state.rate.current, state.rate.isCustom ? 'Override Manual' : `Spread PayPal -${formatPercentID(s)}`);
+      saveState(); renderRateUI(); convertQuickUsdToIdr(); syncSplitRateInputFromState(); calculateDailyProjection(); calculateSplit(); renderDashboard(); closeRateModal(); showToast(`Pengaturan kurs disimpan (${formatIDR(state.rate.current)})`, 'success');
     }
 
-    function convertQuickUsdToIdr() {
-      const rate = Number(state.rate.current) || 15440;
-      const usd = parseFlexibleNumber(document.getElementById('quick-usd-input').value);
-      const idrVal = Math.round(usd * rate * 100) / 100;
-      document.getElementById('quick-idr-input').value = formatRupiahNumber(idrVal);
-      document.getElementById('quick-idr-formatted').textContent = formatIDR(idrVal);
-    }
-    function convertQuickIdrToUsd() {
-      const rate = Number(state.rate.current) || 15440;
-      const idr = parseFlexibleNumber(document.getElementById('quick-idr-input').value);
-      document.getElementById('quick-idr-formatted').textContent = formatIDR(idr);
-      document.getElementById('quick-usd-input').value = String(Number((rate > 0 ? idr / rate : 0).toFixed(2))).replace('.', ',');
-    }
-    function sendQuickConvertToSplit() {
-      const usdVal = parseFlexibleNumber(document.getElementById('quick-usd-input').value);
-      state.dailySim.autoSync = false;
-      const toggleEl = document.getElementById('daily-auto-sync-toggle');
-      if (toggleEl) toggleEl.checked = false;
-      setSplitCurrency('USD'); setSplitMode('gross');
-      document.getElementById('split-amount-input').value = formatNumberInput(usdVal, false);
-      calculateSplit(); switchTab('split');
-    }
+    function convertQuickUsdToIdr() { const r = Number(state.rate.current) || 15440; const idrVal = Math.round(parseFlexibleNumber(document.getElementById('quick-usd-input').value) * r * 100) / 100; document.getElementById('quick-idr-input').value = formatRupiahNumber(idrVal); document.getElementById('quick-idr-formatted').textContent = formatIDR(idrVal); }
+    function convertQuickIdrToUsd() { const r = Number(state.rate.current) || 15440; const idr = parseFlexibleNumber(document.getElementById('quick-idr-input').value); document.getElementById('quick-idr-formatted').textContent = formatIDR(idr); document.getElementById('quick-usd-input').value = String(Number((r > 0 ? idr / r : 0).toFixed(2))).replace('.', ','); }
+    function sendQuickConvertToSplit() { const usdVal = parseFlexibleNumber(document.getElementById('quick-usd-input').value); state.dailySim.autoSync = false; const t = document.getElementById('daily-auto-sync-toggle'); if (t) t.checked = false; setSplitCurrency('USD'); setSplitMode('gross'); document.getElementById('split-amount-input').value = formatNumberInput(usdVal, false); calculateSplit(); switchTab('split'); }
 
     function escapeHtmlAttr(str) { return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
     function renderSplitPartiesUI() {
-      const container = document.getElementById('split-parties-container');
-      const parties = state.split.parties || [];
+      const container = document.getElementById('split-parties-container'); const parties = state.split.parties || [];
       container.innerHTML = parties.map((party, index) => `
         <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center gap-2.5 transition-all">
           <div class="flex items-center gap-2 flex-1 min-w-0">
@@ -1507,87 +1204,42 @@
               <span class="absolute right-2 top-1/2 -translate-y-1/2 font-num text-xs font-bold text-slate-400">%</span>
             </div>
             ${parties.length > 1 ? `<button type="button" onclick="fillRemainderForParty(${index})" class="px-2 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold whitespace-nowrap">Sisa %</button>` : ''}
-            ${parties.length > 2 ? `<button type="button" onclick="removeSplitParty(${index})" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 shrink-0"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+            ${parties.length > 2 ? `<button type="button" onclick="removeSplitParty(${index})" class="px-2 py-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 text-xs font-bold shrink-0">&times;</button>` : ''}
           </div>
         </div>
       `).join('');
-      renderIcons();
     }
     function updatePartyName(i, v) { if (state.split.parties[i]) { state.split.parties[i].name = v; saveState(); calculateSplit(); } }
     function updatePartyPct(i, v) { if (state.split.parties[i]) { state.split.parties[i].pct = Math.max(0, parseFlexibleNumber(v)); saveState(); calculateSplit(); } }
-    function fillRemainderForParty(targetIndex) {
-      let other = 0; state.split.parties.forEach((p, idx) => { if (idx !== targetIndex) other += (Number(p.pct) || 0); });
-      state.split.parties[targetIndex].pct = Math.max(0, Math.round((100 - other) * 1000) / 1000);
-      saveState(); renderSplitPartiesUI(); calculateSplit();
-    }
+    function fillRemainderForParty(targetIndex) { let other = 0; state.split.parties.forEach((p, idx) => { if (idx !== targetIndex) other += (Number(p.pct) || 0); }); state.split.parties[targetIndex].pct = Math.max(0, Math.round((100 - other) * 1000) / 1000); saveState(); renderSplitPartiesUI(); calculateSplit(); }
     function addSplitParty() { const n = state.split.parties.length + 1; state.split.parties.push({ id: 'party-' + Date.now() + '-' + n, name: `Pihak ${n}`, pct: 0 }); saveState(); renderSplitPartiesUI(); calculateSplit(); }
     function removeSplitParty(i) { if (state.split.parties.length <= 2) return; state.split.parties.splice(i, 1); saveState(); renderSplitPartiesUI(); calculateSplit(); }
     function applyPreset2Parties(a, b) { state.split.parties = [{ id: 'party-me', name: state.split.parties[0]?.name || 'Bagian Saya', pct: a }, { id: 'party-partner', name: state.split.parties[1]?.name || 'Partner', pct: b }]; saveState(); renderSplitPartiesUI(); calculateSplit(); }
     function applyPreset3Parties(a, b, c) { state.split.parties = [{ id: 'party-1', name: state.split.parties[0]?.name || 'Bagian Saya', pct: a }, { id: 'party-2', name: state.split.parties[1]?.name || 'Orang A', pct: b }, { id: 'party-3', name: state.split.parties[2]?.name || 'Orang B', pct: c }]; saveState(); renderSplitPartiesUI(); calculateSplit(); }
-    function applyEqualSplit(count) {
-      const base = Math.floor((100 / count) * 100) / 100; const list = []; let alloc = 0;
-      for (let i = 0; i < count; i++) { const pct = i === count - 1 ? Math.round((100 - alloc) * 100) / 100 : base; alloc += pct; list.push({ id: 'party-eq-' + i, name: state.split.parties[i]?.name || `Pihak ${i + 1}`, pct }); }
-      state.split.parties = list; saveState(); renderSplitPartiesUI(); calculateSplit();
-    }
-    function setSplitCurrency(curr) {
-      state.split.currency = curr; const isUsd = curr === 'USD';
-      document.getElementById('split-curr-usd').className = isUsd ? 'px-3 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all whitespace-nowrap' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition-all whitespace-nowrap';
-      document.getElementById('split-curr-idr').className = !isUsd ? 'px-3 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all whitespace-nowrap' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition-all whitespace-nowrap';
-      document.getElementById('daily-curr-label').textContent = curr; document.getElementById('daily-amount-prefix').textContent = isUsd ? '$' : 'Rp';
-      document.getElementById('split-amount-prefix').textContent = isUsd ? '$' : 'Rp'; document.getElementById('split-fee-prefix').textContent = isUsd ? '$' : 'Rp';
-      updateSplitAmountLabel(); saveState(); calculateDailyProjection(); calculateSplit();
-    }
-    function setSplitMode(mode) {
-      state.split.mode = mode; const isGross = mode === 'gross';
-      document.getElementById('mode-gross-btn').className = isGross ? 'p-3 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-left transition-all' : 'p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-left transition-all';
-      document.getElementById('mode-reverse-btn').className = !isGross ? 'p-3 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-left transition-all' : 'p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-left transition-all';
-      updateSplitAmountLabel(); saveState(); calculateSplit();
-    }
-    function updateSplitAmountLabel() {
-      const curr = state.split.currency; const name = state.split.parties[0]?.name || 'Bagian Saya';
-      document.getElementById('split-amount-label').textContent = state.split.mode === 'reverse' ? `Nominal ${name} (${curr})` : `Total Pendapatan Kotor (${curr})`;
-    }
+    function applyEqualSplit(count) { const base = Math.floor((100 / count) * 100) / 100; const list = []; let alloc = 0; for (let i = 0; i < count; i++) { const pct = i === count - 1 ? Math.round((100 - alloc) * 100) / 100 : base; alloc += pct; list.push({ id: 'party-eq-' + i, name: state.split.parties[i]?.name || `Pihak ${i + 1}`, pct }); } state.split.parties = list; saveState(); renderSplitPartiesUI(); calculateSplit(); }
+    function setSplitCurrency(curr) { state.split.currency = curr; const isUsd = curr === 'USD'; document.getElementById('split-curr-usd').className = isUsd ? 'px-3 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all whitespace-nowrap' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition-all whitespace-nowrap'; document.getElementById('split-curr-idr').className = !isUsd ? 'px-3 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all whitespace-nowrap' : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 transition-all whitespace-nowrap'; document.getElementById('daily-curr-label').textContent = curr; document.getElementById('daily-amount-prefix').textContent = isUsd ? '$' : 'Rp'; document.getElementById('split-amount-prefix').textContent = isUsd ? '$' : 'Rp'; document.getElementById('split-fee-prefix').textContent = isUsd ? '$' : 'Rp'; updateSplitAmountLabel(); saveState(); calculateDailyProjection(); calculateSplit(); }
+    function setSplitMode(mode) { state.split.mode = mode; const isGross = mode === 'gross'; document.getElementById('mode-gross-btn').className = isGross ? 'p-3 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-left transition-all' : 'p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-left transition-all'; document.getElementById('mode-reverse-btn').className = !isGross ? 'p-3 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-left transition-all' : 'p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-left transition-all'; updateSplitAmountLabel(); saveState(); calculateSplit(); }
+    function updateSplitAmountLabel() { const curr = state.split.currency; const name = state.split.parties[0]?.name || 'Bagian Saya'; document.getElementById('split-amount-label').textContent = state.split.mode === 'reverse' ? `Nominal ${name} (${curr})` : `Total Pendapatan Kotor (${curr})`; }
     function getSplitCalculationResult() {
-      const rate = getEffectiveSplitRate();
-      const inputAmt = Math.max(0, parseFlexibleNumber(document.getElementById('split-amount-input').value));
-      const inputFee = Math.max(0, parseFlexibleNumber(document.getElementById('split-fee-input').value));
-      const parties = state.split.parties || [];
-      const firstPct = Number(parties[0]?.pct) || 0;
-      const totalPct = parties.reduce((s, p) => s + (Number(p.pct) || 0), 0);
-      const toUsd = v => state.split.currency === 'USD' ? v : (rate > 0 ? v / rate : 0);
-      const toIdr = v => state.split.currency === 'IDR' ? v : (v * rate);
+      const rate = getEffectiveSplitRate(); const inputAmt = Math.max(0, parseFlexibleNumber(document.getElementById('split-amount-input').value)); const inputFee = Math.max(0, parseFlexibleNumber(document.getElementById('split-fee-input').value));
+      const parties = state.split.parties || []; const firstPct = Number(parties[0]?.pct) || 0; const totalPct = parties.reduce((s, p) => s + (Number(p.pct) || 0), 0);
+      const toUsd = v => state.split.currency === 'USD' ? v : (rate > 0 ? v / rate : 0); const toIdr = v => state.split.currency === 'IDR' ? v : (v * rate);
       let grossOrig = inputAmt, netOrig = Math.max(0, grossOrig - inputFee);
       if (state.split.mode === 'reverse' && firstPct > 0) { netOrig = inputAmt / (firstPct / 100); grossOrig = netOrig + inputFee; }
-      return {
-        rate, totalPct, grossUsd: toUsd(grossOrig), grossIdr: toIdr(grossOrig), netUsd: toUsd(netOrig), netIdr: toIdr(netOrig),
-        partyBreakdowns: parties.map((p, idx) => ({
-          index: idx, name: (p.name || '').trim() || `Pihak #${idx + 1}`, pct: Number(p.pct) || 0,
-          usd: toUsd(netOrig * ((Number(p.pct) || 0) / 100)), idr: toIdr(netOrig * ((Number(p.pct) || 0) / 100))
-        }))
-      };
+      return { rate, totalPct, grossUsd: toUsd(grossOrig), grossIdr: toIdr(grossOrig), netUsd: toUsd(netOrig), netIdr: toIdr(netOrig), partyBreakdowns: parties.map((p, idx) => ({ index: idx, name: (p.name || '').trim() || `Pihak #${idx + 1}`, pct: Number(p.pct) || 0, usd: toUsd(netOrig * ((Number(p.pct) || 0) / 100)), idr: toIdr(netOrig * ((Number(p.pct) || 0) / 100)) })) };
     }
     function calculateSplit() {
-      const res = getSplitCalculationResult();
-      const pctText = formatPercentID(res.totalPct);
-      const pctEl = document.getElementById('split-total-pct-label');
-      pctEl.textContent = pctText;
-      pctEl.className = Math.abs(res.totalPct - 100) < 0.01 ? 'ml-1 text-emerald-500 font-bold' : 'ml-1 text-amber-500 font-bold';
+      const res = getSplitCalculationResult(); const pctText = formatPercentID(res.totalPct); const pctEl = document.getElementById('split-total-pct-label');
+      pctEl.textContent = pctText; pctEl.className = Math.abs(res.totalPct - 100) < 0.01 ? 'ml-1 text-emerald-500 font-bold' : 'ml-1 text-amber-500 font-bold';
       document.getElementById('split-summary-badge').textContent = `${res.partyBreakdowns.length} Pihak • ${pctText}`;
       document.getElementById('res-gross-display').textContent = `${formatUSD(res.grossUsd)} (${formatIDR(res.grossIdr)})`;
       document.getElementById('res-net-display').textContent = `${formatUSD(res.netUsd)} (${formatIDR(res.netIdr)})`;
       const palette = ['bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400', 'bg-purple-500/10 border-purple-500/30 text-purple-600 dark:text-purple-400', 'bg-sky-500/10 border-sky-500/30 text-sky-600 dark:text-sky-400', 'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400'];
-      document.getElementById('split-results-list').innerHTML = res.partyBreakdowns.map((item, idx) => `
-        <div class="p-3.5 rounded-2xl border ${palette[idx % palette.length]} space-y-1">
-          <div class="flex items-center justify-between gap-2"><span class="text-xs font-bold uppercase tracking-wider truncate">${item.name} (${formatPercentID(item.pct)})</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/60 dark:bg-slate-900/60 shrink-0">${idx === 0 ? 'Utama' : `Pihak ${idx + 1}`}</span></div>
-          <div class="font-num ${idx === 0 ? 'text-xl sm:text-2xl font-extrabold' : 'text-lg font-bold'} text-slate-900 dark:text-white">${formatIDR(item.idr)}</div>
-          <div class="font-num text-xs font-semibold opacity-90">${formatUSD(item.usd)} USD</div>
-        </div>
-      `).join('');
+      document.getElementById('split-results-list').innerHTML = res.partyBreakdowns.map((item, idx) => `<div class="p-3.5 rounded-2xl border ${palette[idx % palette.length]} space-y-1"><div class="flex items-center justify-between gap-2"><span class="text-xs font-bold uppercase tracking-wider truncate">${item.name} (${formatPercentID(item.pct)})</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/60 dark:bg-slate-900/60 shrink-0">${idx === 0 ? 'Utama' : `Pihak ${idx + 1}`}</span></div><div class="font-num ${idx === 0 ? 'text-xl sm:text-2xl font-extrabold' : 'text-lg font-bold'} text-slate-900 dark:text-white">${formatIDR(item.idr)}</div><div class="font-num text-xs font-semibold opacity-90">${formatUSD(item.usd)} USD</div></div>`).join('');
     }
     function recordSplitToPocket() {
       const res = getSplitCalculationResult(); const mainParty = res.partyBreakdowns[0]; if (!mainParty) return;
-      const pocket = state.pockets.find(p => p.id === document.getElementById('split-target-pocket').value);
-      if (!pocket) return showToast('Pilih kantong tujuan terlebih dahulu', 'error');
+      const pocket = state.pockets.find(p => p.id === document.getElementById('split-target-pocket').value); if (!pocket) return showToast('Pilih kantong tujuan terlebih dahulu', 'error');
       const addIdr = Math.round(mainParty.idr * 100) / 100; if (addIdr <= 0) return showToast('Nominal bagian utama masih 0', 'error');
       const note = document.getElementById('split-note-input').value.trim() || `${mainParty.name} (${formatPercentID(mainParty.pct)}) • Kurs ${formatIDR(res.rate)}`;
       pocket.balanceIdr = (Number(pocket.balanceIdr) || 0) + addIdr;
@@ -1603,125 +1255,53 @@
       filterEl.innerHTML = `<option value="ALL">Semua Kantong</option>` + state.pockets.map(p => `<option value="${p.id}">${p.name}</option>`).join(''); filterEl.value = prev;
     }
     function renderDashboard() {
-      const rate = Number(state.rate.current) || 15440;
-      const totalIdr = state.pockets.reduce((acc, p) => acc + (Number(p.balanceIdr) || 0), 0);
-      document.getElementById('total-balance-idr').textContent = formatIDR(totalIdr);
-      document.getElementById('total-balance-usd').textContent = `≈ ${formatUSD(rate > 0 ? totalIdr / rate : 0)} USD`;
+      const rate = Number(state.rate.current) || 15440; const totalIdr = state.pockets.reduce((acc, p) => acc + (Number(p.balanceIdr) || 0), 0);
+      document.getElementById('total-balance-idr').textContent = formatIDR(totalIdr); document.getElementById('total-balance-usd').textContent = `≈ ${formatUSD(rate > 0 ? totalIdr / rate : 0)} USD`;
       document.getElementById('pocket-count-label').textContent = `${state.pockets.length} Kantong Aktif`;
       document.getElementById('summary-income-idr').textContent = formatIDR(state.transactions.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amountIdr) || 0), 0));
       document.getElementById('summary-expense-idr').textContent = formatIDR(state.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amountIdr) || 0), 0));
-      document.getElementById('dashboard-pockets-grid').innerHTML = state.pockets.map(p => `
-        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 p-4 shadow-sm smooth-card space-y-3 min-w-0">
-          <div class="flex items-center justify-between gap-2"><span onclick="openTxModal('${p.id}')" class="cursor-pointer font-bold text-sm truncate hover:text-amber-500">${p.name}</span><span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border shrink-0 ${getColorClasses(p.color)}">${p.color}</span></div>
-          <div onclick="openTxModal('${p.id}')" class="cursor-pointer"><div class="font-num text-xl font-extrabold text-slate-900 dark:text-white">${formatIDR(p.balanceIdr)}</div><div class="font-num text-xs text-slate-500 dark:text-slate-400">≈ ${formatUSD(rate > 0 ? (Number(p.balanceIdr) || 0) / rate : 0)}</div></div>
-          <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
-            <button type="button" onclick="openPocketModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold flex items-center gap-1 transition-colors whitespace-nowrap shrink-0"><i data-lucide="plus-minus" class="w-3 h-3"></i><span>Tambah / Kurangi</span></button>
-            <button type="button" onclick="openTxModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold whitespace-nowrap shrink-0">+ Catat</button>
-          </div>
-        </div>
-      `).join('');
+      document.getElementById('dashboard-pockets-grid').innerHTML = state.pockets.map(p => `<div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 p-4 shadow-sm smooth-card space-y-3 min-w-0"><div class="flex items-center justify-between gap-2"><span onclick="openTxModal('${p.id}')" class="cursor-pointer font-bold text-sm truncate hover:text-amber-500">${p.name}</span><span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border shrink-0 ${getColorClasses(p.color)}">${p.color}</span></div><div onclick="openTxModal('${p.id}')" class="cursor-pointer"><div class="font-num text-xl font-extrabold text-slate-900 dark:text-white">${formatIDR(p.balanceIdr)}</div><div class="font-num text-xs text-slate-500 dark:text-slate-400">≈ ${formatUSD(rate > 0 ? (Number(p.balanceIdr) || 0) / rate : 0)}</div></div><div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2"><button type="button" onclick="openPocketModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[11px] font-bold flex items-center gap-1 transition-colors whitespace-nowrap shrink-0"><span>&plus;/&minus; Saldo</span></button><button type="button" onclick="openTxModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold whitespace-nowrap shrink-0">+ Catat</button></div></div>`).join('');
       const recent = state.transactions.slice(0, 5);
-      document.getElementById('recent-transactions-list').innerHTML = recent.length
-        ? recent.map(tx => { const isInc = tx.type === 'income'; return `<div class="py-3 flex items-center justify-between gap-3 min-w-0"><div class="min-w-0"><p class="font-semibold text-xs sm:text-sm truncate">${tx.note || 'Transaksi'}</p><p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${tx.pocketName || 'Kantong'} • ${tx.date || ''}</p></div><div class="text-right shrink-0"><p class="font-num font-bold text-xs sm:text-sm ${isInc ? 'text-emerald-500' : 'text-rose-500'}">${isInc ? '+' : '-'}${formatIDR(tx.amountIdr)}</p><p class="font-num text-[10px] text-slate-400">≈ ${formatUSD(tx.amountUsd)}</p></div></div>`; }).join('')
-        : '<p class="py-6 text-center text-xs text-slate-400">Belum ada transaksi tercatat.</p>';
+      document.getElementById('recent-transactions-list').innerHTML = recent.length ? recent.map(tx => { const isInc = tx.type === 'income'; return `<div class="py-3 flex items-center justify-between gap-3 min-w-0"><div class="min-w-0"><p class="font-semibold text-xs sm:text-sm truncate">${tx.note || 'Transaksi'}</p><p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${tx.pocketName || 'Kantong'} • ${tx.date || ''}</p></div><div class="text-right shrink-0"><p class="font-num font-bold text-xs sm:text-sm ${isInc ? 'text-emerald-500' : 'text-rose-500'}">${isInc ? '+' : '-'}${formatIDR(tx.amountIdr)}</p><p class="font-num text-[10px] text-slate-400">≈ ${formatUSD(tx.amountUsd)}</p></div></div>`; }).join('') : '<p class="py-6 text-center text-xs text-slate-400">Belum ada transaksi tercatat.</p>';
       renderPocketSelects(); renderIcons();
     }
     function renderTransactionsPage() {
       const pf = document.getElementById('filter-tx-pocket').value; const tf = document.getElementById('filter-tx-type').value;
       const filtered = state.transactions.filter(tx => (pf === 'ALL' || tx.pocketId === pf) && (tf === 'ALL' || tx.type === tf));
-      document.getElementById('all-transactions-list').innerHTML = filtered.length
-        ? filtered.map(tx => { const isInc = tx.type === 'income'; return `<div class="py-3 flex items-center justify-between gap-3 min-w-0"><div class="min-w-0"><p class="font-semibold text-xs sm:text-sm truncate">${tx.note || 'Transaksi'}</p><p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${tx.pocketName || 'Kantong'} • ${tx.date || ''} • Kurs ${formatIDR(tx.rateUsed || state.rate.current)}</p></div><div class="flex items-center gap-2 shrink-0"><div class="text-right"><p class="font-num font-bold text-xs sm:text-sm ${isInc ? 'text-emerald-500' : 'text-rose-500'}">${isInc ? '+' : '-'}${formatIDR(tx.amountIdr)}</p><p class="font-num text-[10px] text-slate-400">≈ ${formatUSD(tx.amountUsd)}</p></div><button onclick="deleteTransaction('${tx.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div></div>`; }).join('')
-        : '<p class="py-8 text-center text-xs text-slate-400">Tidak ada transaksi sesuai filter.</p>';
-      renderIcons();
+      document.getElementById('all-transactions-list').innerHTML = filtered.length ? filtered.map(tx => { const isInc = tx.type === 'income'; return `<div class="py-3 flex items-center justify-between gap-3 min-w-0"><div class="min-w-0"><p class="font-semibold text-xs sm:text-sm truncate">${tx.note || 'Transaksi'}</p><p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${tx.pocketName || 'Kantong'} • ${tx.date || ''} • Kurs ${formatIDR(tx.rateUsed || state.rate.current)}</p></div><div class="flex items-center gap-2 shrink-0"><div class="text-right"><p class="font-num font-bold text-xs sm:text-sm ${isInc ? 'text-emerald-500' : 'text-rose-500'}">${isInc ? '+' : '-'}${formatIDR(tx.amountIdr)}</p><p class="font-num text-[10px] text-slate-400">≈ ${formatUSD(tx.amountUsd)}</p></div><button onclick="deleteTransaction('${tx.id}')" class="px-2 py-1 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 text-xs font-bold">&times;</button></div></div>`; }).join('') : '<p class="py-8 text-center text-xs text-slate-400">Tidak ada transaksi sesuai filter.</p>';
     }
-    function deleteTransaction(txId) {
-      const idx = state.transactions.findIndex(t => t.id === txId); if (idx === -1) return;
-      const tx = state.transactions[idx]; const pocket = state.pockets.find(p => p.id === tx.pocketId);
-      if (pocket) pocket.balanceIdr = (Number(pocket.balanceIdr) || 0) + (tx.type === 'income' ? -Number(tx.amountIdr || 0) : Number(tx.amountIdr || 0));
-      state.transactions.splice(idx, 1); saveState(); renderDashboard(); renderTransactionsPage(); showToast('Transaksi dihapus', 'info');
-    }
-    function renderPocketsPage() {
-      const rate = Number(state.rate.current) || 15440;
-      document.getElementById('all-pockets-grid').innerHTML = state.pockets.map(p => `
-        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm smooth-card space-y-4 min-w-0">
-          <div class="flex items-center justify-between gap-2"><h4 class="font-bold text-sm sm:text-base truncate">${p.name}</h4><div class="flex items-center gap-1 shrink-0"><button onclick="openPocketModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 text-amber-600 dark:text-amber-400 text-xs font-bold flex items-center gap-1 whitespace-nowrap"><i data-lucide="plus-minus" class="w-3.5 h-3.5"></i><span>Tambah / Kurangi</span></button>${state.pockets.length > 1 ? `<button onclick="deletePocket('${p.id}')" class="p-1.5 rounded-lg hover:bg-rose-500/10 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}</div></div>
-          <div><div class="font-num text-2xl font-extrabold">${formatIDR(p.balanceIdr)}</div><div class="font-num text-xs text-slate-400">≈ ${formatUSD(rate > 0 ? (Number(p.balanceIdr) || 0) / rate : 0)}</div></div>
-        </div>
-      `).join('');
-      renderIcons();
-    }
-    function recalcPocketModalTotal() {
-      const b = parseFlexibleNumber(document.getElementById('pocket-balance-input').value);
-      const a = Math.max(0, parseFlexibleNumber(document.getElementById('pocket-add-input').value));
-      const d = Math.max(0, parseFlexibleNumber(document.getElementById('pocket-deduct-input').value));
-      document.getElementById('pocket-balance-formatted').textContent = formatIDR(b);
-      document.getElementById('pocket-add-formatted').textContent = `+${formatIDR(a)}`;
-      document.getElementById('pocket-deduct-formatted').textContent = `-${formatIDR(d)}`;
-      document.getElementById('pocket-final-formula').textContent = `${formatIDR(b)} + ${formatIDR(a)} - ${formatIDR(d)}`;
-      document.getElementById('pocket-final-idr').textContent = formatIDR(b + a - d);
-    }
+    function deleteTransaction(txId) { const idx = state.transactions.findIndex(t => t.id === txId); if (idx === -1) return; const tx = state.transactions[idx]; const pocket = state.pockets.find(p => p.id === tx.pocketId); if (pocket) pocket.balanceIdr = (Number(pocket.balanceIdr) || 0) + (tx.type === 'income' ? -Number(tx.amountIdr || 0) : Number(tx.amountIdr || 0)); state.transactions.splice(idx, 1); saveState(); renderDashboard(); renderTransactionsPage(); showToast('Transaksi dihapus', 'info'); }
+    function renderPocketsPage() { const rate = Number(state.rate.current) || 15440; document.getElementById('all-pockets-grid').innerHTML = state.pockets.map(p => `<div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm smooth-card space-y-4 min-w-0"><div class="flex items-center justify-between gap-2"><h4 class="font-bold text-sm sm:text-base truncate">${p.name}</h4><div class="flex items-center gap-1 shrink-0"><button onclick="openPocketModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 text-amber-600 dark:text-amber-400 text-xs font-bold whitespace-nowrap">&plus;/&minus; Saldo</button>${state.pockets.length > 1 ? `<button onclick="deletePocket('${p.id}')" class="px-2 py-1.5 rounded-lg hover:bg-rose-500/10 text-rose-500 text-xs font-bold">&times;</button>` : ''}</div></div><div><div class="font-num text-2xl font-extrabold">${formatIDR(p.balanceIdr)}</div><div class="font-num text-xs text-slate-400">≈ ${formatUSD(rate > 0 ? (Number(p.balanceIdr) || 0) / rate : 0)}</div></div></div>`).join(''); }
+    function recalcPocketModalTotal() { const b = parseFlexibleNumber(document.getElementById('pocket-balance-input').value); const a = Math.max(0, parseFlexibleNumber(document.getElementById('pocket-add-input').value)); const d = Math.max(0, parseFlexibleNumber(document.getElementById('pocket-deduct-input').value)); document.getElementById('pocket-balance-formatted').textContent = formatIDR(b); document.getElementById('pocket-add-formatted').textContent = `+${formatIDR(a)}`; document.getElementById('pocket-deduct-formatted').textContent = `-${formatIDR(d)}`; document.getElementById('pocket-final-formula').textContent = `${formatIDR(b)} + ${formatIDR(a)} - ${formatIDR(d)}`; document.getElementById('pocket-final-idr').textContent = formatIDR(b + a - d); }
     function openPocketModal(editId = null) {
-      const modal = document.getElementById('pocket-modal'); const adjGrid = document.getElementById('pocket-adjust-grid'), fb = document.getElementById('pocket-final-box');
-      if (editId) {
-        const p = state.pockets.find(item => item.id === editId); if (!p) return;
-        document.getElementById('pocket-modal-title').textContent = 'Tambah / Kurangi Saldo Kantong'; document.getElementById('pocket-edit-id').value = p.id;
-        document.getElementById('pocket-name-input').value = p.name; document.getElementById('pocket-balance-label').textContent = 'Saldo Sekarang (IDR)';
-        document.getElementById('pocket-balance-input').value = formatRupiahNumber(Number(p.balanceIdr) || 0);
-        document.getElementById('pocket-add-input').value = '0,00'; document.getElementById('pocket-deduct-input').value = '0,00';
-        document.getElementById('pocket-deduct-note').value = ''; document.getElementById('pocket-color-input').value = p.color || 'amber';
-        adjGrid.classList.remove('hidden'); fb.classList.remove('hidden'); recalcPocketModalTotal();
-      } else {
-        document.getElementById('pocket-modal-title').textContent = 'Tambah Kantong Baru'; document.getElementById('pocket-edit-id').value = '';
-        document.getElementById('pocket-name-input').value = ''; document.getElementById('pocket-balance-label').textContent = 'Saldo Awal (IDR)';
-        document.getElementById('pocket-balance-input').value = '0,00'; document.getElementById('pocket-add-input').value = '0,00';
-        document.getElementById('pocket-deduct-input').value = '0,00'; document.getElementById('pocket-deduct-note').value = '';
-        document.getElementById('pocket-color-input').value = 'amber'; adjGrid.classList.add('hidden'); fb.classList.add('hidden');
-      }
-      modal.classList.remove('hidden'); modal.classList.add('flex');
+      const m = document.getElementById('pocket-modal'); const adj = document.getElementById('pocket-adjust-grid'), fb = document.getElementById('pocket-final-box');
+      if (editId) { const p = state.pockets.find(i => i.id === editId); if (!p) return; document.getElementById('pocket-modal-title').textContent = 'Tambah / Kurangi Saldo Kantong'; document.getElementById('pocket-edit-id').value = p.id; document.getElementById('pocket-name-input').value = p.name; document.getElementById('pocket-balance-label').textContent = 'Saldo Sekarang (IDR)'; document.getElementById('pocket-balance-input').value = formatRupiahNumber(Number(p.balanceIdr) || 0); document.getElementById('pocket-add-input').value = '0,00'; document.getElementById('pocket-deduct-input').value = '0,00'; document.getElementById('pocket-deduct-note').value = ''; document.getElementById('pocket-color-input').value = p.color || 'amber'; adj.classList.remove('hidden'); fb.classList.remove('hidden'); recalcPocketModalTotal(); }
+      else { document.getElementById('pocket-modal-title').textContent = 'Tambah Kantong Baru'; document.getElementById('pocket-edit-id').value = ''; document.getElementById('pocket-name-input').value = ''; document.getElementById('pocket-balance-label').textContent = 'Saldo Awal (IDR)'; document.getElementById('pocket-balance-input').value = '0,00'; document.getElementById('pocket-add-input').value = '0,00'; document.getElementById('pocket-deduct-input').value = '0,00'; document.getElementById('pocket-deduct-note').value = ''; document.getElementById('pocket-color-input').value = 'amber'; adj.classList.add('hidden'); fb.classList.add('hidden'); }
+      m.classList.remove('hidden'); m.classList.add('flex');
     }
     function closePocketModal() { const m = document.getElementById('pocket-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
     function savePocket() {
-      const editId = document.getElementById('pocket-edit-id').value; const name = document.getElementById('pocket-name-input').value.trim();
-      const baseBal = parseFlexibleNumber(document.getElementById('pocket-balance-input').value);
-      const addAmt = Math.max(0, parseFlexibleNumber(document.getElementById('pocket-add-input').value));
-      const deduct = Math.max(0, parseFlexibleNumber(document.getElementById('pocket-deduct-input').value));
-      const mutNote = document.getElementById('pocket-deduct-note').value.trim(); const color = document.getElementById('pocket-color-input').value;
-      const rate = Number(state.rate.current) || 15440; if (!name) return showToast('Nama kantong wajib diisi', 'error');
-      const finalBal = editId ? (baseBal + addAmt - deduct) : baseBal;
+      const editId = document.getElementById('pocket-edit-id').value; const name = document.getElementById('pocket-name-input').value.trim(); const baseBal = parseFlexibleNumber(document.getElementById('pocket-balance-input').value);
+      const addAmt = Math.max(0, parseFlexibleNumber(document.getElementById('pocket-add-input').value)); const deduct = Math.max(0, parseFlexibleNumber(document.getElementById('pocket-deduct-input').value));
+      const mutNote = document.getElementById('pocket-deduct-note').value.trim(); const color = document.getElementById('pocket-color-input').value; const rate = Number(state.rate.current) || 15440;
+      if (!name) return showToast('Nama kantong wajib diisi', 'error'); const finalBal = editId ? (baseBal + addAmt - deduct) : baseBal;
       if (editId) {
         const p = state.pockets.find(i => i.id === editId); if (p) { p.name = name; p.balanceIdr = finalBal; p.color = color; }
         if (addAmt > 0) state.transactions.unshift({ id: 'tx-' + Date.now() + '-add', type: 'income', pocketId: editId, pocketName: name, amountIdr: Math.round(addAmt * 100) / 100, amountUsd: rate > 0 ? addAmt / rate : 0, rateUsed: rate, note: mutNote || `Penambahan saldo kantong (${name})`, date: formatNowLabel() });
         if (deduct > 0) state.transactions.unshift({ id: 'tx-' + Date.now() + '-sub', type: 'expense', pocketId: editId, pocketName: name, amountIdr: Math.round(deduct * 100) / 100, amountUsd: rate > 0 ? deduct / rate : 0, rateUsed: rate, note: mutNote || `Pengurangan saldo kantong (${name})`, date: formatNowLabel() });
       } else { state.pockets.push({ id: 'p-' + Date.now(), name, balanceIdr: finalBal, color }); }
-      saveState(); renderDashboard(); renderPocketsPage();
-      if (!document.getElementById('tab-transactions').classList.contains('hidden')) renderTransactionsPage();
-      closePocketModal(); showToast(`Total akhir kantong: ${formatIDR(finalBal)}`, 'success');
+      saveState(); renderDashboard(); renderPocketsPage(); if (!document.getElementById('tab-transactions').classList.contains('hidden')) renderTransactionsPage(); closePocketModal(); showToast(`Total akhir kantong: ${formatIDR(finalBal)}`, 'success');
     }
     function deletePocket(id) { if (state.pockets.length <= 1) return; state.pockets = state.pockets.filter(p => p.id !== id); saveState(); renderDashboard(); renderPocketsPage(); showToast('Kantong dihapus', 'info'); }
-    function updateTxAmountPreview() {
-      const amt = parseFlexibleNumber(document.getElementById('tx-amount-input').value);
-      const curr = document.getElementById('tx-currency-select').value; const rate = Number(state.rate.current) || 15440;
-      document.getElementById('tx-amount-formatted').textContent = amt <= 0 ? '' : (curr === 'IDR' ? formatIDR(amt) : `≈ ${formatIDR(amt * rate)}`);
-    }
-    function openTxModal(preId = null) {
-      renderPocketSelects(); if (preId) document.getElementById('tx-pocket-select').value = preId;
-      setTxType('income'); document.getElementById('tx-amount-input').value = ''; document.getElementById('tx-amount-formatted').textContent = ''; document.getElementById('tx-note-input').value = '';
-      const m = document.getElementById('tx-modal'); m.classList.remove('hidden'); m.classList.add('flex');
-    }
+    function updateTxAmountPreview() { const amt = parseFlexibleNumber(document.getElementById('tx-amount-input').value); const curr = document.getElementById('tx-currency-select').value; const r = Number(state.rate.current) || 15440; document.getElementById('tx-amount-formatted').textContent = amt <= 0 ? '' : (curr === 'IDR' ? formatIDR(amt) : `≈ ${formatIDR(amt * r)}`); }
+    function openTxModal(preId = null) { renderPocketSelects(); if (preId) document.getElementById('tx-pocket-select').value = preId; setTxType('income'); document.getElementById('tx-amount-input').value = ''; document.getElementById('tx-amount-formatted').textContent = ''; document.getElementById('tx-note-input').value = ''; const m = document.getElementById('tx-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeTxModal() { const m = document.getElementById('tx-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function setTxType(type) {
-      state.txFormType = type;
-      document.getElementById('tx-type-income').className = type === 'income' ? 'py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs' : 'py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs';
-      document.getElementById('tx-type-expense').className = type === 'expense' ? 'py-2 rounded-xl bg-rose-500 text-white font-bold text-xs' : 'py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs';
-    }
+    function setTxType(type) { state.txFormType = type; document.getElementById('tx-type-income').className = type === 'income' ? 'py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs' : 'py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs'; document.getElementById('tx-type-expense').className = type === 'expense' ? 'py-2 rounded-xl bg-rose-500 text-white font-bold text-xs' : 'py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs'; }
     function saveTransaction() {
-      const pocket = state.pockets.find(p => p.id === document.getElementById('tx-pocket-select').value);
-      const rawAmt = parseFlexibleNumber(document.getElementById('tx-amount-input').value);
-      const curr = document.getElementById('tx-currency-select').value;
-      const note = document.getElementById('tx-note-input').value.trim() || (state.txFormType === 'income' ? 'Pemasukan' : 'Pengeluaran');
-      const rate = Number(state.rate.current) || 15440; if (!pocket || rawAmt <= 0) return showToast('Masukkan nominal lebih dari 0', 'error');
-      const amountIdr = curr === 'USD' ? Math.round(rawAmt * rate * 100) / 100 : Math.round(rawAmt * 100) / 100;
-      const amountUsd = curr === 'USD' ? rawAmt : (rate > 0 ? rawAmt / rate : 0);
+      const pocket = state.pockets.find(p => p.id === document.getElementById('tx-pocket-select').value); const rawAmt = parseFlexibleNumber(document.getElementById('tx-amount-input').value); const curr = document.getElementById('tx-currency-select').value;
+      const note = document.getElementById('tx-note-input').value.trim() || (state.txFormType === 'income' ? 'Pemasukan' : 'Pengeluaran'); const rate = Number(state.rate.current) || 15440;
+      if (!pocket || rawAmt <= 0) return showToast('Masukkan nominal lebih dari 0', 'error');
+      const amountIdr = curr === 'USD' ? Math.round(rawAmt * rate * 100) / 100 : Math.round(rawAmt * 100) / 100; const amountUsd = curr === 'USD' ? rawAmt : (rate > 0 ? rawAmt / rate : 0);
       pocket.balanceIdr = (Number(pocket.balanceIdr) || 0) + (state.txFormType === 'income' ? amountIdr : -amountIdr);
       state.transactions.unshift({ id: 'tx-' + Date.now(), type: state.txFormType, pocketId: pocket.id, pocketName: pocket.name, amountIdr, amountUsd, rateUsed: rate, note, date: formatNowLabel() });
       saveState(); renderDashboard(); closeTxModal(); showToast('Transaksi tersimpan', 'success');
@@ -1729,30 +1309,9 @@
 
     function openBackupModal() { const m = document.getElementById('backup-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeBackupModal() { const m = document.getElementById('backup-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function downloadBackupJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `sakujago-backup-${getTodayDateKey()}.json`; a.click(); URL.revokeObjectURL(url);
-      showToast('Backup JSON diunduh', 'success');
-    }
-    function restoreBackupJSON(event) {
-      const file = event.target.files && event.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const imported = JSON.parse(reader.result);
-          if (!imported || !Array.isArray(imported.pockets)) return showToast('Format file backup tidak valid', 'error');
-          imported.updatedAtMs = Date.now(); applyImportedState(imported, true); scheduleCloudSync(); closeBackupModal(); showToast('Data berhasil di-restore', 'success');
-        } catch (err) { showToast('Gagal membaca file JSON', 'error'); }
-      };
-      reader.readAsText(file); event.target.value = '';
-    }
-    function exportTransactionsCSV() {
-      const headers = ['Tanggal', 'Tipe', 'Kantong', 'Nominal_IDR', 'Estimasi_USD', 'Kurs', 'Catatan'];
-      const rows = state.transactions.map(t => [`"${(t.date || '').replace(/"/g, '""')}"`, t.type, `"${(t.pocketName || '').replace(/"/g, '""')}"`, (Number(t.amountIdr) || 0).toFixed(2), (Number(t.amountUsd) || 0).toFixed(2), Number(t.rateUsed || state.rate.current).toFixed(2), `"${(t.note || '').replace(/"/g, '""')}"`]);
-      const blob = new Blob([[headers.join(','), ...rows.map(r => r.join(','))].join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `sakujago-transaksi-${getTodayDateKey()}.csv`; a.click(); URL.revokeObjectURL(url);
-      showToast('CSV transaksi diunduh', 'success');
-    }
+    function downloadBackupJSON() { const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `sakujago-backup-${getTodayDateKey()}.json`; a.click(); URL.revokeObjectURL(url); showToast('Backup JSON diunduh', 'success'); }
+    function restoreBackupJSON(event) { const file = event.target.files && event.target.files[0]; if (!file) return; const r = new FileReader(); r.onload = () => { try { const imp = JSON.parse(r.result); if (!imp || !Array.isArray(imp.pockets)) return showToast('Format file backup tidak valid', 'error'); imp.updatedAtMs = Date.now(); applyImportedState(imp, true); scheduleCloudSync(); closeBackupModal(); showToast('Data berhasil di-restore', 'success'); } catch (_) { showToast('Gagal membaca file JSON', 'error'); } }; r.readAsText(file); event.target.value = ''; }
+    function exportTransactionsCSV() { const headers = ['Tanggal', 'Tipe', 'Kantong', 'Nominal_IDR', 'Estimasi_USD', 'Kurs', 'Catatan']; const rows = state.transactions.map(t => [`"${(t.date || '').replace(/"/g, '""')}"`, t.type, `"${(t.pocketName || '').replace(/"/g, '""')}"`, (Number(t.amountIdr) || 0).toFixed(2), (Number(t.amountUsd) || 0).toFixed(2), Number(t.rateUsed || state.rate.current).toFixed(2), `"${(t.note || '').replace(/"/g, '""')}"`]); const blob = new Blob([[headers.join(','), ...rows.map(r => r.join(','))].join('\n')], { type: 'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `sakujago-transaksi-${getTodayDateKey()}.csv`; a.click(); URL.revokeObjectURL(url); showToast('CSV transaksi diunduh', 'success'); }
 
     (function initApp() {
       applyTheme();
@@ -1761,8 +1320,7 @@
       document.getElementById('daily-auto-sync-toggle').checked = Boolean(state.dailySim.autoSync);
       document.getElementById('split-amount-input').value = formatNumberInput(state.split.amount, state.split.currency === 'IDR');
       document.getElementById('split-fee-input').value = formatNumberInput(state.split.fee, state.split.currency === 'IDR');
-      setSplitCurrency(state.split.currency || 'USD');
-      setSplitMode(state.split.mode || 'gross');
+      setSplitCurrency(state.split.currency || 'USD'); setSplitMode(state.split.mode || 'gross');
       renderRateUI(); convertQuickUsdToIdr(); syncSplitRateInputFromState(); calculateDailyProjection(); renderSplitPartiesUI(); calculateSplit(); renderDashboard();
       switchTab(state.activeTab || 'dashboard');
       initFirebase(); scheduleDailyRateWatcher(); renderIcons();
