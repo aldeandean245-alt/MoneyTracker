@@ -143,7 +143,6 @@
       <main class="p-4 sm:p-6 space-y-5 max-w-6xl w-full mx-auto">
         <!-- TAB 1: DASHBOARD -->
         <section id="tab-dashboard" class="tab-panel panel-smooth space-y-5">
-          <!-- RATE BANNER -->
           <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400" id="banner-rate-updated">
@@ -181,7 +180,6 @@
             </div>
           </div>
 
-          <!-- TOTAL BALANCE + QUICK CONVERTER -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
             <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between space-y-4">
               <div class="flex items-center justify-between gap-2">
@@ -218,7 +216,7 @@
                   <label class="block text-[11px] font-semibold text-slate-400">IDR (Rp)</label>
                   <span id="quick-idr-formatted" class="font-num text-[11px] font-bold text-emerald-500">Rp 1.544.000,00</span>
                 </div>
-                <input id="quick-idr-input" type="text" inputmode="decimal" oninput="convertQuickIdrToUsd()" onblur="formatInputAsRupiah(this)" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm" />
+                <input id="quick-idr-input" type="text" inputmode="decimal" onfocus="prepareRupiahCursor(this)" oninput="handleLiveRupiahInput(this); convertQuickIdrToUsd();" onblur="formatInputAsRupiah(this)" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm" />
               </div>
               <button type="button" onclick="sendQuickConvertToSplit()" class="w-full py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 text-amber-600 dark:text-amber-400 font-bold text-xs transition-colors">
                 Kirim ke Kalkulator Bagi Hasil
@@ -226,7 +224,6 @@
             </div>
           </div>
 
-          <!-- POCKETS GRID -->
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="font-bold text-base">Kantong Aktif</h3>
@@ -235,7 +232,6 @@
             <div id="dashboard-pockets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
           </div>
 
-          <!-- RECENT TRANSACTIONS -->
           <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="font-bold text-base">Mutasi Terbaru</h3>
@@ -282,7 +278,7 @@
                     <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Pendapatan/Hari (<span id="daily-curr-label">USD</span>)</label>
                     <div class="relative">
                       <span id="daily-amount-prefix" class="absolute left-3 top-1/2 -translate-y-1/2 font-num font-bold text-xs text-emerald-500">$</span>
-                      <input id="daily-rate-amount-input" type="text" inputmode="decimal" value="5" oninput="handleLiveCurrencyInput(this, state.split.currency === 'IDR'); calculateDailyProjection();" onblur="formatSplitCurrencyInputOnBlur(this)" class="w-full pl-8 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
+                      <input id="daily-rate-amount-input" type="text" inputmode="decimal" value="5" onfocus="prepareRupiahCursorIfIdr(this)" oninput="handleLiveCurrencyInput(this, state.split.currency === 'IDR'); calculateDailyProjection();" onblur="formatSplitCurrencyInputOnBlur(this)" class="w-full pl-8 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
                     </div>
                   </div>
 
@@ -330,7 +326,7 @@
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                   <div class="relative flex-1">
                     <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-num font-bold text-xs text-slate-400">Rp</span>
-                    <input id="split-rate-input" type="text" inputmode="decimal" oninput="handleLiveRupiahInput(this); onSplitRateInputChange();" onblur="formatInputAsRupiah(this)" placeholder="15.440,00" class="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-amber-500 transition-colors" />
+                    <input id="split-rate-input" type="text" inputmode="decimal" onfocus="prepareRupiahCursor(this)" oninput="handleLiveRupiahInput(this); onSplitRateInputChange();" onblur="formatInputAsRupiah(this)" placeholder="15.440,00" class="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-amber-500 transition-colors" />
                   </div>
                   <button type="button" onclick="saveSplitRateToApp()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs whitespace-nowrap transition-all active:scale-95">
                     Simpan Kurs Aktif
@@ -354,14 +350,14 @@
                   <label id="split-amount-label" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Total Pendapatan Kotor (USD)</label>
                   <div class="relative">
                     <span id="split-amount-prefix" class="absolute left-3.5 top-1/2 -translate-y-1/2 font-num font-bold text-sm text-emerald-500">$</span>
-                    <input id="split-amount-input" type="text" inputmode="decimal" value="150" oninput="handleLiveCurrencyInput(this, state.split.currency === 'IDR'); onManualSplitAmountEdit();" onblur="formatSplitCurrencyInputOnBlur(this)" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500 transition-colors" />
+                    <input id="split-amount-input" type="text" inputmode="decimal" value="150" onfocus="prepareRupiahCursorIfIdr(this)" oninput="handleLiveCurrencyInput(this, state.split.currency === 'IDR'); onManualSplitAmountEdit();" onblur="formatSplitCurrencyInputOnBlur(this)" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500 transition-colors" />
                   </div>
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Potongan Biaya / Admin (Opsional)</label>
                   <div class="relative">
                     <span id="split-fee-prefix" class="absolute left-3.5 top-1/2 -translate-y-1/2 font-num font-bold text-sm text-slate-400">$</span>
-                    <input id="split-fee-input" type="text" inputmode="decimal" value="0" oninput="handleLiveCurrencyInput(this, state.split.currency === 'IDR'); calculateSplit();" onblur="formatSplitCurrencyInputOnBlur(this)" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500 transition-colors" />
+                    <input id="split-fee-input" type="text" inputmode="decimal" value="0" onfocus="prepareRupiahCursorIfIdr(this)" oninput="handleLiveCurrencyInput(this, state.split.currency === 'IDR'); calculateSplit();" onblur="formatSplitCurrencyInputOnBlur(this)" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500 transition-colors" />
                   </div>
                 </div>
               </div>
@@ -554,7 +550,7 @@
           <label class="block text-xs font-semibold text-emerald-500">Kurs Pasar / Global Asli (1 USD)</label>
           <button type="button" onclick="fetchLiveRate(true)" class="text-[11px] font-bold text-emerald-500 hover:underline">Ambil Live Ulang</button>
         </div>
-        <input id="modal-global-input" type="text" inputmode="decimal" oninput="handleLiveRupiahInput(this); updateModalRatePreview();" onblur="formatInputAsRupiah(this)" placeholder="16.000,00" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-emerald-500" />
+        <input id="modal-global-input" type="text" inputmode="decimal" onfocus="prepareRupiahCursor(this)" oninput="handleLiveRupiahInput(this); updateModalRatePreview();" onblur="formatInputAsRupiah(this)" placeholder="16.000,00" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm focus:outline-none focus:border-emerald-500" />
       </div>
       <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
@@ -576,7 +572,7 @@
           <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Override Manual Kurs Aktif</label>
           <span id="modal-rate-formatted" class="font-num text-xs font-bold text-amber-500">Rp 15.440,00</span>
         </div>
-        <input id="modal-rate-input" type="text" inputmode="decimal" oninput="handleLiveRupiahInput(this); updateModalRatePreview();" onblur="formatInputAsRupiah(this)" placeholder="15.440,00" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500" />
+        <input id="modal-rate-input" type="text" inputmode="decimal" onfocus="prepareRupiahCursor(this)" oninput="handleLiveRupiahInput(this); updateModalRatePreview();" onblur="formatInputAsRupiah(this)" placeholder="15.440,00" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-base focus:outline-none focus:border-amber-500" />
       </div>
       <div class="flex flex-wrap gap-2">
         <button onclick="adjustModalRate(-100)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-num text-xs font-bold">-Rp 100</button>
@@ -616,7 +612,7 @@
             <label class="block text-xs font-semibold">Nominal</label>
             <span id="tx-amount-formatted" class="font-num text-[11px] font-bold text-amber-500"></span>
           </div>
-          <input id="tx-amount-input" type="text" inputmode="decimal" placeholder="0,00" oninput="handleLiveCurrencyInput(this, document.getElementById('tx-currency-select').value === 'IDR'); updateTxAmountPreview();" onblur="formatTxAmountOnBlur(this)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm" />
+          <input id="tx-amount-input" type="text" inputmode="decimal" placeholder="0,00" onfocus="prepareTxAmountCursor(this)" oninput="handleLiveCurrencyInput(this, document.getElementById('tx-currency-select').value === 'IDR'); updateTxAmountPreview();" onblur="formatTxAmountOnBlur(this)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm" />
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1">Mata Uang</label>
@@ -654,7 +650,7 @@
           <label id="pocket-balance-label" class="block text-xs font-semibold">Saldo Sekarang (IDR)</label>
           <span id="pocket-balance-formatted" class="font-num text-[11px] font-bold text-slate-400">Rp 0,00</span>
         </div>
-        <input id="pocket-balance-input" type="text" inputmode="decimal" value="0,00" oninput="handleLiveRupiahInput(this); recalcPocketModalTotal();" onblur="formatInputAsRupiah(this)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm" />
+        <input id="pocket-balance-input" type="text" inputmode="decimal" value="0,00" onfocus="prepareRupiahCursor(this)" oninput="handleLiveRupiahInput(this); recalcPocketModalTotal();" onblur="formatInputAsRupiah(this)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-num font-bold text-sm" />
       </div>
       <div id="pocket-adjust-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
@@ -662,14 +658,14 @@
             <label class="block text-xs font-semibold text-emerald-500">Penambahan (+ IDR)</label>
             <span id="pocket-add-formatted" class="font-num text-[11px] font-bold text-emerald-500">+Rp 0,00</span>
           </div>
-          <input id="pocket-add-input" type="text" inputmode="decimal" value="0,00" placeholder="0,00" oninput="handleLiveRupiahInput(this); recalcPocketModalTotal();" onblur="formatInputAsRupiah(this)" class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-500/5 dark:bg-emerald-950/20 border border-emerald-500/40 font-num font-bold text-sm text-emerald-600 dark:text-emerald-400 focus:outline-none focus:border-emerald-500" />
+          <input id="pocket-add-input" type="text" inputmode="decimal" value="0,00" placeholder="0,00" onfocus="prepareRupiahCursor(this)" oninput="handleLiveRupiahInput(this); recalcPocketModalTotal();" onblur="formatInputAsRupiah(this)" class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-500/5 dark:bg-emerald-950/20 border border-emerald-500/40 font-num font-bold text-sm text-emerald-600 dark:text-emerald-400 focus:outline-none focus:border-emerald-500" />
         </div>
         <div>
           <div class="flex items-center justify-between mb-1">
             <label class="block text-xs font-semibold text-rose-500">Pengurangan (- IDR)</label>
             <span id="pocket-deduct-formatted" class="font-num text-[11px] font-bold text-rose-500">-Rp 0,00</span>
           </div>
-          <input id="pocket-deduct-input" type="text" inputmode="decimal" value="0,00" placeholder="0,00" oninput="handleLiveRupiahInput(this); recalcPocketModalTotal();" onblur="formatInputAsRupiah(this)" class="w-full px-3.5 py-2.5 rounded-xl bg-rose-500/5 dark:bg-rose-950/20 border border-rose-500/40 font-num font-bold text-sm text-rose-600 dark:text-rose-400 focus:outline-none focus:border-rose-500" />
+          <input id="pocket-deduct-input" type="text" inputmode="decimal" value="0,00" placeholder="0,00" onfocus="prepareRupiahCursor(this)" oninput="handleLiveRupiahInput(this); recalcPocketModalTotal();" onblur="formatInputAsRupiah(this)" class="w-full px-3.5 py-2.5 rounded-xl bg-rose-500/5 dark:bg-rose-950/20 border border-rose-500/40 font-num font-bold text-sm text-rose-600 dark:text-rose-400 focus:outline-none focus:border-rose-500" />
         </div>
       </div>
       <div id="pocket-final-box" class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1">
@@ -977,17 +973,78 @@
       return (Number.isInteger(n) ? String(n) : Number(n.toFixed(2)).toString()).replace('.', ',');
     }
 
+    function prepareRupiahCursor(el) {
+      if (!el) return;
+      if (el.value === '' || el.value === '0,00') {
+        el.value = '0,00';
+        setTimeout(() => { try { el.setSelectionRange(0, 1); } catch (_) {} }, 0);
+      }
+    }
+
+    function prepareRupiahCursorIfIdr(el) {
+      if (state.split.currency === 'IDR') prepareRupiahCursor(el);
+    }
+
+    function prepareTxAmountCursor(el) {
+      const curr = document.getElementById('tx-currency-select').value;
+      if (curr === 'IDR') prepareRupiahCursor(el);
+    }
+
     function handleLiveRupiahInput(el) {
       if (!el) return;
-      const raw = el.value; if (raw === '' || raw === '-') return;
-      const clean = raw.replace(/[^\d,-]/g, ''); const hasComma = clean.includes(',');
-      let intDigits = '', decDigits = '';
-      if (hasComma) { const parts = clean.split(','); intDigits = parts[0].replace(/\D/g, ''); decDigits = parts.slice(1).join('').replace(/\D/g, '').slice(0, 2); }
-      else { intDigits = clean.replace(/\D/g, ''); }
-      if (!intDigits && !decDigits) { el.value = ''; return; }
+      const raw = el.value;
+      if (raw === '' || raw === '-') return;
+
+      const cursorPos = el.selectionStart ?? raw.length;
+      const clean = raw.replace(/[^\d,-]/g, '');
       const sign = clean.startsWith('-') ? '-' : '';
-      const dotted = (intDigits || '0').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-      el.value = hasComma ? `${sign}${dotted},${decDigits.padEnd(2, '0')}` : `${sign}${dotted},00`;
+      const commaIdx = raw.indexOf(',');
+      const typingInDecimals = commaIdx !== -1 && cursorPos > commaIdx;
+
+      let intDigits = '';
+      let decDigits = '00';
+
+      if (typingInDecimals) {
+        const parts = clean.split(',');
+        intDigits = parts[0].replace(/\D/g, '') || '0';
+        decDigits = (parts.slice(1).join('').replace(/\D/g, '') + '00').slice(0, 2);
+      } else {
+        const beforeComma = commaIdx !== -1 ? raw.slice(0, commaIdx) : raw;
+        const afterComma = commaIdx !== -1 ? raw.slice(commaIdx + 1) : '';
+        const rawInt = beforeComma.replace(/\D/g, '');
+        const rawDec = afterComma.replace(/\D/g, '');
+
+        if (rawInt === '0' && rawDec.length > 2) {
+          intDigits = rawDec.slice(2).replace(/^0+/, '') || '0';
+          decDigits = '00';
+        } else {
+          intDigits = rawInt.replace(/^0+(?=\d)/, '') || '0';
+          decDigits = (rawDec + '00').slice(0, 2);
+        }
+      }
+
+      const digitsBeforeCursor = raw.slice(0, cursorPos).replace(/\D/g, '').length;
+      const dotted = intDigits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      const formatted = `${sign}${dotted},${decDigits}`;
+      el.value = formatted;
+
+      try {
+        if (typingInDecimals) {
+          const target = Math.min(formatted.length, formatted.indexOf(',') + 1 + Math.max(0, digitsBeforeCursor - intDigits.length));
+          el.setSelectionRange(target, target);
+        } else {
+          let newPos = sign.length;
+          let counted = 0;
+          const wantDigits = Math.min(digitsBeforeCursor, intDigits.length);
+          for (let i = sign.length; i < formatted.length; i++) {
+            if (formatted[i] === ',') break;
+            if (/\d/.test(formatted[i])) counted++;
+            newPos = i + 1;
+            if (counted >= wantDigits) break;
+          }
+          el.setSelectionRange(newPos, newPos);
+        }
+      } catch (_) {}
     }
 
     function handleLiveCurrencyInput(el, isRupiah) { if (isRupiah) handleLiveRupiahInput(el); }
